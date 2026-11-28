@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KodBilalWeb — сайты, которые продают</title>
+<meta name="description" content="KodBilalWeb: создаю современные сайты для бизнеса под ключ. Визитки, лендинги, индивидуальные проекты.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070c;--card:#101018;--line:rgba(255,255,255,.08);--violet:#8b5cf6;--blue:#3b82f6;--text:#f3f4f8;--muted:#9a9fb2;
+  --display:'Unbounded',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--grad:linear-gradient(135deg,var(--violet),var(--blue))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.wrap{width:100%;max-width:1080px;margin-inline:auto;padding-inline:20px}
+section{padding-block:68px}
+.eyebrow{font:500 .72rem/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--violet);margin-bottom:16px}
+h2{font:700 clamp(1.4rem,5.6vw,2.5rem)/1.2 var(--display);margin-bottom:34px;overflow-wrap:anywhere}
+h2 span,h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:17px 32px;border-radius:14px;font:500 .8rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--grad);border:1px solid transparent;cursor:pointer;
+  box-shadow:0 0 30px -6px rgba(139,92,246,.7);transition:transform .35s var(--ease),box-shadow .35s,background .35s,color .35s,border-color .35s}
+.btn:hover{transform:scale(1.05);box-shadow:0 0 44px -4px rgba(59,130,246,.9)}
+.btn-ghost{background:transparent;border-color:rgba(139,92,246,.6);box-shadow:none}
+.btn-ghost:hover{background:rgba(139,92,246,.15);box-shadow:0 0 30px -8px rgba(139,92,246,.8)}
+.btn-lg{padding:21px 40px;font-size:.88rem}
+.btn-sm{padding:11px 18px;font-size:.68rem}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;
+  background:radial-gradient(circle at 80% 10%,rgba(139,92,246,.35) 0,transparent 45%),radial-gradient(circle at 5% 95%,rgba(59,130,246,.28) 0,transparent 45%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%);-webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%)}
+.nav{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding-block:22px}
+.logo{font:700 1rem/1 var(--display)}
+.logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-body{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-bottom:70px}
+.hero h1{font:700 clamp(1.7rem,7.4vw,4.4rem)/1.1 var(--display);max-width:14ch;overflow-wrap:anywhere}
+.slogan{max-width:36ch;color:var(--muted);margin:24px 0 36px;font-size:1.05rem}
+
+/* Cards */
+.grid{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 26px;transition:transform .45s var(--ease),border-color .45s,box-shadow .45s}
+.card:hover{transform:scale(1.04);border-color:rgba(139,92,246,.7);box-shadow:0 0 50px -16px rgba(139,92,246,.7)}
+.card h3{font:500 1.05rem/1.3 var(--display);margin:14px 0 10px}
+.card p{color:var(--muted);font-size:.96rem}
+.num{font:700 .8rem var(--display);color:var(--blue);letter-spacing:.14em}
+.price{display:inline-block;margin-top:16px;font:700 1.05rem var(--display);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.about p{max-width:60ch;font-size:1.15rem;color:#d4d7e3}
+.dark2{background:linear-gradient(180deg,transparent,rgba(139,92,246,.06),transparent)}
+
+/* Contacts */
+.contact{text-align:center;padding:52px 22px;border-radius:28px;border:1px solid rgba(139,92,246,.4);background:radial-gradient(ellipse at 50% 0,rgba(139,92,246,.3),var(--card) 70%);box-shadow:0 0 80px -30px rgba(139,92,246,.8)}
+.contact h2{margin-bottom:12px}
+.contact .name{color:var(--muted);margin-bottom:6px}
+.phone{display:block;font:700 clamp(1.3rem,6vw,2.2rem)/1.2 var(--display);margin:8px 0 28px}
+.actions{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.more{text-align:center;margin-top:34px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 20px 36px}
+
+/* Animations */
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.nav,.hero-body>*{animation:rise .9s var(--ease) both}
+.hero-body>*:nth-child(2){animation-delay:.1s}.hero-body>*:nth-child(3){animation-delay:.2s}.hero-body>*:nth-child(4){animation-delay:.3s}
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+.js .grid>.reveal:nth-child(2){transition-delay:.1s}.js .grid>.reveal:nth-child(3){transition-delay:.2s}
+
+@media (min-width:768px){
+  section{padding-block:100px}.wrap{padding-inline:40px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .actions{flex-direction:row;justify-content:center}
+  .contact{padding:72px 40px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap nav">
+    <a class="logo" href="index.html">Kod<b>Bilal</b>Web</a>
+    <a class="btn btn-sm btn-ghost" href="portfolio.html">Портфолио</a>
+  </div>
+  <div class="wrap hero-body">
+    <p class="eyebrow">Веб-студия</p>
+    <h1><span>Сайты,</span> которые продают</h1>
+    <p class="slogan">Современный дизайн и чистый код для вашего бизнеса.</p>
+    <a class="btn btn-lg" href="portfolio.html">Смотреть работы</a>
+  </div>
+</header>
+
+<main>
+  <section class="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <p class="eyebrow reveal">Обо мне</p>
+      <h2 class="reveal" id="about-title">Привет, я <span>Билал</span></h2>
+      <p class="reveal">Меня зовут Билал, я создаю современные сайты для бизнеса под ключ. Быстро, качественно, с индивидуальным подходом.</p>
+    </div>
+  </section>
+
+  <section class="dark2" aria-labelledby="do-title">
+    <div class="wrap">
+      <p class="eyebrow reveal">Услуги</p>
+      <h2 class="reveal" id="do-title">Что я <span>делаю</span></h2>
+      <div class="grid grid-3">
+        <article class="card reveal"><span class="num">01</span><h3>Сайты-визитки</h3><p>Компактный сайт, который представит вас и ваши услуги клиентам.</p><span class="price">от 3000 руб</span></article>
+        <article class="card reveal"><span class="num">02</span><h3>Лендинги для бизнеса</h3><p>Продающая страница с понятной структурой и сильным призывом к действию.</p><span class="price">от 5000 руб</span></article>
+        <article class="card reveal"><span class="num">03</span><h3>Индивидуальные проекты</h3><p>Нестандартные задачи и сайты с уникальной логикой под вашу идею.</p><span class="price">по запросу</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title">
+    <div class="wrap">
+      <p class="eyebrow reveal">Преимущества</p>
+      <h2 class="reveal" id="why-title">Почему <span>я</span></h2>
+      <div class="grid grid-3">
+        <article class="card reveal"><span class="num">⚡</span><h3>Скорость</h3><p>Быстро запускаю проекты без потери качества.</p></article>
+        <article class="card reveal"><span class="num">◆</span><h3>Современный дизайн</h3><p>Аккуратная вёрстка, адаптив и актуальные тренды.</p></article>
+        <article class="card reveal"><span class="num">✦</span><h3>Поддержка</h3><p>Остаюсь на связи и помогаю с правками после запуска.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact reveal">
+        <p class="eyebrow">Контакты</p>
+        <h2 id="contact-title">Давайте <span>работать</span></h2>
+        <p class="name">Билал</p>
+        <a class="phone" href="tel:+79207619963">+7 (920) 761-99-63</a>
+        <div class="actions">
+          <a class="btn" href="tel:+79207619963">Позвонить</a>
+          <a class="btn btn-ghost" href="https://wa.me/79207619963" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        </div>
+      </div>
+      <div class="more reveal"><a class="btn btn-ghost" href="portfolio.html">Смотреть портфолио</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>© KodBilalWeb</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
