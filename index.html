@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#07070c;--card:#101018;--line:rgba(255,255,255,.08);--violet:#8b5cf6;--blue:#3b82f6;--text:#f3f4f8;--muted:#9a9fb2;
-  --display:'Unbounded',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--grad:linear-gradient(135deg,var(--violet),var(--blue))}
+  --display:'Unbounded',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--grad:linear-gradient(135deg,var(--violet),var(--blue));--violet-l:#c3adff;--blue-l:#86b8ff;--tgrad:linear-gradient(135deg,#c3adff,#86b8ff)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
@@ -18,16 +18,16 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--violet);outline-offset:3px}
 .wrap{width:100%;max-width:1080px;margin-inline:auto;padding-inline:20px}
 section{padding-block:68px}
-.eyebrow{font:500 .72rem/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--violet);margin-bottom:16px}
+.eyebrow{font:500 .72rem/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--violet-l);margin-bottom:16px}
 h2{font:700 clamp(1.4rem,5.6vw,2.5rem)/1.2 var(--display);margin-bottom:34px;overflow-wrap:anywhere}
-h2 span,h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2 span,h1 span{background:var(--tgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:17px 32px;border-radius:14px;font:500 .8rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--grad);border:1px solid transparent;cursor:pointer;
   box-shadow:0 0 30px -6px rgba(139,92,246,.7);transition:transform .35s var(--ease),box-shadow .35s,background .35s,color .35s,border-color .35s}
-.btn:hover{transform:scale(1.05);box-shadow:0 0 44px -4px rgba(59,130,246,.9)}
+@media (hover:hover){.btn:hover{transform:scale(1.05);box-shadow:0 0 44px -4px rgba(59,130,246,.9)}}
 .btn-ghost{background:transparent;border-color:rgba(139,92,246,.6);box-shadow:none}
-.btn-ghost:hover{background:rgba(139,92,246,.15);box-shadow:0 0 30px -8px rgba(139,92,246,.8)}
+@media (hover:hover){.btn-ghost:hover{background:rgba(139,92,246,.15);box-shadow:0 0 30px -8px rgba(139,92,246,.8)}}
 .btn-lg{padding:21px 40px;font-size:.88rem}
 .btn-sm{padding:11px 18px;font-size:.68rem}
 
@@ -37,7 +37,7 @@ h2 span,h1 span{background:var(--grad);-webkit-background-clip:text;background-c
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%);-webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%)}
 .nav{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding-block:22px}
 .logo{font:700 1rem/1 var(--display)}
-.logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo b{background:var(--tgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-body{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-bottom:70px}
 .hero h1{font:700 clamp(1.7rem,7.4vw,4.4rem)/1.1 var(--display);max-width:14ch;overflow-wrap:anywhere}
 .slogan{max-width:36ch;color:var(--muted);margin:24px 0 36px;font-size:1.05rem}
@@ -45,11 +45,11 @@ h2 span,h1 span{background:var(--grad);-webkit-background-clip:text;background-c
 /* Cards */
 .grid{display:grid;gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 26px;transition:transform .45s var(--ease),border-color .45s,box-shadow .45s}
-.card:hover{transform:scale(1.04);border-color:rgba(139,92,246,.7);box-shadow:0 0 50px -16px rgba(139,92,246,.7)}
+@media (hover:hover){.card:hover{transform:scale(1.04);border-color:rgba(139,92,246,.7);box-shadow:0 0 50px -16px rgba(139,92,246,.7)}}
 .card h3{font:500 1.05rem/1.3 var(--display);margin:14px 0 10px}
 .card p{color:var(--muted);font-size:.96rem}
-.num{font:700 .8rem var(--display);color:var(--blue);letter-spacing:.14em}
-.price{display:inline-block;margin-top:16px;font:700 1.05rem var(--display);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num{font:700 .8rem var(--display);color:var(--blue-l);letter-spacing:.14em}
+.price{display:inline-block;margin-top:16px;font:700 1.05rem var(--display);background:var(--tgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .about p{max-width:60ch;font-size:1.15rem;color:#d4d7e3}
 .dark2{background:linear-gradient(180deg,transparent,rgba(139,92,246,.06),transparent)}
 
@@ -61,6 +61,18 @@ h2 span,h1 span{background:var(--grad);-webkit-background-clip:text;background-c
 .actions{display:flex;flex-direction:column;gap:12px;align-items:stretch}
 .more{text-align:center;margin-top:34px}
 footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 20px 36px}
+
+/* Request form */
+.formbox{max-width:620px;margin-inline:auto;padding:28px 22px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.formbox label{display:block;margin:18px 0 8px;font:500 .72rem/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--violet-l)}
+.formbox label:first-child{margin-top:0}
+.formbox input,.formbox textarea{width:100%;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:#0b0b13;color:var(--text);font:400 1rem/1.5 var(--sans);resize:vertical;transition:border-color .3s,box-shadow .3s}
+.formbox input::placeholder,.formbox textarea::placeholder{color:#6d7186}
+.formbox input:focus,.formbox textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.25)}
+.status{min-height:1.5em;margin:16px 0 4px;font-size:.92rem;color:var(--blue-l)}
+.status.err{color:#ff8fa3}
+.formbox .actions{margin-top:8px}
+.formbox button.btn{width:100%}
 
 /* Animations */
 @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
@@ -99,7 +111,7 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 20px 3
     <div class="wrap">
       <p class="eyebrow reveal">Обо мне</p>
       <h2 class="reveal" id="about-title">Привет, я <span>Билал</span></h2>
-      <p class="reveal">Меня зовут Билал, я создаю современные сайты для бизнеса под ключ. Быстро, качественно, с индивидуальным подходом.</p>
+      <p class="reveal">Меня зовут Билал, я создаю современные сайты для бизнеса под ключ. Первый вариант покажу уже через 1–2 дня. Сначала вы смотрите результат, и только потом мы договариваемся об оплате.</p>
     </div>
   </section>
 
@@ -127,6 +139,26 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 20px 3
     </div>
   </section>
 
+  <section id="request" aria-labelledby="req-title">
+    <div class="wrap">
+      <p class="eyebrow reveal">Консультация</p>
+      <h2 class="reveal" id="req-title">Оставьте <span>заявку</span></h2>
+      <div class="formbox reveal">
+        <label for="f-name">Ваше имя</label>
+        <input id="f-name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+        <label for="f-need">Что хотите заказать</label>
+        <textarea id="f-need" rows="4" placeholder="Например: сайт-визитка для салона красоты"></textarea>
+        <label for="f-contact">Телефон или ссылка на соцсети</label>
+        <input id="f-contact" type="text" autocomplete="tel" placeholder="+7 ... или ссылка на ваш профиль">
+        <p class="status" id="f-status" role="status"></p>
+        <div class="actions">
+          <button class="btn" type="button" id="send-wa">Отправить в WhatsApp</button>
+          <button class="btn btn-ghost" type="button" id="send-tg">Отправить в Telegram</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="contacts" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="contact reveal">
@@ -137,6 +169,7 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 20px 3
         <div class="actions">
           <a class="btn" href="tel:+79207619963">Позвонить</a>
           <a class="btn btn-ghost" href="https://wa.me/79207619963" target="_blank" rel="noopener">Написать в WhatsApp</a>
+          <a class="btn btn-ghost" href="https://t.me/obscurantizm1" target="_blank" rel="noopener">Написать в Telegram</a>
         </div>
       </div>
       <div class="more reveal"><a class="btn btn-ghost" href="portfolio.html">Смотреть портфолио</a></div>
@@ -150,6 +183,32 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 20px 3
 document.documentElement.classList.add('js');
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+(function(){
+  var $=function(id){return document.getElementById(id)},st=$('f-status');
+  function build(){
+    var n=$('f-name').value.trim(),w=$('f-need').value.trim(),c=$('f-contact').value.trim();
+    if(!n||!c){st.className='status err';st.textContent='Укажите имя и телефон или ссылку на соцсети.';($('f-name').value.trim()?$('f-contact'):$('f-name')).focus();return null}
+    st.className='status';st.textContent='';
+    return 'Здравствуйте! Меня зовут '+n+'. Хочу записаться на консультацию.'+(w?' Что нужно: '+w+'.':'')+' Мои контакты: '+c
+  }
+  function copy(t){
+    try{if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t)}}catch(e){}
+    var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+    try{document.execCommand('copy')}catch(e){}a.remove();return Promise.resolve()
+  }
+  $('send-wa').addEventListener('click',function(){
+    var t=build();if(!t)return;
+    window.open('https://wa.me/79207619963?text='+encodeURIComponent(t),'_blank','noopener')
+  });
+  $('send-tg').addEventListener('click',function(){
+    var t=build();if(!t)return;
+    copy(t).then(function(){
+      st.textContent='Текст скопирован. Вставьте его в чат Telegram и отправьте.';
+      window.open('https://t.me/obscurantizm1','_blank','noopener')
+    })
+  });
+})();
 </script>
 </body>
 </html>
