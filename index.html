@@ -5,132 +5,95 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KodBilalWeb — сайты, которые продают</title>
 <meta name="description" content="KodBilalWeb: создаю современные сайты для бизнеса под ключ. Визитки, лендинги, индивидуальные проекты.">
+<meta name="theme-color" content="#07070c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#07070c;--card:#101018;--line:rgba(255,255,255,.08);--violet:#8b5cf6;--blue:#3b82f6;--text:#f3f4f8;--muted:#9a9fb2;
-  --display:'Unbounded',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--grad:linear-gradient(135deg,var(--violet),var(--blue));--violet-l:#c3adff;--blue-l:#86b8ff;--tgrad:linear-gradient(135deg,#c3adff,#86b8ff)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
-.wrap{width:100%;max-width:1080px;margin-inline:auto;padding-inline:20px}
-section{padding-block:68px}
-.eyebrow{font:500 .72rem/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--violet-l);margin-bottom:16px}
-h2{font:700 clamp(1.4rem,5.6vw,2.5rem)/1.2 var(--display);margin-bottom:34px;overflow-wrap:anywhere}
-h2 span,h1 span{background:var(--tgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:17px 32px;border-radius:14px;font:500 .8rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--grad);border:1px solid transparent;cursor:pointer;
-  box-shadow:0 0 30px -6px rgba(139,92,246,.7);transition:transform .35s var(--ease),box-shadow .35s,background .35s,color .35s,border-color .35s}
-@media (hover:hover){.btn:hover{transform:scale(1.05);box-shadow:0 0 44px -4px rgba(59,130,246,.9)}}
-.btn-ghost{background:transparent;border-color:rgba(139,92,246,.6);box-shadow:none}
-@media (hover:hover){.btn-ghost:hover{background:rgba(139,92,246,.15);box-shadow:0 0 30px -8px rgba(139,92,246,.8)}}
-.btn-lg{padding:21px 40px;font-size:.88rem}
-.btn-sm{padding:11px 18px;font-size:.68rem}
-
-/* Hero */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;
-  background:radial-gradient(circle at 80% 10%,rgba(139,92,246,.35) 0,transparent 45%),radial-gradient(circle at 5% 95%,rgba(59,130,246,.28) 0,transparent 45%),var(--bg)}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%);-webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%)}
-.nav{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding-block:22px}
-.logo{font:700 1rem/1 var(--display)}
-.logo b{background:var(--tgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-body{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-bottom:70px}
-.hero h1{font:700 clamp(1.7rem,7.4vw,4.4rem)/1.1 var(--display);max-width:14ch;overflow-wrap:anywhere}
-.slogan{max-width:36ch;color:var(--muted);margin:24px 0 36px;font-size:1.05rem}
-
-/* Cards */
-.grid{display:grid;gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 26px;transition:transform .45s var(--ease),border-color .45s,box-shadow .45s}
-@media (hover:hover){.card:hover{transform:scale(1.04);border-color:rgba(139,92,246,.7);box-shadow:0 0 50px -16px rgba(139,92,246,.7)}}
-.card h3{font:500 1.05rem/1.3 var(--display);margin:14px 0 10px}
-.card p{color:var(--muted);font-size:.96rem}
-.num{font:700 .8rem var(--display);color:var(--blue-l);letter-spacing:.14em}
-.price{display:inline-block;margin-top:16px;font:700 1.05rem var(--display);background:var(--tgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.about p{max-width:60ch;font-size:1.15rem;color:#d4d7e3}
-.dark2{background:linear-gradient(180deg,transparent,rgba(139,92,246,.06),transparent)}
-
-/* Contacts */
-.contact{text-align:center;padding:52px 22px;border-radius:28px;border:1px solid rgba(139,92,246,.4);background:radial-gradient(ellipse at 50% 0,rgba(139,92,246,.3),var(--card) 70%);box-shadow:0 0 80px -30px rgba(139,92,246,.8)}
-.contact h2{margin-bottom:12px}
-.contact .name{color:var(--muted);margin-bottom:6px}
-.phone{display:block;font:700 clamp(1.3rem,6vw,2.2rem)/1.2 var(--display);margin:8px 0 28px}
-.actions{display:flex;flex-direction:column;gap:12px;align-items:stretch}
-.more{text-align:center;margin-top:34px}
-footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 20px 36px}
-
-/* Request form */
-.formbox{max-width:620px;margin-inline:auto;padding:28px 22px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
-.formbox label{display:block;margin:18px 0 8px;font:500 .72rem/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--violet-l)}
-.formbox label:first-child{margin-top:0}
-.formbox input,.formbox textarea{width:100%;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:#0b0b13;color:var(--text);font:400 1rem/1.5 var(--sans);resize:vertical;transition:border-color .3s,box-shadow .3s}
-.formbox input::placeholder,.formbox textarea::placeholder{color:#6d7186}
-.formbox input:focus,.formbox textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.25)}
-.status{min-height:1.5em;margin:16px 0 4px;font-size:.92rem;color:var(--blue-l)}
-.status.err{color:#ff8fa3}
-.formbox .actions{margin-top:8px}
-.formbox button.btn{width:100%}
-
-/* Animations */
-@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-.nav,.hero-body>*{animation:rise .9s var(--ease) both}
-.hero-body>*:nth-child(2){animation-delay:.1s}.hero-body>*:nth-child(3){animation-delay:.2s}.hero-body>*:nth-child(4){animation-delay:.3s}
-.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s var(--ease)}
-.js .reveal.in{opacity:1;transform:none}
-.js .grid>.reveal:nth-child(2){transition-delay:.1s}.js .grid>.reveal:nth-child(3){transition-delay:.2s}
-
-@media (min-width:768px){
-  section{padding-block:100px}.wrap{padding-inline:40px}
-  .grid-3{grid-template-columns:repeat(3,1fr)}
-  .actions{flex-direction:row;justify-content:center}
-  .contact{padding:72px 40px}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap nav">
+<header class="nav">
+  <div class="wrap">
     <a class="logo" href="index.html">Kod<b>Bilal</b>Web</a>
-    <a class="btn btn-sm btn-ghost" href="portfolio.html">Портфолио</a>
-  </div>
-  <div class="wrap hero-body">
-    <p class="eyebrow">Веб-студия</p>
-    <h1><span>Сайты,</span> которые продают</h1>
-    <p class="slogan">Современный дизайн и чистый код для вашего бизнеса.</p>
-    <a class="btn btn-lg" href="portfolio.html">Смотреть работы</a>
+    <nav class="links" aria-label="Разделы">
+      <a href="#services">Услуги</a><a href="#process">Процесс</a><a href="portfolio.html">Портфолио</a><a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn btn-sm" href="#contacts">Заявка</a>
   </div>
 </header>
 
+<section class="hero">
+  <span class="orb o1"></span><span class="orb o2"></span>
+  <div class="wrap hero-body">
+    <p class="eyebrow">Веб-студия</p>
+    <h1><span>Сайты,</span> которые продают</h1>
+    <p class="slogan">Современный дизайн, живые анимации и чистый код для вашего бизнеса. Под ключ.</p>
+    <div class="btns">
+      <a class="btn" href="portfolio.html">Смотреть работы</a>
+      <a class="btn btn-ghost" href="#contacts">Обсудить проект</a>
+    </div>
+    <div class="chips"><span class="pill">Первый вариант за 1–2 дня</span><span class="pill">Адаптив под телефон</span><span class="pill">Оплата после показа</span></div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div>
+  <span>Сайты-визитки</span><span>✦</span><span>Лендинги</span><span>✦</span><span>Индивидуальные проекты</span><span>✦</span><span>Адаптивная вёрстка</span><span>✦</span><span>Анимации</span><span>✦</span>
+  <span>Сайты-визитки</span><span>✦</span><span>Лендинги</span><span>✦</span><span>Индивидуальные проекты</span><span>✦</span><span>Адаптивная вёрстка</span><span>✦</span><span>Анимации</span><span>✦</span>
+</div></div>
+
 <main>
-  <section class="about" aria-labelledby="about-title">
+  <section class="about" aria-labelledby="about-t">
     <div class="wrap">
       <p class="eyebrow reveal">Обо мне</p>
-      <h2 class="reveal" id="about-title">Привет, я <span>Билал</span></h2>
+      <h2 class="reveal" id="about-t">Привет, я <span class="g">Билал</span></h2>
       <p class="reveal">Меня зовут Билал, я создаю современные сайты для бизнеса под ключ. Первый вариант покажу уже через 1–2 дня. Сначала вы смотрите результат, и только потом мы договариваемся об оплате.</p>
     </div>
   </section>
 
-  <section class="dark2" aria-labelledby="do-title">
+  <section class="alt" id="services" aria-labelledby="do-t">
     <div class="wrap">
       <p class="eyebrow reveal">Услуги</p>
-      <h2 class="reveal" id="do-title">Что я <span>делаю</span></h2>
+      <h2 class="reveal" id="do-t">Что я <span class="g">делаю</span></h2>
       <div class="grid grid-3">
-        <article class="card reveal"><span class="num">01</span><h3>Сайты-визитки</h3><p>Компактный сайт, который представит вас и ваши услуги клиентам.</p><span class="price">от 3000 руб</span></article>
-        <article class="card reveal"><span class="num">02</span><h3>Лендинги для бизнеса</h3><p>Продающая страница с понятной структурой и сильным призывом к действию.</p><span class="price">от 5000 руб</span></article>
-        <article class="card reveal"><span class="num">03</span><h3>Индивидуальные проекты</h3><p>Нестандартные задачи и сайты с уникальной логикой под вашу идею.</p><span class="price">по запросу</span></article>
+        <article class="card reveal"><span class="num">01</span><h3>Сайты-визитки</h3><p>Компактный сайт, который представит вас и ваши услуги клиентам.</p><span class="price g">от 3000 руб</span></article>
+        <article class="card reveal"><span class="num">02</span><h3>Лендинги для бизнеса</h3><p>Продающая страница с понятной структурой и сильным призывом к действию.</p><span class="price g">от 5000 руб</span></article>
+        <article class="card reveal"><span class="num">03</span><h3>Индивидуальные проекты</h3><p>Нестандартные задачи и сайты с уникальной логикой под вашу идею.</p><span class="price g">по запросу</span></article>
       </div>
     </div>
   </section>
 
-  <section aria-labelledby="why-title">
+  <section id="process" aria-labelledby="proc-t">
+    <div class="wrap">
+      <p class="eyebrow reveal">Процесс</p>
+      <h2 class="reveal" id="proc-t">Как я <span class="g">работаю</span></h2>
+      <div class="grid steps">
+        <article class="card reveal"><span class="num">01</span><h3>Заявка и обсуждение</h3><p>Вы рассказываете о бизнесе и задаче, я предлагаю структуру сайта.</p></article>
+        <article class="card reveal"><span class="num">02</span><h3>Первый вариант</h3><p>Показываю готовый макет уже через 1–2 дня, чтобы вы увидели результат.</p></article>
+        <article class="card reveal"><span class="num">03</span><h3>Правки</h3><p>Дорабатываем тексты, цвета и блоки, пока вы не будете довольны.</p></article>
+        <article class="card reveal"><span class="num">04</span><h3>Оплата и запуск</h3><p>После вашего согласия договариваемся об оплате и публикуем сайт в интернете.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="incl-t">
+    <div class="wrap">
+      <p class="eyebrow reveal">Стоимость</p>
+      <h2 class="reveal" id="incl-t">Что входит <span class="g">в цену</span></h2>
+      <ul class="incl">
+        <li class="reveal">Адаптивная вёрстка<small>Сайт одинаково хорошо выглядит на телефоне и компьютере.</small></li>
+        <li class="reveal">Кнопки связи<small>Звонок, WhatsApp и Telegram прямо на странице.</small></li>
+        <li class="reveal">Форма заявки<small>Клиент оставляет данные, а заявка уходит вам в мессенджер.</small></li>
+        <li class="reveal">Размещение в интернете<small>Сайт публикуется по ссылке. Свой домен оплачивается отдельно.</small></li>
+        <li class="reveal">Правки после запуска<small>Остаюсь на связи и помогаю с изменениями.</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-t">
     <div class="wrap">
       <p class="eyebrow reveal">Преимущества</p>
-      <h2 class="reveal" id="why-title">Почему <span>я</span></h2>
+      <h2 class="reveal" id="why-t">Почему <span class="g">я</span></h2>
       <div class="grid grid-3">
         <article class="card reveal"><span class="num">⚡</span><h3>Скорость</h3><p>Быстро запускаю проекты без потери качества.</p></article>
         <article class="card reveal"><span class="num">◆</span><h3>Современный дизайн</h3><p>Аккуратная вёрстка, адаптив и актуальные тренды.</p></article>
@@ -139,76 +102,64 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 20px 3
     </div>
   </section>
 
-  <section id="request" aria-labelledby="req-title">
+  <section class="alt" aria-labelledby="rev-t">
     <div class="wrap">
-      <p class="eyebrow reveal">Консультация</p>
-      <h2 class="reveal" id="req-title">Оставьте <span>заявку</span></h2>
-      <div class="formbox reveal">
-        <label for="f-name">Ваше имя</label>
-        <input id="f-name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
-        <label for="f-need">Что хотите заказать</label>
-        <textarea id="f-need" rows="4" placeholder="Например: сайт-визитка для салона красоты"></textarea>
-        <label for="f-contact">Телефон или ссылка на соцсети</label>
-        <input id="f-contact" type="text" autocomplete="tel" placeholder="+7 ... или ссылка на ваш профиль">
-        <p class="status" id="f-status" role="status"></p>
-        <div class="actions">
-          <button class="btn" type="button" id="send-wa">Отправить в WhatsApp</button>
-          <button class="btn btn-ghost" type="button" id="send-tg">Отправить в Telegram</button>
-        </div>
+      <p class="eyebrow reveal">Отзывы</p>
+      <h2 class="reveal" id="rev-t">Что говорят <span class="g">клиенты</span></h2>
+      <div class="grid grid-3">
+        <!-- Замените текст и имя на настоящие отзывы ваших клиентов -->
+        <article class="card quote reveal"><q>Здесь будет отзыв клиента о работе над сайтом. Замените этот текст на настоящий.</q><div class="who"><span class="ava">И</span><span><b>Имя клиента</b>Сфера бизнеса</span></div></article>
+        <article class="card quote reveal"><q>Здесь будет второй отзыв: что понравилось, как быстро сделали, как прошло общение.</q><div class="who"><span class="ava">И</span><span><b>Имя клиента</b>Сфера бизнеса</span></div></article>
+        <article class="card quote reveal"><q>Здесь будет третий отзыв. Лучше попросить клиентов написать пару предложений.</q><div class="who"><span class="ava">И</span><span><b>Имя клиента</b>Сфера бизнеса</span></div></article>
       </div>
     </div>
   </section>
 
-  <section id="contacts" aria-labelledby="contact-title">
-    <div class="wrap">
-      <div class="contact reveal">
-        <p class="eyebrow">Контакты</p>
-        <h2 id="contact-title">Давайте <span>работать</span></h2>
-        <p class="name">Билал</p>
-        <a class="phone" href="tel:+79207619963">+7 (920) 761-99-63</a>
-        <div class="actions">
-          <a class="btn" href="tel:+79207619963">Позвонить</a>
-          <a class="btn btn-ghost" href="https://wa.me/79207619963" target="_blank" rel="noopener">Написать в WhatsApp</a>
-          <a class="btn btn-ghost" href="https://t.me/obscurantizm1" target="_blank" rel="noopener">Написать в Telegram</a>
+  <section id="contacts" aria-labelledby="c-t">
+    <div class="wrap cgrid">
+      <div>
+        <p class="eyebrow reveal">Контакты</p>
+        <h2 class="reveal" id="c-t">Давайте обсудим <span class="g">ваш проект</span></h2>
+        <p class="reveal" style="color:var(--muted);max-width:44ch">Расскажите, что нужно, и я отвечу в течение дня. Удобнее позвонить или написать, выберите сами.</p>
+        <div class="me reveal"><span class="ava">Б</span><span><b>Билал</b><small>Веб-разработчик, KodBilalWeb</small></span></div>
+        <div class="tiles">
+          <a class="tile reveal" href="tel:+79207619963"><span class="ic">☎</span><span><small>Позвонить</small><b>+7 (920) 761-99-63</b></span><i>↗</i></a>
+          <a class="tile reveal" href="https://wa.me/79207619963" target="_blank" rel="noopener"><span class="ic">W</span><span><small>WhatsApp</small><b>Написать в чат</b></span><i>↗</i></a>
+          <a class="tile reveal" href="https://t.me/obscurantizm1" target="_blank" rel="noopener"><span class="ic">T</span><span><small>Telegram</small><b>@obscurantizm1</b></span><i>↗</i></a>
         </div>
       </div>
-      <div class="more reveal"><a class="btn btn-ghost" href="portfolio.html">Смотреть портфолио</a></div>
+      <form class="form reveal" id="req" onsubmit="return false" novalidate>
+        <h3>Заявка на сайт</h3>
+        <p>Заполните за минуту. Заявка откроется в мессенджере готовым сообщением.</p>
+        <label class="l">Что нужно</label>
+        <div class="opts"><button class="opt" type="button" aria-pressed="false">Сайт-визитка</button><button class="opt" type="button" aria-pressed="false">Лендинг</button><button class="opt" type="button" aria-pressed="false">Индивидуальный</button><button class="opt" type="button" aria-pressed="false">Пока не знаю</button></div>
+        <label class="l" for="f-name">Ваше имя</label>
+        <input id="f-name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+        <label class="l" for="f-contact">Телефон или ссылка на соцсети</label>
+        <input id="f-contact" type="text" autocomplete="tel" placeholder="+7 ... или @ник, или ссылка">
+        <label class="l" for="f-task">О задаче</label>
+        <textarea id="f-task" rows="3" placeholder="Для какого бизнеса сайт, что важно показать"></textarea>
+        <label class="chk"><input type="checkbox" id="f-ok"><span>Я согласен(на) на обработку персональных данных и принимаю <a href="privacy.html" target="_blank">Политику конфиденциальности</a></span></label>
+        <p class="status" id="status" role="status"></p>
+        <div class="btns">
+          <button class="btn" type="button" id="send-wa">Отправить в WhatsApp</button>
+          <button class="btn btn-ghost" type="button" id="send-tg">Отправить в Telegram</button>
+        </div>
+      </form>
     </div>
   </section>
 </main>
 
-<footer>© KodBilalWeb</footer>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <nav aria-label="Ссылки"><a href="portfolio.html">Портфолио</a><a href="privacy.html">Политика конфиденциальности</a><a href="privacy.html#cookies">Cookie</a></nav>
+      <p style="margin-top:12px">© 2026 KodBilalWeb. Все права защищены.</p>
+    </div>
+    <p class="made">Сайт создан <b>KodBilalWeb</b> · Билал</p>
+  </div>
+</footer>
 
-<script>
-document.documentElement.classList.add('js');
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-(function(){
-  var $=function(id){return document.getElementById(id)},st=$('f-status');
-  function build(){
-    var n=$('f-name').value.trim(),w=$('f-need').value.trim(),c=$('f-contact').value.trim();
-    if(!n||!c){st.className='status err';st.textContent='Укажите имя и телефон или ссылку на соцсети.';($('f-name').value.trim()?$('f-contact'):$('f-name')).focus();return null}
-    st.className='status';st.textContent='';
-    return 'Здравствуйте! Меня зовут '+n+'. Хочу записаться на консультацию.'+(w?' Что нужно: '+w+'.':'')+' Мои контакты: '+c
-  }
-  function copy(t){
-    try{if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t)}}catch(e){}
-    var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
-    try{document.execCommand('copy')}catch(e){}a.remove();return Promise.resolve()
-  }
-  $('send-wa').addEventListener('click',function(){
-    var t=build();if(!t)return;
-    window.open('https://wa.me/79207619963?text='+encodeURIComponent(t),'_blank','noopener')
-  });
-  $('send-tg').addEventListener('click',function(){
-    var t=build();if(!t)return;
-    copy(t).then(function(){
-      st.textContent='Текст скопирован. Вставьте его в чат Telegram и отправьте.';
-      window.open('https://t.me/obscurantizm1','_blank','noopener')
-    })
-  });
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
