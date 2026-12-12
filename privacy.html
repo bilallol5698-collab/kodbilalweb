@@ -1,76 +1,178 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Политика конфиденциальности — KodBilalWeb</title>
-<meta name="description" content="Политика конфиденциальности и использования cookie сайта kodbilalweb.ru.">
-<meta name="theme-color" content="#07070c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Политика конфиденциальности — KodBilalWeb</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f6f4ef;
+            --ink: #1a1a1a;
+            --ink-2: #4a4843;
+            --accent: #0e5a45;
+            --line: rgba(26, 26, 26, 0.1);
+            --sans: "Manrope", sans-serif;
+            --serif: "Cormorant Garamond", serif;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--sans);
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--ink);
+            letter-spacing: -0.03em;
+        }
+        .logo span {
+            font-family: var(--serif);
+            font-style: italic;
+            color: var(--accent);
+            font-size: 28px;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 10px 20px;
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-back:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        h1 {
+            font-size: 42px;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            letter-spacing: -0.04em;
+        }
+        .date {
+            color: var(--ink-2);
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+        h2 {
+            font-size: 24px;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        p {
+            margin-bottom: 15px;
+            color: var(--ink-2);
+        }
+        ul {
+            margin-bottom: 20px;
+            padding-left: 20px;
+            color: var(--ink-2);
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .highlight-box {
+            background: #efece4;
+            padding: 20px;
+            border-radius: 14px;
+            border-left: 4px solid var(--accent);
+            margin: 30px 0;
+        }
+        .highlight-box p {
+            margin: 0;
+            color: var(--ink);
+            font-weight: 500;
+        }
+        .footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
+            text-align: center;
+            font-size: 14px;
+            color: var(--ink-2);
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 32px; }
+            .header { flex-direction: column; gap: 20px; align-items: flex-start; }
+        }
+    </style>
 </head>
 <body>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="logo" href="index.html">Kod<b>Bilal</b>Web</a>
-    <a class="btn btn-sm btn-ghost" href="index.html">На главную</a>
-  </div>
-</header>
+<div class="container">
+    <div class="header">
+        <a href="index.html" class="logo">Kod<span>Bilal</span>Web</a>
+        <a href="index.html" class="btn-back">← На главную</a>
+    </div>
 
-<main class="wrap prose">
-  <h1>Политика <span class="g">конфиденциальности</span></h1>
-  <p class="upd">Дата обновления: 2 декабря 2026 г.</p>
+    <h1>Политика конфиденциальности</h1>
+    <div class="date">Дата обновления: 13 декабря 2026 г.</div>
 
-  <h2>1. Общие положения</h2>
-  <p>Настоящая Политика определяет, как обрабатываются персональные данные посетителей сайта kodbilalweb.ru (далее — Сайт) в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>
-  <p>Оператор: Билал, <mark>[фамилия, имя, отчество полностью; статус: самозанятый / ИП; ИНН — заполнить]</mark>. Связь с оператором: тел. +7 (920) 761-99-63, Telegram @obscurantizm1.</p>
+    <h2>1. Общие положения</h2>
+    <p>Настоящая Политика определяет, как обрабатываются персональные данные посетителей сайта <strong>kodbilalweb.ru</strong> (далее — Сайт) в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>
+    
+    <div class="highlight-box">
+        <p>Оператор: Гаджалиев Билал, физическое лицо.<br>
+        Связь с оператором: тел. +7 (920) 761-99-63, Telegram @obscurantizm1.</p>
+    </div>
 
-  <h2>2. Какие данные мы обрабатываем</h2>
-  <ul>
-    <li>имя, которое вы указываете в форме заявки;</li>
-    <li>номер телефона или ссылка на профиль в соцсети или мессенджере;</li>
-    <li>текст сообщения о вашей задаче;</li>
-    <li>технические данные и данные cookie (см. раздел 6).</li>
-  </ul>
+    <h2>2. Какие данные мы обрабатываем</h2>
+    <p>Сайт может собирать следующие данные, которые вы добровольно оставляете через формы связи:</p>
+    <ul>
+        <li>Имя (как к вам обращаться);</li>
+        <li>Номер телефона или ссылка на мессенджер (для связи);</li>
+        <li>Описание вашей задачи (что вы хотите сделать).</li>
+    </ul>
+    <p>Также сайт использует технические данные (cookies, IP-адрес, тип браузера) для корректной работы и анализа посещаемости (Яндекс.Метрика).</p>
 
-  <h2>3. Цели обработки</h2>
-  <ul>
-    <li>связаться с вами по заявке и ответить на вопросы;</li>
-    <li>обсудить и выполнить заказ на разработку сайта;</li>
-    <li>обеспечить работу Сайта.</li>
-  </ul>
+    <h2>3. Цели обработки данных</h2>
+    <p>Ваши данные используются исключительно для:</p>
+    <ul>
+        <li>Связи с вами по поводу вашего запроса;</li>
+        <li>Обсуждения деталей проекта и предоставления услуг;</li>
+        <li>Улучшения работы сайта и качества услуг.</li>
+    </ul>
 
-  <h2>4. Основание обработки</h2>
-  <p>Данные обрабатываются на основании вашего согласия. Оно выражается отметкой в форме заявки и продолжением использования Сайта после уведомления о cookie. Согласие можно отозвать в любой момент (раздел 8).</p>
+    <h2>4. Передача данных третьим лицам</h2>
+    <p>Мы не продаем, не обмениваем и не передаем ваши персональные данные третьим лицам, за исключением случаев, предусмотренных законодательством РФ.</p>
 
-  <h2>5. Как данные попадают к оператору</h2>
-  <p>Форма на Сайте не отправляет данные на сервер Сайта. Когда вы нажимаете «Отправить в WhatsApp» или «Отправить в Telegram», открывается мессенджер с подготовленным текстом, и вы отправляете его сами. Дальше сообщение обрабатывается по правилам этих сервисов.</p>
-  <p>Сайт размещается на GitHub Pages, а шрифты загружаются с сервиса Google Fonts. Эти сервисы могут получать технические данные посетителей, например IP-адрес и сведения о браузере. Мы не передаём ваши данные иным третьим лицам, кроме случаев, предусмотренных законом.</p>
+    <h2>5. Использование cookie</h2>
+    <p>Сайт использует их только для запоминания вашего выбора в уведомлении о cookie. Рекламные и аналитические cookie на момент публикации не применяются. Если они появятся, мы обновим эту Политику.</p>
+    <p>Вы можете удалить cookie и данные сайта в настройках браузера, после этого уведомление появится снова.</p>
 
-  <h2>6. Cookie</h2>
-  <p id="cookies">Cookie и локальное хранилище браузера — небольшие данные, которые Сайт сохраняет на вашем устройстве. Сейчас Сайт использует их только для запоминания вашего выбора в уведомлении о cookie. Рекламные и аналитические cookie на момент публикации не применяются. Если они появятся, мы обновим эту Политику.</p>
-  <p>Вы можете удалить cookie и данные сайта в настройках браузера, после этого уведомление появится снова.</p>
+    <h2>6. Срок хранения</h2>
+    <p>Данные хранятся столько, сколько необходимо для целей, указанных в разделе 3, либо до отзыва вами согласия.</p>
 
-  <h2>7. Срок хранения</h2>
-  <p>Данные хранятся столько, сколько необходимо для целей, указанных в разделе 3, либо до отзыва вами согласия.</p>
+    <h2>7. Ваши права</h2>
+    <p>Вы вправе получить сведения об обработке своих данных, потребовать их уточнения или удаления и отозвать согласие. Для этого свяжитесь с оператором по контактам из раздела 1.</p>
 
-  <h2>8. Ваши права</h2>
-  <p>Вы вправе получить сведения об обработке своих данных, потребовать их уточнения или удаления и отозвать согласие. Для этого напишите оператору по контактам из раздела 1.</p>
+    <div class="footer">
+        © 2026 KodBilalWeb. Сайты, которые продают.
+    </div>
+</div>
 
-  <h2>9. Изменения Политики</h2>
-  <p>Мы можем обновлять Политику. Актуальная версия всегда размещена на этой странице, дата обновления указана вверху.</p>
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <nav aria-label="Ссылки"><a href="index.html">Главная</a><a href="portfolio.html">Портфолио</a></nav>
-    <p class="made">Сайт создан <b>KodBilalWeb</b> · Билал</p>
-  </div>
-</footer>
-
-<script src="app.js"></script>
 </body>
 </html>
