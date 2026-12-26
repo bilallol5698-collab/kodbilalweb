@@ -1,71 +1,26 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Портфолио — KodBilalWeb</title>
-<meta name="description" content="Работы веб-студии KodBilalWeb: салоны красоты, магазин одежды, детейлинг-центр.">
-<meta name="theme-color" content="#07070c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="logo" href="index.html">Kod<b>Bilal</b>Web</a>
-    <nav class="links" aria-label="Разделы"><a href="index.html#services">Услуги</a><a href="index.html#process">Процесс</a><a href="index.html#contacts">Контакты</a></nav>
-    <a class="btn btn-sm btn-ghost" href="index.html">На главную</a>
-  </div>
-</header>
-
-<main class="wrap">
-  <div class="phead">
-    <p class="eyebrow">Портфолио</p>
-    <h1>Мои <span class="g">работы</span></h1>
-    <p>Нажмите на карточку, чтобы открыть сайт в новой вкладке.</p>
-  </div>
-  <div class="pgrid" id="pgrid"></div>
-
-  <section class="form reveal" style="margin-bottom:60px;text-align:center;padding:48px 22px" aria-labelledby="cta-t">
-    <h2 id="cta-t" style="margin-bottom:22px">Хотите такой же сайт? <span class="g">Напишите мне</span></h2>
-    <div class="btns" style="justify-content:center;align-items:center">
-      <a class="btn" style="width:auto" href="index.html#contacts">Оставить заявку</a>
-      <a class="btn btn-ghost" style="width:auto" href="https://wa.me/79207619963" target="_blank" rel="noopener">WhatsApp</a>
-    </div>
-  </section>
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <div>
-      <nav aria-label="Ссылки"><a href="index.html">Главная</a><a href="privacy.html">Политика конфиденциальности</a><a href="privacy.html#cookies">Cookie</a></nav>
-      <p style="margin-top:12px">© 2026 KodBilalWeb. Все права защищены.</p>
-    </div>
-    <p class="made">Сайт создан <b>KodBilalWeb</b> · Билал</p>
-  </div>
-</footer>
-
-<script src="app.js"></script>
-<script>
-var WORKS=[
- {t:'Barbie Shop',c:'Салон красоты',u:'https://barbie-salon-novokisino.netlify.app',d:'Нежный современный сайт салона с услугами, ценами, галереей и контактами.',g:'#f9c3d5,#d9578b'},
- {t:'«М. Арт»',c:'Салон красоты',u:'https://bilallol5698-collab.github.io/m-art/',d:'Салон полного цикла в Реутове: прайс, калькулятор услуг и онлайн-запись.',g:'#3a1626,#e68aa8'},
- {t:'Ann Lashbar',c:'Студия и школа',u:'https://bilallol5698-collab.github.io/Ann-Lashbar/',d:'Студия ресниц и академия лэшмейкеров: прайс-конструктор и запись на курс.',g:'#2a1c3d,#9a6bd6'},
- {t:'«Дива»',c:'Салон красоты',u:'https://bilallol5698-collab.github.io/Divasalonkrasoty/',d:'Салон в Реутове с мастерами, галереей и онлайн-записью через WhatsApp.',g:'#4a2330,#d4a45c'},
- {t:'TIME OUT',c:'Магазин одежды',u:'https://bilallol5698-collab.github.io/Time-Out/',d:'Фэшн-магазин: каталог, denim-коллекция и быстрый запрос о наличии.',g:'#1d1d1b,#6b6a63'},
- {t:'BLACKLINE',c:'Детейлинг-центр',u:'https://bilallol5698-collab.github.io/BlacKline/',d:'Премиальный детейлинг в Новокосино: услуги, процесс и контакты.',g:'#0b1020,#26407c'}
-];
-document.getElementById('pgrid').innerHTML=WORKS.map(function(w){
- var shot='https://s0.wp.com/mshots/v1/'+encodeURIComponent(w.u)+'?w=900&h=675';
- return '<a class="pcard reveal" href="'+w.u+'" target="_blank" rel="noopener" aria-label="Открыть сайт '+w.t+'">'
- +'<div class="shot" style="background:linear-gradient(145deg,'+w.g+')">'+w.t+'<img src="'+shot+'" alt="Главный экран сайта '+w.t+'" loading="lazy" onerror="this.remove()"><span class="cat">'+w.c+'</span></div>'
- +'<div class="pinfo"><h3>'+w.t+'</h3><p>'+w.d+'</p><span class="go">Открыть сайт ↗</span></div></a>'
-}).join('');
-document.querySelectorAll('.pcard').forEach(function(el){el.classList.add('reveal')});
-(function(){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});document.querySelectorAll('.pcard').forEach(function(el){io.observe(el)})})();
-</script>
-</body>
-</html>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфолио веб-студии KodBilalWeb</title><meta name="description" content="Сайты сферы услуг, каталоги, приложения и собственные продукты KodBilalWeb. Задачи, решения и реальные экраны.">
+<link rel="canonical" href="https://kodbilalweb.ru/portfolio.html"><meta name="theme-color" content="#faf9f4">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:url" content="https://kodbilalweb.ru/portfolio.html"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="KodBilalWeb"><meta property="og:type" content="website">
+<meta property="og:title" content="Портфолио веб-студии KodBilalWeb"><meta property="og:description" content="Сайты сферы услуг, каталоги, приложения и собственные продукты KodBilalWeb. Задачи, решения и реальные экраны.">
+<meta property="og:image" content="https://kodbilalweb.ru/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="KodBilalWeb — сайты и приложения для бизнеса">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kodbilalweb.ru/assets/share.jpg"><meta name="twitter:title" content="Портфолио веб-студии KodBilalWeb"><meta name="twitter:description" content="Сайты сферы услуг, каталоги, приложения и собственные продукты KodBilalWeb. Задачи, решения и реальные экраны.">
+<link rel="preload" href="assets/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"KodBilalWeb","url":"https://kodbilalweb.ru/","logo":"https://kodbilalweb.ru/assets/icon.svg","telephone":"+79207619963","sameAs":["https://t.me/kodbilalweb"]}</script>
+</head><body id="top"><a href="#main" class="skip">К содержанию</a>
+<header><div class="wrap bar"><a class="logo" href="/" aria-label="KodBilalWeb — главная">Kod<em>Bilal</em>Web</a><nav id="nav" aria-label="Разделы"><a href="/#top">Главная</a><a href="/#services">Услуги</a><a href="/#works">Портфолио</a><a href="/#price">Стоимость</a><a href="/#team">Команда</a><a href="/#about">О студии</a><a href="/#contacts">Контакты</a></nav><a class="btn" href="/#contacts">Обсудить проект <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button class="burger" aria-controls="nav" aria-expanded="false" aria-label="Меню"><span></span></button></div></header>
+<main id="main"><section class="wrap band" id="works">
+<div class="heading"><h1>Портфолио</h1></div>
+<div class="filters" aria-label="Категории"><button aria-pressed="true">Все</button><button aria-pressed="false">Услуги</button><button aria-pressed="false">Каталоги</button><button aria-pressed="false">Продукты</button><button aria-pressed="false">Приложения</button><button aria-pressed="false">Красота</button></div>
+<div class="gallery"><a href="blackline.html" data-category="Услуги"><div class="cover"><img loading="lazy" src="assets/blackline.webp" width="1440" height="960" alt="Сайт — Blackline"></div><h3>Blackline <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><span>Автодетейлинг · Демонстрационная работа</span></a><a href="time-out.html" data-category="Каталоги"><div class="cover"><img loading="lazy" src="assets/time-out.webp" width="1440" height="960" alt="Сайт — TIME OUT"></div><h3>TIME OUT <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><span>Магазин одежды · Демонстрационная работа</span></a><a href="workspace.html" data-category="Продукты"><div class="cover"><div class="product"><div>Kod<em>Bilal</em>Web<br>Workspace</div></div></div><h3>KodBilalWeb Workspace <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><span>Платформа для команды · Свой продукт</span></a><a href="kolokolnya.html" data-category="Услуги"><div class="cover"><img loading="lazy" src="assets/kolokolnya.webp" width="1440" height="960" alt="Сайт — Колокольня"></div><h3>Колокольня <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><span>Кофейня в Реутове · Демонстрационная работа</span></a><a href="velo.html" data-category="Услуги"><div class="cover"><img loading="lazy" src="assets/velo.webp" width="1440" height="960" alt="Сайт — Веломастерская №1"></div><h3>Веломастерская №1 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><span>Ремонт велосипедов · Демонстрационная работа</span></a><a href="game.html" data-category="Приложения"><div class="cover"><img loading="lazy" src="assets/game.webp" width="1440" height="960" alt="Сайт — Игровая зона"></div><h3>Игровая зона <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><span>Веб-приложение · Демонстрационная работа</span></a><a href="sharmtaim.html" data-category="Красота"><div class="cover"><img loading="lazy" src="assets/sharmtaim.webp" width="1440" height="960" alt="Сайт — ШармТайм"></div><h3>ШармТайм <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><span>Салон красоты · Демонстрационная работа</span></a><a href="aibasheva.html" data-category="Красота"><div class="cover"><img loading="lazy" src="assets/aibasheva.webp" width="1440" height="960" alt="Сайт — Айбашева"></div><h3>Айбашева <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><span>Студия красоты · Демонстрационная работа</span></a><a href="barbie.html" data-category="Красота"><div class="cover"><img loading="lazy" src="assets/barbie.webp" width="1440" height="960" alt="Сайт — Barbie shop"></div><h3>Barbie shop <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><span>Салон красоты · Демонстрационная работа</span></a><a href="m-art.html" data-category="Красота"><div class="cover"><img loading="lazy" src="assets/m-art.webp" width="1440" height="960" alt="Сайт — М. Арт"></div><h3>М. Арт <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><span>Салон красоты · Демонстрационная работа</span></a><a href="ann-lashbar.html" data-category="Красота"><div class="cover"><img loading="lazy" src="assets/ann-lashbar.webp" width="1440" height="960" alt="Сайт — Ann Lashbar"></div><h3>Ann Lashbar <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><span>Студия и школа · Демонстрационная работа</span></a><a href="diva.html" data-category="Красота"><div class="cover"><img loading="lazy" src="assets/diva.webp" width="1440" height="960" alt="Сайт — Дива"></div><h3>Дива <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><span>Салон красоты · Демонстрационная работа</span></a></div></section></main>
+<footer><div class="wrap"><a class="logo" href="/" aria-label="KodBilalWeb — главная">Kod<em>Bilal</em>Web</a><a href="privacy.html">Конфиденциальность</a><a href="https://workspace.kodbilalweb.ru">Workspace ↗</a><a href="#top">Наверх ↑</a></div></footer>
+<dialog aria-labelledby="consultant"><button class="close" aria-label="Закрыть">×</button><h2 id="consultant">ИИ-консультант</h2>
+<p class="fine">Сообщения обрабатывает OpenAI. Не вводите личные данные и закрытую информацию. Проверяйте ответы с командой.</p>
+<div id="messages" role="log"></div><p role="status" id="chatStatus"></p>
+<form id="chat"><label>Вопрос о проекте<textarea maxlength="900" required rows="3" placeholder="Например, как принимать заказы из каталога?"></textarea></label>
+<div class="actions"><button disabled>Спросить</button><button type="button" class="secondary" id="transfer" hidden>В заявку</button></div></form><a class="link" href="/#contacts">Связаться с командой ↗</a></dialog>
+</body></html>

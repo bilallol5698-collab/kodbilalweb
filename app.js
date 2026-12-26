@@ -1,85 +1,321 @@
-document.documentElement.classList.add('js');
-
-// Появление блоков при прокрутке
-(function(){
-  var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-})();
-
-// Баннер cookie: показывается при первом заходе
-(function(){
-  var K='kbw_cookie';
-  try{if(localStorage.getItem(K))return}catch(e){}
-  var b=document.createElement('div');
-  b.className='cookie';b.setAttribute('role','dialog');b.setAttribute('aria-label','Использование cookie');
-  b.innerHTML='<p>Мы используем cookie, чтобы сайт работал корректно и запоминал ваш выбор. Продолжая пользоваться сайтом, вы соглашаетесь с <a href="privacy.html#cookies">Политикой конфиденциальности</a>.</p><div class="cb"><button class="btn btn-sm" type="button" data-v="all">Принять</button><button class="btn btn-sm btn-ghost" type="button" data-v="ess">Только необходимые</button></div>';
-  document.body.appendChild(b);
-  setTimeout(function(){b.classList.add('on')},700);
-  b.addEventListener('click',function(e){
-    var v=e.target.getAttribute('data-v');if(!v)return;
-    try{localStorage.setItem(K,v)}catch(err){}
-    b.classList.remove('on');setTimeout(function(){b.remove()},800)
-  });
-})();
-
-// Форма заявки: собирает сообщение и открывает мессенджер
-(function(){
-  var f=document.getElementById('req');if(!f)return;
-  var $=function(id){return document.getElementById(id)},st=$('status'),svc='';
-  f.querySelectorAll('.opt').forEach(function(o){o.addEventListener('click',function(){
-    f.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed',x===o)});svc=o.textContent
-  })});
-  function build(){
-    var n=$('f-name').value.trim(),c=$('f-contact').value.trim(),t=$('f-task').value.trim();
-    if(!n||!c){st.className='status err';st.textContent='Укажите имя и телефон или ссылку на соцсети.';$(n?'f-contact':'f-name').focus();return null}
-    if(!$('f-ok').checked){st.className='status err';st.textContent='Нужно согласие на обработку персональных данных.';return null}
-    st.className='status';st.textContent='';
-    return 'Здравствуйте! Меня зовут '+n+'. Хочу заказать сайт.'+(svc?' Формат: '+svc+'.':'')+(t?' О задаче: '+t+'.':'')+' Мои контакты: '+c
+import { estimate, range, breakdown, validContact } from './pricing.js'
+/** @returns {any} */
+const $ = (selector) => document.querySelector(selector)
+const all = (selector) => Array.from(document.querySelectorAll(selector))
+const nav = $('nav'),
+  burger = $('.burger')
+function menu(open) {
+  nav.classList.toggle('open', open)
+  burger.setAttribute('aria-expanded', open)
+}
+burger.onclick = () => {
+  menu(!nav.classList.contains('open'))
+  if (nav.classList.contains('open')) nav.firstChild.focus()
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) {
+    menu(false)
+    burger.focus()
   }
-  $('send-wa').addEventListener('click',function(){var t=build();if(t)window.open('https://wa.me/79207619963?text='+encodeURIComponent(t),'_blank','noopener')});
-  $('send-tg').addEventListener('click',function(){
-    var t=build();if(!t)return;
-    var done=function(){st.textContent='Текст скопирован. Вставьте его в чат Telegram и отправьте.';window.open('https://t.me/obscurantizm1','_blank','noopener')};
-    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,done)}
-    else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}
-  });
-})();
-
-// Консультант: клиент сам выбирает вопрос, помощник отвечает готовым текстом
-(function(){
-  var C=[['Позвонить','tel:+79207619963'],['WhatsApp','https://wa.me/79207619963'],['Telegram','https://t.me/obscurantizm1'],['Оставить заявку','index.html#contacts']];
-  var Q=[
-   {q:'Сколько стоит сайт?',a:'Сайт-визитка — от 3000 руб, лендинг — от 5000 руб, индивидуальные проекты — по запросу. В цену входят адаптивная вёрстка, кнопки связи, форма заявки, размещение в интернете и правки после запуска. Свой домен оплачивается отдельно.'},
-   {q:'Как проходит работа?',a:'Четыре шага: 1) вы рассказываете о бизнесе и задаче; 2) я показываю первый вариант за 1–2 дня; 3) мы вносим правки; 4) после вашего согласия договариваемся об оплате и запускаем сайт.'},
-   {q:'Сколько ждать первый вариант?',a:'Первый вариант я показываю уже через 1–2 дня после обсуждения задачи.'},
-   {q:'Когда нужно платить?',a:'Сначала вы смотрите готовый первый вариант и только потом, если он вам подходит, мы договариваемся об оплате.'},
-   {q:'Что нужно от меня?',a:'Расскажите о бизнесе и о том, что хотите показать. Если есть логотип, фото, цены и контакты, пришлите их. Если чего-то нет, я предложу структуру и помогу с текстами.'},
-   {q:'Нужен ли свой домен?',a:'Сайт можно разместить по обычной ссылке, но собственный адрес вида «ваш-бизнес.ru» выглядит солиднее. Домен покупается отдельно, а подключить его к сайту я помогу.'},
-   {q:'Будет ли сайт на телефоне?',a:'Да, вёрстка адаптивная: сайт одинаково удобно открывается на телефоне, планшете и компьютере.'},
-   {q:'Покажите примеры работ',a:'Все мои работы собраны в портфолио: салоны красоты, магазин одежды и детейлинг-центр.',l:[['Открыть портфолио','portfolio.html']]},
-   {q:'Как с вами связаться?',a:'Позвоните, напишите в мессенджер или оставьте заявку, я отвечу в течение дня.',l:C}
-  ];
-  var fab=document.createElement('button');
-  fab.className='chat-fab';fab.type='button';fab.setAttribute('aria-expanded','false');
-  fab.innerHTML='<span class="ci">?</span>Задать вопрос';
-  var box=document.createElement('div');
-  box.className='chat';box.setAttribute('role','dialog');box.setAttribute('aria-label','Консультант');
-  box.innerHTML='<div class="ch"><span class="ava">K</span><span><b>Консультант</b><small>Автоматический помощник</small></span><button type="button" aria-label="Закрыть">×</button></div><div class="cm" aria-live="polite"></div><div class="cq"></div>';
-  document.body.appendChild(fab);document.body.appendChild(box);
-  var cm=box.querySelector('.cm'),cq=box.querySelector('.cq'),started=false;
-  function add(cls,html){var d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;cm.appendChild(d);cm.scrollTop=cm.scrollHeight;return d}
-  function links(l){return l?'<br>'+l.map(function(x){return '<a href="'+x[1]+'"'+(x[1].indexOf('http')==0?' target="_blank" rel="noopener"':'')+'>'+x[0]+'</a>'}).join(''):''}
-  function ask(i){
-    add('me',Q[i].q);
-    var t=add('bot','<span class="dots"><i></i><i></i><i></i></span>');
-    setTimeout(function(){t.innerHTML=Q[i].a+links(Q[i].l);cm.scrollTop=cm.scrollHeight},650)
+})
+document.addEventListener('click', (e) => {
+  if (!burger.contains(e.target)) menu(false)
+})
+document.addEventListener('focusin', (e) => {
+  if (!nav.contains(e.target) && !burger.contains(e.target)) menu(false)
+})
+for (const b of all('.filters button'))
+  b.onclick = () => {
+    for (const a of all('[data-category]'))
+      a.hidden = b.textContent !== 'Все' && b.textContent !== a.dataset.category
+    for (const item of all('.filters button')) item.setAttribute('aria-pressed', item === b)
   }
-  Q.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x.q;b.onclick=function(){ask(i)};cq.appendChild(b)});
-  function open(v){
-    box.classList.toggle('on',v);fab.setAttribute('aria-expanded',v);
-    if(v&&!started){started=true;add('bot','Здравствуйте! Я автоматический помощник KodBilalWeb. Выберите вопрос ниже, и я отвечу.')}
+function carousel() {
+  const slides = all('.screen'),
+    labels = all('figcaption a')
+  let current = 0
+  // Project the screenshot onto the four inner display corners in studio.webp.
+  new ResizeObserver(() => {
+    const s = $('.studio').clientWidth / 1402
+    const [x, y] = [175, 188],
+      [u, v] = [959, 200],
+      [r, t] = [1000, 715],
+      [a, b] = [220, 760]
+    const dx = x - u + r - a,
+      dy = y - v + t - b,
+      det = (u - r) * (b - t) - (a - r) * (v - t)
+    const g = (dx * (b - t) - dy * (a - r)) / det,
+      h = ((u - r) * dy - (v - t) * dx) / det
+    const w = 784,
+      k = 572
+    for (const el of slides) {
+      Object.assign(el.style, {
+        left: x * s + 'px',
+        top: y * s + 'px',
+        width: w * s + 'px',
+        height: k * s + 'px',
+        transform:
+          'matrix3d(' +
+          [
+            ((u - x) * (1 + g)) / w,
+            ((v - y) * (1 + g)) / w,
+            0,
+            g / (w * s),
+            ((a - x) * (1 + h)) / k,
+            ((b - y) * (1 + h)) / k,
+            0,
+            h / (k * s),
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+          ].join(',') +
+          ')',
+      })
+    }
+  }).observe($('.studio'))
+  all('.controls button').forEach(
+    (btn, i) =>
+      (btn.onclick = () => {
+        current = (current + (i ? 1 : -1) + slides.length) % slides.length
+        slides.forEach((el, j) => {
+          const img = el.firstChild
+          if (j === current && !img.src) img.src = img.dataset.src
+          labels[j].hidden = el.hidden = j !== current
+        })
+        $('.controls span').textContent = '0' + (current + 1) + ' / 0' + slides.length
+      }),
+  )
+}
+const order = $('#order'),
+  calc = $('#calc')
+let attachment = null
+function calculator() {
+  let step = 0
+  const steps = all('fieldset')
+  const selection = () => {
+    const data = new FormData(calc)
+    return {
+      type: data.get('type'),
+      pages: Number(data.get('pages')),
+      design: data.get('design'),
+      features: data.getAll('features'),
+      deadline: data.get('deadline'),
+    }
   }
-  fab.onclick=function(){open(!box.classList.contains('on'))};
-  box.querySelector('.ch button').onclick=function(){open(false)};
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false)});
-})();
+  function render() {
+    steps.forEach((el, i) => (el.hidden = i !== step))
+    $('#progress').textContent = 'Шаг ' + (step + 1) + ' из 3'
+    $('#back').hidden = !step
+    $('#next').textContent = step === 2 ? 'В заявку ↓' : 'Далее →'
+    $('output').textContent = calc.checkValidity() ? range(estimate(selection())) : 'От 1 до 100 страниц'
+    if (step === 2) $('#recap').textContent = breakdown(selection())
+  }
+  function move(n) {
+    step += n
+    render()
+    steps[step].querySelector('select').focus()
+  }
+  calc.oninput = render
+  $('#back').onclick = () => move(-1)
+  calc.onsubmit = (e) => {
+    e.preventDefault()
+    if (step < 2) return move(1)
+    attachment = selection()
+    order.elements.type.value = attachment.type
+    order.elements.deadline.value = attachment.deadline
+    $('#attachment').hidden = false
+    $('#attachment p').textContent = breakdown(attachment)
+    location.hash = 'contacts'
+    order.elements.name.focus()
+  }
+  $('#attachment button').onclick = detach
+  order.elements.type.onchange = detach
+  order.elements.deadline.oninput = detach
+  render()
+}
+function detach() {
+  attachment = null
+  $('#attachment').hidden = true
+}
+async function request(path, data) {
+  const r = await fetch('/api/' + path, {
+    ...(data
+      ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }
+      : {}),
+    signal: AbortSignal.timeout(26000),
+  })
+  if (!r.ok || !r.headers.get('content-type')?.includes('application/json'))
+    throw Error(
+      r.status === 429
+        ? 'Лимит запросов исчерпан. Попробуйте позже.'
+        : r.status === 400
+          ? 'Проверьте заполнение полей.'
+          : 'Сервис недоступен. Попробуйте позже.',
+    )
+  return r.json()
+}
+const status =
+  order && document.querySelector('meta[name=kbw-api]')
+    ? request('status', null).catch(() => ({}))
+    : Promise.resolve({})
+async function orders() {
+  const submit = $('#order [type=submit]'),
+    feedback = $('#feedback'),
+    manual = $('#manual')
+  const fields = order.elements
+  function data() {
+    const result = Object.fromEntries([...new FormData(order)].map(([k, v]) => [k, String(v).trim()]))
+    return { ...result, consent: fields.consent.checked, estimate: attachment }
+  }
+  function validate() {
+    fields.contact.setCustomValidity(
+      validContact(fields.contact.value.trim())
+        ? ''
+        : 'Укажите телефон с кодом страны, почту или @имя в Telegram',
+    )
+    for (const field of [fields.name, fields.task])
+      field.setCustomValidity(
+        field.value.trim().length < field.minLength
+          ? 'Минимум ' + field.minLength + ' символов без пробелов по краям'
+          : '',
+      )
+    return order.reportValidity()
+  }
+  order.oninput = (e) => {
+    e.target.setCustomValidity('')
+    feedback.textContent = ''
+    manual.hidden = true
+  }
+  $('#copy').onclick = async () => {
+    if (!validate()) return
+    const values = data()
+    const message = [
+      'Заявка KodBilalWeb',
+      ...all('.fields label').map(
+        (label) =>
+          label.firstChild.textContent.replace(' *', '') + ': ' + (values[label.lastChild.name] || '—'),
+      ),
+      attachment ? breakdown(attachment) : '',
+    ].join('\n')
+    try {
+      await navigator.clipboard.writeText(message)
+      feedback.textContent = 'Скопировано. Вставьте текст в чат и отправьте. '
+      for (const link of all('.contact a').slice(1, 3)) {
+        const a = link.cloneNode(true)
+        a.className = 'link'
+        a.target = '_blank'
+        a.rel = 'noopener'
+        feedback.append(a, document.createTextNode(' '))
+      }
+    } catch {
+      manual.hidden = false
+      manual.value = message
+      manual.select()
+      feedback.textContent = 'Скопируйте текст вручную и отправьте в мессенджере.'
+    }
+  }
+  order.onsubmit = async (e) => {
+    e.preventDefault()
+    if (submit.disabled || !validate()) return
+    const payload = data()
+    for (const f of fields) f.disabled = true
+    feedback.textContent = 'Отправляем…'
+    try {
+      const result = await request('order', payload)
+      if (result.accepted !== true || !result.id) throw Error('Нет подтверждения от сервера.')
+      order.reset()
+      detach()
+      manual.hidden = true
+      feedback.textContent = 'Заявка принята. Номер — ' + result.id
+    } catch (err) {
+      feedback.textContent =
+        'Отправка не подтверждена. ' +
+        (err.name === 'TimeoutError' ? 'Время ожидания истекло.' : err.message)
+    } finally {
+      for (const f of fields) f.disabled = false
+    }
+  }
+  $('#availability').textContent = 'Проверяем подключение…'
+  const ready = (await status).orders === true
+  submit.disabled = !ready
+  $('#availability').textContent = ready
+    ? '* Обязательные поля.'
+    : 'Онлайн-приём не подключён или временно недоступен. Скопируйте заявку и отправьте её в Telegram или WhatsApp.'
+}
+function assistantChat() {
+  const dialog = $('dialog'),
+    chat = $('#chat'),
+    input = $('#chat textarea'),
+    send = $('#chat button'),
+    transfer = $('#transfer'),
+    log = $('#messages'),
+    info = $('#chatStatus')
+  const history = []
+  $('.close').onclick = () => dialog.close()
+  $('dialog a').onclick = () => dialog.close()
+  for (const btn of all('[data-chat]'))
+    btn.onclick = async () => {
+      dialog.showModal()
+      info.textContent = 'Проверяем подключение…'
+      const ready = (await status).ai === true
+      info.textContent = ready ? '' : 'ИИ сейчас недоступен. Можно заполнить заявку самостоятельно.'
+      chat.hidden = !ready
+      send.disabled = !ready || history.length % 2 === 1
+    }
+  function add(role, content) {
+    history.push({ role, content })
+    const p = document.createElement('p')
+    p.textContent = (role === 'user' ? 'Вы · ' : 'ИИ · ') + content
+    log.append(p)
+    log.scrollTop = log.scrollHeight
+  }
+  chat.onsubmit = async (e) => {
+    e.preventDefault()
+    const prompt = input.value.trim()
+    if (!prompt || send.disabled) return
+    send.disabled = true
+    input.disabled = true
+    transfer.hidden = true
+    add('user', prompt)
+    info.textContent = 'Ждём ответ…'
+    try {
+      const result = await request('chat', { messages: history.slice(-9) })
+      if (!result.answer) throw Error('Не удалось получить ответ.')
+      add('assistant', result.answer)
+      input.value = ''
+      info.textContent = 'Проверьте ответ. Последний текст можно добавить в описание задачи.'
+      transfer.hidden = false
+    } catch (err) {
+      info.textContent = 'Ответ не получен. ' + err.message
+      history.pop()
+      log.lastChild.remove()
+    } finally {
+      input.disabled = false
+      send.disabled = false
+      input.focus()
+    }
+  }
+  transfer.onclick = () => {
+    const task = order.elements.task
+    const value = (task.value + '\n' + history.at(-1).content).trim()
+    if (value.length > task.maxLength) {
+      info.textContent = 'Текст длиннее 3000 символов. Попросите сократить задание.'
+      return
+    }
+    task.value = value
+    task.setCustomValidity('')
+    dialog.close()
+    task.focus()
+  }
+}
+if (order) {
+  carousel()
+  calculator()
+  orders()
+  assistantChat()
+}
