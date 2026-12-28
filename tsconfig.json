@@ -7,5 +7,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["app.js", "pricing.js", "src/*.js", "server.js", "tests/*.js"]
+  "include": ["app.js", "assets/*.js", "pricing.js", "src/*.js", "server.js", "tests/*.js"]
 }

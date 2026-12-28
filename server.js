@@ -115,7 +115,7 @@ export function createApp(env, db, transport = fetch) {
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
     res.setHeader(
       'Content-Security-Policy',
-      "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'self'; script-src 'self'",
+      "default-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'self'; script-src 'self'",
     )
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
     if (!path.startsWith('/api/')) {

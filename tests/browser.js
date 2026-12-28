@@ -1,3 +1,4 @@
+import { testDemos } from './demos.js'
 import { chromium } from 'playwright'
 import { DatabaseSync } from 'node:sqlite'
 import { once } from 'node:events'
@@ -34,6 +35,17 @@ try {
     if (msg.type() === 'error') errors.push(msg.text())
   })
   const files = readdirSync('dist').filter((f) => f.endsWith('.html'))
+  const demos = ['atlas', 'bereg', 'legche', 'sera', 'smena']
+  const expected = [
+    'index',
+    'portfolio',
+    'privacy',
+    'lash',
+    'workspace',
+    ...demos,
+    ...demos.map((name) => 'demo-' + name),
+  ]
+  assert.deepEqual(files.sort(), expected.map((id) => id + '.html').sort())
   const targets = new Set(),
     ids = new Set()
   mkdirSync('.local/screens', { recursive: true })
@@ -56,12 +68,12 @@ try {
         targets.add(href.slice(locationOrigin().length).replace(/^\/(?=#|$)/, '/index.html'))
     for (const width of [320, 360, 390, 430, 768, 1024, 1440, 1920]) {
       await p.setViewportSize({ width, height: width <= 430 ? 844 : 960 })
+      await p.evaluate(
+        () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+      )
       const overflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
       assert.equal(overflow, 0, file + ' at ' + width)
-      if (
-        [390, 1440].includes(width) &&
-        ['index.html', 'portfolio.html', 'blackline.html'].includes(file)
-      )
+      if ([390, 1440].includes(width) && ['index.html', 'portfolio.html', 'atlas.html'].includes(file))
         await shot(file + '-' + width)
     }
   }
@@ -73,11 +85,19 @@ try {
   await p.setViewportSize({ width: 360, height: 800 })
   await p.goto(env.APP_ORIGIN + '/')
   await p.click('.burger')
-  await p.click('nav a[href="/#services"]')
-  assert.equal(await p.isVisible('nav'), false)
-  await p.click('summary')
-  await p.click('.controls button:last-child')
-  assert.match(await p.innerText('figcaption'), /Blackline/)
+  await p.click('#mobile-menu a[href="/#services"]')
+  assert.equal(await p.getAttribute('.burger', 'aria-expanded'), 'false')
+  assert.equal(await p.locator('.shot__bar i').count(), 9)
+  assert.equal(await p.locator('.shot').count(), 3)
+  await p.locator('#services .faq__q').first().click()
+  assert.equal(await p.locator('#services .is-open').count(), 1)
+  await p.click('#q1')
+  assert.match(await p.innerText('#a1'), /10 000/)
+  await p.click('.kb-fab')
+  await p.click('.kb-q button:text("Сколько стоит сайт?")')
+  await p.waitForSelector('.kb-m a[href="#price"]')
+  await p.keyboard.press('Escape')
+  assert.equal(await p.getAttribute('.kb-fab', 'aria-expanded'), 'false')
   await p.click('#order [type=submit]')
   assert.equal(received.lead.estimate.pages, 0)
   await p.fill('[name=pages]', '4')
@@ -88,7 +108,7 @@ try {
   await p.click('#next')
   await p.click('#next')
   assert.ok(await p.isVisible('#attachment'))
-  await p.locator('[data-chat]').last().click()
+  await p.locator('#order-section [data-chat]').click()
   await p.fill('#chat textarea', 'Нужен сайт')
   await p.click('#chat button')
   await p.click('#transfer')
@@ -101,11 +121,58 @@ try {
   assert.equal(received.lead.estimate.pages, 4)
   assert.deepEqual(received.lead.estimate.features, ['Онлайн-запись'])
   await p.goto(env.APP_ORIGIN + '/portfolio.html')
+  await p.setViewportSize({ width: 1440, height: 940 })
+  assert.equal(await p.locator('.gallery a').count(), 7)
+  await p.click('.gallery a[href="atlas.html"]')
+  assert.equal(await p.getAttribute('.case-top a.btn', 'href'), 'demo-atlas.html')
+  await p.click('.case-top a.link')
+  await p.waitForSelector('.gallery a')
+  const [firstLeft, secondLeft] = await p
+    .locator('.gallery a')
+    .evaluateAll((nodes) => nodes.slice(0, 2).map((node) => node.getBoundingClientRect().left))
+  assert.ok(secondLeft > firstLeft, 'Portfolio should display multiple columns on desktop')
+  await p.setViewportSize({ width: 360, height: 800 })
   await p.click('button:text("Продукты")')
   assert.equal(await p.locator('.gallery a:visible').count(), 1)
+  await p.emulateMedia({ reducedMotion: 'no-preference' })
+  await p.goto(env.APP_ORIGIN + '/')
+  assert.equal(
+    await p.locator('.marquee__track').evaluate((el) => getComputedStyle(el).animationName),
+    'marquee',
+  )
+  assert.equal(
+    await p
+      .locator('.shot')
+      .first()
+      .evaluate((el) => getComputedStyle(el).animationName),
+    'rise-shot',
+  )
+  await p.click('.burger')
+  await p.waitForTimeout(450)
+  assert.equal(
+    await p
+      .locator('.burger span')
+      .evaluate((el) => getComputedStyle(el, '::before').transform.startsWith('matrix(0.707')),
+    true,
+  )
+  await p.keyboard.press('Escape')
+  await p.click('.kb-fab')
+  await p.click('.kb-q button:text("Сколько стоит сайт?")')
+  assert.equal(await p.locator('.kb-dots i').count(), 3)
+  assert.equal(
+    await p
+      .locator('.kb-dots i')
+      .first()
+      .evaluate((el) => getComputedStyle(el).animationName),
+    'kbb',
+  )
+  await p.waitForSelector('.kb-m a[href="#price"]')
+  await shot('helper')
+  await p.emulateMedia({ reducedMotion: 'reduce' })
+  await testDemos(p, env.APP_ORIGIN)
   assert.deepEqual(errors, [])
   console.log(
-    'OK: menu, details, carousel, filters, calculator, chat transfer, validation and receipt, no console errors',
+    'OK: menu, FAQ, collage, filters, calculator, chat transfer, validation and receipt, no console errors',
   )
 } finally {
   await b.close()

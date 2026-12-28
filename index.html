@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KodBilalWeb — разработка сайтов и веб-приложений для бизнеса</title><meta name="description" content="Разрабатываем сайты от 10 000 ₽, интернет-магазины, CRM и веб-приложения. Посмотрите работы студии и оцените бюджет своего проекта.">
-<link rel="canonical" href="https://kodbilalweb.ru/"><meta name="theme-color" content="#faf9f4">
+<link rel="canonical" href="https://kodbilalweb.ru/"><meta name="theme-color" content="#f6f4ef">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <meta property="og:url" content="https://kodbilalweb.ru/"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="KodBilalWeb"><meta property="og:type" content="website">
 <meta property="og:title" content="KodBilalWeb — разработка сайтов и веб-приложений для бизнеса"><meta property="og:description" content="Разрабатываем сайты от 10 000 ₽, интернет-магазины, CRM и веб-приложения. Посмотрите работы студии и оцените бюджет своего проекта.">
@@ -12,25 +12,187 @@
 <link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"KodBilalWeb","url":"https://kodbilalweb.ru/","logo":"https://kodbilalweb.ru/assets/icon.svg","telephone":"+79207619963","sameAs":["https://t.me/kodbilalweb"]}</script>
 </head><body id="top"><a href="#main" class="skip">К содержанию</a>
-<header><div class="wrap bar"><a class="logo" href="/" aria-label="KodBilalWeb — главная">Kod<em>Bilal</em>Web</a><nav id="nav" aria-label="Разделы"><a href="/#top">Главная</a><a href="/#services">Услуги</a><a href="/#works">Портфолио</a><a href="/#price">Стоимость</a><a href="/#team">Команда</a><a href="/#about">О студии</a><a href="/#contacts">Контакты</a></nav><a class="btn" href="/#contacts">Обсудить проект <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button class="burger" aria-controls="nav" aria-expanded="false" aria-label="Меню"><span></span></button></div></header>
-<main id="main"><section class="wrap hero">
-<div class="intro"><small class="tag">Веб-студия KodBilalWeb</small>
-<h1>Создаём сайты<br>и приложения<br><em>для бизнеса</em></h1>
-<p>Мы — команда веб-разработчиков и дизайнеров. Делаем лендинги, интернет-магазины и CRM, автоматизируем работу с клиентами.</p>
-<div class="price">Разработка от <strong>10 000 ₽</strong></div>
-<div class="actions"><a class="btn" href="/#contacts">Обсудить проект <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="btn secondary" href="#works">Смотреть работы <span aria-hidden="true">↓</span></a></div></div>
-<figure aria-label="Примеры работ"><div class="studio"><img src="assets/studio.webp" srcset="assets/studio-small.webp 800w, assets/studio.webp 1402w" sizes="(max-width:940px) 90vw, (max-width:1680px) 44vw, 760px" alt="" width="1402" height="1122" fetchpriority="high">
-<a class="screen" href="kolokolnya.html" ><img src="assets/coffee.webp" width="1440" height="960" alt="Проект — Колокольня"></a><a class="screen" href="blackline.html" hidden><img data-src="assets/blackline.webp" width="1440" height="960" alt="Проект — Blackline"></a><a class="screen" href="time-out.html" hidden><img data-src="assets/time-out.webp" width="1440" height="960" alt="Проект — TIME OUT"></a><a class="screen" href="velo.html" hidden><img data-src="assets/velo.webp" width="1440" height="960" alt="Проект — Веломастерская №1"></a></div>
-<figcaption><div aria-live="polite"><a href="kolokolnya.html" ><b>Колокольня</b><span> · &nbsp;Кофейня в Реутове</span></a><a href="blackline.html" hidden><b>Blackline</b><span> · &nbsp;Автодетейлинг</span></a><a href="time-out.html" hidden><b>TIME OUT</b><span> · &nbsp;Магазин одежды</span></a><a href="velo.html" hidden><b>Веломастерская №1</b><span> · &nbsp;Ремонт велосипедов</span></a></div>
-<div class="controls"><span>01 / 04</span><button aria-label="Предыдущий проект">←</button><button aria-label="Следующий проект">→</button></div></figcaption></figure></section><section class="wrap band" id="works">
-<div class="heading"><h2>Избранные <em>работы</em></h2><a class="link" href="portfolio.html">Все проекты <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<header class="header" id="header"><div class="container header__inner"><a class="logo" href="/" aria-label="KodBilalWeb — главная">Kod<span class="serif">Bilal</span>Web</a>
+<nav class="nav" aria-label="Основная навигация"><a href="/#works">Работы</a><a href="/#spheres">Кому подойдёт</a><a href="/#services">Услуги</a><a href="/#price">Стоимость</a><a href="/#process">Как работаю</a><a href="/#about">О студии</a><a href="/#faq">Вопросы</a></nav>
+<a class="btn btn--primary btn--sm header__cta" href="/#order-section">Обсудить проект</a>
+<button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><span></span></button></div></header>
+<nav class="mobile-menu" aria-label="Мобильное меню" id="mobile-menu" inert><a href="/#top">Главная</a><a href="/#works">Работы</a><a href="/#spheres">Кому подойдёт</a><a href="/#services">Услуги</a><a href="/#price">Стоимость</a><a href="/#process">Как работаю</a><a href="/#about">О студии</a><a href="/#team">Команда</a><a href="/#faq">Вопросы</a><a href="/#contacts">Контакты</a><a class="btn btn--primary" href="https://t.me/obscurantizm1" target="_blank" rel="noopener">Обсудить проект в Telegram</a></nav>
+<main id="main">    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <span class="eyebrow load" data-d="0">Принимаю новые проекты · от 10 000 ₽</span>
+          <h1 class="hero__title load" data-d="1">
+            Делаю сайты для бизнеса&nbsp;— <span class="serif">от визитки до интернет-магазина</span>
+          </h1>
+          <p class="hero__lead load" data-d="2">
+            Я Билал, основатель KodBilalWeb. Вместе с командой создаю сайты и веб-приложения для бизнеса — от дизайна до запуска и поддержки.
+          </p>
+          <div class="hero__actions load" data-d="3">
+            <a class="btn btn--primary" href="https://t.me/obscurantizm1" target="_blank" rel="noopener">
+              Обсудить проект
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://wa.me/79207619963?text=Здравствуйте!%20Хочу%20обсудить%20сайт." target="_blank" rel="noopener">Написать в WhatsApp</a>
+          </div>
+          <div class="hero__facts load" data-d="4">
+            <a class="fact" href="#works"><b>6</b><span>смотреть работы ↘</span></a>
+            <a class="fact" href="#services"><b>13</b><span>услуг студии</span></a>
+            <a class="fact" href="#price"><b>от 10 000 ₽</b><span>рассчитать цену ↘</span></a>
+          </div>
+        </div>
 
-<div class="gallery"><a href="blackline.html" data-category="Услуги"><div class="cover"><img loading="lazy" src="assets/blackline.webp" width="1440" height="960" alt="Сайт — Blackline"></div><h3>Blackline <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><span>Автодетейлинг · Демонстрационная работа</span></a><a href="time-out.html" data-category="Каталоги"><div class="cover"><img loading="lazy" src="assets/time-out.webp" width="1440" height="960" alt="Сайт — TIME OUT"></div><h3>TIME OUT <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><span>Магазин одежды · Демонстрационная работа</span></a><a href="workspace.html" data-category="Продукты"><div class="cover"><div class="product"><div>Kod<em>Bilal</em>Web<br>Workspace</div></div></div><h3>KodBilalWeb Workspace <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><span>Платформа для команды · Свой продукт</span></a></div></section><section class="band wrap split" id="services"><div><small>Услуги</small><h2>Чем можем<br><em>помочь</em></h2><a class="link" href="#price">Рассчитать стоимость ↓</a></div><div><details><summary><span>01</span>Лендинги</summary><p>Для запуска отдельной услуги, курса или акции. На одной странице показываем предложение, отвечаем на вопросы и ведём к записи или покупке.</p></details><details><summary><span>02</span>Корпоративные сайты</summary><p>Помогаем компаниям объяснить, чем они занимаются. Разделы услуг, кейсы и контакты филиалов позволяют клиенту найти нужного специалиста.</p></details><details><summary><span>03</span>Интернет-магазины</summary><p>Для продажи товаров онлайн. Собираем каталог с фильтрами, карточки товаров и корзину, подключаем оплату и доставку под ваш процесс.</p></details><details><summary><span>04</span>Веб-приложения</summary><p>Для сервисов, которыми пользуются регулярно. Проектируем сценарии от регистрации до работы с заказами, документами и уведомлениями в браузере.</p></details><details><summary><span>05</span>CRM-системы</summary><p>Собираем обращения, историю контактов и этапы сделок в одном месте, чтобы менеджеры видели следующий шаг по каждому клиенту.</p></details><details><summary><span>06</span>Внутренние платформы</summary><p>Для совместной работы отделов. Настраиваем роли, задачи и согласование материалов, чтобы команда работала с актуальными версиями.</p></details><details><summary><span>07</span>Telegram-боты</summary><p>Для приёма заказов и записи в чате. Бот собирает ответы, передаёт их менеджеру и сообщает клиенту об изменении статуса.</p></details><details><summary><span>08</span>ИИ-ассистенты</summary><p>Для консультаций по вашему каталогу или базе знаний. Помощник уточняет запрос и передаёт сложные вопросы сотруднику вместе с контекстом.</p></details><details><summary><span>09</span>Автоматизация бизнес-процессов</summary><p>Находим повторяющиеся ручные операции. Настраиваем передачу заявок, подготовку документов и напоминания, экономя время сотрудников.</p></details><details><summary><span>10</span>Редизайн сайта</summary><p>Изучаем, где посетители теряются. Пересобираем навигацию и формы, обновляем мобильный интерфейс с сохранением полезных материалов.</p></details><details><summary><span>11</span>Техническая поддержка</summary><p>Для работающего проекта. Обновляем содержание и зависимости, разбираем ошибки, проверяем формы и восстанавливаем нарушенные сценарии.</p></details><details><summary><span>12</span>Домены и хостинг</summary><p>Помогаем выбрать адрес и площадку, настраиваем DNS и HTTPS. Передаём доступы владельцу, чтобы он мог управлять размещением.</p></details><details><summary><span>13</span>Интеграции с внешними сервисами</summary><p>Связываем сайт с CRM, складом и платёжными системами через API. Заказ попадает в рабочую систему без ручного переноса.</p></details></div></section>
+        <div class="collage">
+          <a href="sera.html" aria-label="Проект Sera" class="shot shot--1 load" data-d="2">
+            <div class="shot__bar"><i></i><i></i><i></i></div>
+            <img src="assets/sera-preview.webp" srcset="assets/sera-preview.webp 720w, assets/sera.webp 1440w" sizes="(max-width: 899px) 65vw, 350px" alt="" width="1440" height="960" />
+          </a>
+          <a href="atlas.html" aria-label="Проект АТЛАС" class="shot shot--2 load" data-d="3">
+            <div class="shot__bar"><i></i><i></i><i></i></div>
+            <img src="assets/atlas-preview.webp" srcset="assets/atlas-preview.webp 720w, assets/atlas.webp 1440w" sizes="(max-width: 899px) 65vw, 350px" alt="" width="1440" height="960" />
+          </a>
+          <a href="lash.html" aria-label="Проект Lash Мастерская" class="shot shot--3 load" data-d="4">
+            <div class="shot__bar"><i></i><i></i><i></i></div>
+            <img src="assets/lash-preview.webp" srcset="assets/lash-preview.webp 720w, assets/lash.webp 1440w" sizes="(max-width: 899px) 65vw, 350px" alt="" width="1440" height="960" />
+          </a>
+          <div class="badge load" data-d="6">
+            <span class="badge__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            Макет — до оплаты
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Кофейни</span><span>салоны красоты</span><span>Автосервисы</span><span>частные мастера</span><span>Бренды</span><span>интернет-магазины</span>
+        <span>Кофейни</span><span>салоны красоты</span><span>Автосервисы</span><span>частные мастера</span><span>Бренды</span><span>интернет-магазины</span>
+      </div>
+    </div>
+<section class="section" id="works"><div class="container">
+<div class="section-head reveal"><span class="section-head__label"><b>01</b> — Мои работы</span>
+<h2>Сайты, которые <span class="serif">можно попробовать</span></h2>
+<p>Клиентский проект в разработке и пять демосайтов. В демо можно выбрать квартиру, покрутить дом или собрать заказ. Данные не отправляются.</p></div>
+<div class="works" id="works-grid"><article class="work reveal work--xl" data-i="0">
+ <a class="work__cover" href="https://lash-masterskaya-v6.adaptableartichoke128.chatgpt.site/" target="_blank" rel="noopener" aria-label="Открыть сайт — Lash Мастерская, в разработке">
+ <img src="assets/lash-preview.webp" srcset="assets/lash-preview.webp 720w, assets/lash.webp 1440w" sizes="(max-width: 639px) 90vw, (max-width: 899px) 44vw, 640px" width="1440" height="960" loading="lazy" decoding="async" alt="">
+ <span class="work__tag-top work__tag-top--accent">В разработке</span></a>
+ <div class="work__body"><span class="work__meta">Салон красоты в Реутове · Клиентский проект</span><h3 class="work__title">Lash Мастерская</h3>
+ <p class="work__desc">На сайте можно посмотреть цены, познакомиться с мастерами, увидеть работы и интерьер, перейти к онлайн-записи. В центре первого экрана — интерактивный букет.</p><ul class="chips"><li>Салон красоты</li><li>Онлайн-запись</li></ul>
+ <div class="work__foot"><a class="link-btn" href="https://lash-masterskaya-v6.adaptableartichoke128.chatgpt.site/" target="_blank" rel="noopener">Посмотреть сайт <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+ <a href="lash.html" class="link" aria-label="Подробнее о проекте Lash Мастерская">Подробнее</a></div></div></article><article class="work reveal work--l" data-i="1">
+ <a class="work__cover" href="demo-atlas.html" target="_blank" rel="noopener" aria-label="Открыть сайт — АТЛАС">
+ <img src="assets/atlas-preview.webp" srcset="assets/atlas-preview.webp 720w, assets/atlas.webp 1440w" sizes="(max-width: 639px) 90vw, (max-width: 899px) 44vw, 640px" width="1440" height="960" loading="lazy" decoding="async" alt="">
+ </a>
+ <div class="work__body"><span class="work__meta">Архитектурное бюро · Демо</span><h3 class="work__title">АТЛАС</h3>
+ <p class="work__desc">Интерактивный макет можно вращать и разбирать по этажам. У каждого из трёх домов своя геометрия, материалы и планировочная идея.</p><ul class="chips"><li>3D</li><li>Проекты домов</li></ul>
+ <div class="work__foot"><a class="link-btn" href="demo-atlas.html" target="_blank" rel="noopener">Открыть демо <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+ <a href="atlas.html" class="link" aria-label="Подробнее о проекте АТЛАС">Подробнее</a></div></div></article><article class="work reveal work--l" data-i="2">
+ <a class="work__cover" href="demo-sera.html" target="_blank" rel="noopener" aria-label="Открыть сайт — Sera">
+ <img src="assets/sera-preview.webp" srcset="assets/sera-preview.webp 720w, assets/sera.webp 1440w" sizes="(max-width: 639px) 90vw, (max-width: 899px) 44vw, 640px" width="1440" height="960" loading="lazy" decoding="async" alt="">
+ </a>
+ <div class="work__body"><span class="work__meta">Итальянский ресторан · Демо</span><h3 class="work__title">Sera</h3>
+ <p class="work__desc">Фильтры по разделам меню, состав блюд, выбор даты, времени, количества гостей и зоны посадки.</p><ul class="chips"><li>Меню</li><li>Выбор столика</li></ul>
+ <div class="work__foot"><a class="link-btn" href="demo-sera.html" target="_blank" rel="noopener">Открыть демо <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+ <a href="sera.html" class="link" aria-label="Подробнее о проекте Sera">Подробнее</a></div></div></article><article class="work reveal work--xl" data-i="0">
+ <a class="work__cover" href="demo-smena.html" target="_blank" rel="noopener" aria-label="Открыть сайт — Смена">
+ <img src="assets/smena-preview.webp" srcset="assets/smena-preview.webp 720w, assets/smena.webp 1440w" sizes="(max-width: 639px) 90vw, (max-width: 899px) 44vw, 640px" width="1440" height="960" loading="lazy" decoding="async" alt="">
+ </a>
+ <div class="work__body"><span class="work__meta">Магазин одежды · Демо</span><h3 class="work__title">Смена</h3>
+ <p class="work__desc">Витрина капсульной коллекции с выбором размера, избранным, корзиной и расчётом стоимости доставки.</p><ul class="chips"><li>Каталог</li><li>Избранное</li><li>Корзина</li></ul>
+ <div class="work__foot"><a class="link-btn" href="demo-smena.html" target="_blank" rel="noopener">Открыть демо <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+ <a href="smena.html" class="link" aria-label="Подробнее о проекте Смена">Подробнее</a></div></div></article><article class="work reveal work--xl" data-i="1">
+ <a class="work__cover" href="demo-bereg.html" target="_blank" rel="noopener" aria-label="Открыть сайт — Берег">
+ <img src="assets/bereg-preview.webp" srcset="assets/bereg-preview.webp 720w, assets/bereg.webp 1440w" sizes="(max-width: 639px) 90vw, (max-width: 899px) 44vw, 640px" width="1440" height="960" loading="lazy" decoding="async" alt="">
+ </a>
+ <div class="work__body"><span class="work__meta">Агентство недвижимости · Демо</span><h3 class="work__title">Берег</h3>
+ <p class="work__desc">Подбор по числу комнат и цене, сравнение планировок и расчёт ежемесячного платежа для выбранной квартиры.</p><ul class="chips"><li>Подбор квартир</li><li>Ипотека</li></ul>
+ <div class="work__foot"><a class="link-btn" href="demo-bereg.html" target="_blank" rel="noopener">Открыть демо <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+ <a href="bereg.html" class="link" aria-label="Подробнее о проекте Берег">Подробнее</a></div></div></article><article class="work reveal work--l" data-i="2">
+ <a class="work__cover" href="demo-legche.html" target="_blank" rel="noopener" aria-label="Открыть сайт — Легче">
+ <img src="assets/legche-preview.webp" srcset="assets/legche-preview.webp 720w, assets/legche.webp 1440w" sizes="(max-width: 639px) 90vw, (max-width: 899px) 44vw, 640px" width="1440" height="960" loading="lazy" decoding="async" alt="">
+ </a>
+ <div class="work__body"><span class="work__meta">Стоматологическая клиника · Демо</span><h3 class="work__title">Легче</h3>
+ <p class="work__desc">Прозрачный список услуг и цен, карточки специалистов и пошаговый выбор свободного времени.</p><ul class="chips"><li>Врачи</li><li>Услуги</li><li>Расписание</li></ul>
+ <div class="work__foot"><a class="link-btn" href="demo-legche.html" target="_blank" rel="noopener">Открыть демо <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+ <a href="legche.html" class="link" aria-label="Подробнее о проекте Легче">Подробнее</a></div></div></article></div>
+<div class="more"><a class="btn btn--ghost" href="portfolio.html">Все проекты и Workspace →</a></div></div></section>    <section class="section spheres" id="spheres">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-head__label"><b>02</b> — Кому подойдёт</span>
+          <h2>Знаю, что нужно <span class="serif">вашей сфере</span></h2>
+          <p>Не нужно продумывать структуру самому — я уже знаю, какие блоки приводят клиентов в вашей нише.</p>
+        </div>
+
+        <div class="sphere-grid">
+          <article class="sphere reveal" data-i="0">
+            <span class="sphere__num">01</span>
+            <div class="sphere__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a6 6 0 01-6 6h-1a6 6 0 01-6-6V9z"/><path d="M17 10h1.5a2.5 2.5 0 010 5H17"/><path d="M8 2.5c-.6.8-.6 1.7 0 2.5M12 2.5c-.6.8-.6 1.7 0 2.5"/></svg></div>
+            <h3>Сайт для ресторана</h3>
+            <p>Чтобы гости находили вас на карте и приходили, а не проходили мимо.</p>
+            <ul>
+              <li>Меню с ценами и фото</li>
+              <li>Состав блюд</li>
+              <li>Выбор даты и времени</li>
+              <li>Зоны посадки</li>
+            </ul>
+            <p class="sphere__example">Пример: <a href="demo-sera.html">ресторан Sera</a></p>
+          </article>
+
+          <article class="sphere reveal" data-i="1">
+            <span class="sphere__num">02</span>
+            <div class="sphere__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="17.5" r="3"/><circle cx="17.5" cy="17.5" r="3"/><path d="M8.6 15.4L19 3M15.4 15.4L5 3"/></svg></div>
+            <h3>Сайт для салона красоты</h3>
+            <p>Витрина мастеров, которая сама записывает клиентов на свободные окна.</p>
+            <ul>
+              <li>Услуги и цены</li>
+              <li>Мастера и портфолио</li>
+              <li>Онлайн-запись</li>
+              <li>Интерьер и контакты</li>
+            </ul>
+            <p class="sphere__example">Пример: <a href="lash.html">Lash Мастерская</a></p>
+          </article>
+
+          <article class="sphere reveal" data-i="2">
+            <span class="sphere__num">03</span>
+            <div class="sphere__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16H3.5v-3.6l2-4.4A2 2 0 017.3 7h9.4a2 2 0 011.8 1l2 4.4V16H19"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/><path d="M9.5 16.5h5M3.5 12h17"/></svg></div>
+            <h3>Магазин одежды</h3>
+            <p>Выбор вещей и размеров без долгой переписки с продавцом.</p>
+            <ul>
+              <li>Каталог коллекции</li>
+              <li>Подбор размера</li>
+              <li>Избранное и корзина</li>
+              <li>Выбор доставки</li>
+            </ul>
+            <p class="sphere__example">Пример: <a href="demo-smena.html">магазин «Смена»</a></p>
+          </article>
+
+          <article class="sphere reveal" data-i="3">
+            <span class="sphere__num">04</span>
+            <div class="sphere__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 00-5.4 5.1L3.5 17.2a1.8 1.8 0 002.6 2.6l5.8-5.8a4 4 0 005.1-5.4l-2.4 2.4-2.3-.4-.4-2.3 2.8-2z"/></svg></div>
+            <h3>Сайт для бюро</h3>
+            <p>Покажите архитектуру в объёме ещё до начала строительства.</p>
+            <ul>
+              <li>Каталог проектов</li>
+              <li>Интерактивная 3D-модель</li>
+              <li>Разбор по этажам</li>
+              <li>Характеристики дома</li>
+            </ul>
+            <p class="sphere__example">Пример: <a href="demo-atlas.html">бюро «АТЛАС»</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+<section id="services" class="section"><div class="container faq-wrap">
+<div class="faq-aside reveal"><div class="section-head"><span class="section-head__label"><b>03</b> — Услуги</span>
+<h2>Чем можем <span class="serif">помочь</span></h2><p>От первой страницы о вашем бизнесе до системы, в которой команда ведёт заказы.</p></div>
+<a class="btn btn--primary" href="#price">Рассчитать стоимость ↓</a></div>
+<div class="faq"><div class="faq__item reveal"><button class="faq__q" aria-expanded="false" aria-controls="service-0">Лендинги<span class="faq__icon" aria-hidden="true"></span></button><div class="faq__a" id="service-0"><div><p>Для запуска отдельной услуги, курса или акции. На одной странице показываем предложение, отвечаем на вопросы и ведём к записи или покупке.</p></div></div></div><div class="faq__item reveal"><button class="faq__q" aria-expanded="false" aria-controls="service-1">Корпоративные сайты<span class="faq__icon" aria-hidden="true"></span></button><div class="faq__a" id="service-1"><div><p>Помогаем компаниям объяснить, чем они занимаются. Разделы услуг, кейсы и контакты филиалов позволяют клиенту найти нужного специалиста.</p></div></div></div><div class="faq__item reveal"><button class="faq__q" aria-expanded="false" aria-controls="service-2">Интернет-магазины<span class="faq__icon" aria-hidden="true"></span></button><div class="faq__a" id="service-2"><div><p>Для продажи товаров онлайн. Собираем каталог с фильтрами, карточки товаров и корзину, подключаем оплату и доставку под ваш процесс.</p></div></div></div><div class="faq__item reveal"><button class="faq__q" aria-expanded="false" aria-controls="service-3">Веб-приложения<span class="faq__icon" aria-hidden="true"></span></button><div class="faq__a" id="service-3"><div><p>Для сервисов, которыми пользуются регулярно. Проектируем сценарии от регистрации до работы с заказами, документами и уведомлениями в браузере.</p></div></div></div><div class="faq__item reveal"><button class="faq__q" aria-expanded="false" aria-controls="service-4">CRM-системы<span class="faq__icon" aria-hidden="true"></span></button><div class="faq__a" id="service-4"><div><p>Собираем обращения, историю контактов и этапы сделок в одном месте, чтобы менеджеры видели следующий шаг по каждому клиенту.</p></div></div></div><div class="faq__item reveal"><button class="faq__q" aria-expanded="false" aria-controls="service-5">Внутренние платформы<span class="faq__icon" aria-hidden="true"></span></button><div class="faq__a" id="service-5"><div><p>Для совместной работы отделов. Настраиваем роли, задачи и согласование материалов, чтобы команда работала с актуальными версиями.</p></div></div></div><div class="faq__item reveal"><button class="faq__q" aria-expanded="false" aria-controls="service-6">Telegram-боты<span class="faq__icon" aria-hidden="true"></span></button><div class="faq__a" id="service-6"><div><p>Для приёма заказов и записи в чате. Бот собирает ответы, передаёт их менеджеру и сообщает клиенту об изменении статуса.</p></div></div></div><div class="faq__item reveal"><button class="faq__q" aria-expanded="false" aria-controls="service-7">ИИ-ассистенты<span class="faq__icon" aria-hidden="true"></span></button><div class="faq__a" id="service-7"><div><p>Для консультаций по вашему каталогу или базе знаний. Помощник уточняет запрос и передаёт сложные вопросы сотруднику вместе с контекстом.</p></div></div></div><div class="faq__item reveal"><button class="faq__q" aria-expanded="false" aria-controls="service-8">Автоматизация бизнес-процессов<span class="faq__icon" aria-hidden="true"></span></button><div class="faq__a" id="service-8"><div><p>Находим повторяющиеся ручные операции. Настраиваем передачу заявок, подготовку документов и напоминания, экономя время сотрудников.</p></div></div></div><div class="faq__item reveal"><button class="faq__q" aria-expanded="false" aria-controls="service-9">Редизайн сайта<span class="faq__icon" aria-hidden="true"></span></button><div class="faq__a" id="service-9"><div><p>Изучаем, где посетители теряются. Пересобираем навигацию и формы, обновляем мобильный интерфейс с сохранением полезных материалов.</p></div></div></div><div class="faq__item reveal"><button class="faq__q" aria-expanded="false" aria-controls="service-10">Техническая поддержка<span class="faq__icon" aria-hidden="true"></span></button><div class="faq__a" id="service-10"><div><p>Для работающего проекта. Обновляем содержание и зависимости, разбираем ошибки, проверяем формы и восстанавливаем нарушенные сценарии.</p></div></div></div><div class="faq__item reveal"><button class="faq__q" aria-expanded="false" aria-controls="service-11">Домены и хостинг<span class="faq__icon" aria-hidden="true"></span></button><div class="faq__a" id="service-11"><div><p>Помогаем выбрать адрес и площадку, настраиваем DNS и HTTPS. Передаём доступы владельцу, чтобы он мог управлять размещением.</p></div></div></div><div class="faq__item reveal"><button class="faq__q" aria-expanded="false" aria-controls="service-12">Интеграции с внешними сервисами<span class="faq__icon" aria-hidden="true"></span></button><div class="faq__a" id="service-12"><div><p>Связываем сайт с CRM, складом и платёжными системами через API. Заказ попадает в рабочую систему без ручного переноса.</p></div></div></div></div>
+</div></section>
 <section id="price" class="band green"><div class="wrap split">
-<div><small>Стоимость</small><h2>Оцените свой<br><em>проект</em></h2>
+<div class="intro reveal"><div class="section-head"><span class="section-head__label"><b>04</b> — Стоимость</span><h2>Оцените свой <span class="serif">проект</span></h2></div>
 <p>Разработка сайта от 10 000 ₽. Калькулятор даёт ориентир для планирования бюджета. Финальную смету согласуем после обсуждения.</p>
 <p class="fine">Расчёт демонстрационный. Сроки учитываем как пожелание. Домен, хостинг, регулярное сопровождение и внешние подписки обсуждаются отдельно.</p></div>
-<form id="calc" class="surface"><b id="progress">Шаг 1 из 3</b>
+<form id="calc" class="surface reveal"><b id="progress">Шаг 1 из 3</b>
 <fieldset><legend>Что разрабатываем?</legend><label>Тип проекта<select name="type"><option>Лендинг</option><option>Корпоративный сайт</option><option>Интернет-магазин</option><option>Веб-приложение</option><option>CRM-система</option><option>Внутренняя платформа</option><option>Редизайн</option></select></label>
 <label>Количество страниц или экранов<input type="number" min="1" max="100" required value="1" name="pages"></label></fieldset>
 <fieldset hidden><legend>Дизайн и возможности</legend><label>Сложность дизайна<select name="design"><option>Базовый</option><option>Индивидуальный</option><option>Сложный</option></select></label>
@@ -38,18 +200,49 @@
 <fieldset hidden><legend>Когда нужен запуск?</legend><label>Желаемый срок<select name="deadline"><option>Обсудим</option><option>В течение месяца</option><option>Через 1–3 месяца</option><option>Позже</option></select></label><p id="recap"></p></fieldset>
 <div class="estimate">Предварительная оценка<output aria-live="polite"></output></div>
 <div class="actions"><button type="button" class="secondary" id="back" hidden>Назад</button><button id="next">Далее →</button></div>
-</form></div></section><section class="wrap split band" id="about"><div><small>О студии</small><h2>Kod<em>Bilal</em>Web</h2></div>
-<div><p class="lead">Мы проектируем сайты и рабочие инструменты для бизнеса. На одной стороне — клиент, который хочет записаться или купить товар. На другой — команда, которой нужно обработать заказ.</p>
-<p>Поэтому в начале проекта разбираем оба сценария. Обсуждаем, как человек попадёт на сайт, что увидит после отправки формы и кто внутри компании получит заявку.</p>
-<a class="link" href="#process">Как проходит разработка ↓</a></div></section>
-<section class="wrap band split" id="team"><h2>Команда</h2>
-<div class="people"><div><h3>Билал</h3><span>Основатель и руководитель KodBilalWeb, веб-разработчик</span></div><div><h3>Сеня</h3><span>Веб-разработка и дизайн</span></div><div><h3>Глеб</h3><span>Поиск клиентов и развитие клиентской базы</span></div></div></section>
-<section class="band wrap" id="process"><h2>Этапы <em>работы</em></h2><ol><li><em>01</em><h3>Обсуждение задачи</h3><p>Вы рассказываете о цели проекта. Вместе определяем, какое действие ждём от посетителя.</p></li><li><em>02</em><h3>Анализ бизнеса</h3><p>Изучаем аудиторию и путь клиента. Вы получаете список сценариев и структуру сайта.</p></li><li><em>03</em><h3>Подготовка концепции</h3><p>Показываем прототип и визуальное направление. Согласуем объём, стоимость и сроки в договоре.</p></li><li><em>04</em><h3>Дизайн и разработка</h3><p>Собираем адаптивные страницы, подключаем нужные сервисы. Вы получаете рабочую версию для просмотра.</p></li><li><em>05</em><h3>Тестирование</h3><p>Проверяем отображение на разных экранах, ссылки, формы и передачу данных. Исправляем найденные ошибки.</p></li><li><em>06</em><h3>Согласование</h3><p>Вы проходите путь клиента на тестовой версии. Собираем замечания и согласуем финальные правки.</p></li><li><em>07</em><h3>Публикация</h3><p>С вашего разрешения подключаем домен, проверяем HTTPS и заявки. Передаём доступы и инструкции.</p></li><li><em>08</em><h3>Поддержка</h3><p>Определяем порядок обновлений и канал для обращений. Дальнейшие задачи и объём сопровождения согласуем отдельно.</p></li></ol></section>
-<section id="faq" class="wrap band split"><div><h2>Вопросы</h2><button class="secondary" data-chat>ИИ-консультант ↗</button></div><div><details><summary><span>01</span>Что подготовить к первой встрече?</summary><p>Расскажите о вашем продукте, клиентах и задаче сайта. Если есть логотип, фотографии, каталог или примеры — пригодятся и они.</p></details><details><summary><span>02</span>Чем лендинг отличается от корпоративного сайта?</summary><p>Лендинг ведёт к одному действию на одной странице. Для нескольких направлений, филиалов и большой базы материалов стоит обсудить многостраничный сайт.</p></details><details><summary><span>03</span>Как узнать сроки и стоимость?</summary><p>Для первой оценки используйте калькулятор. После обсуждения фиксируем стоимость, этапы и сроки в договоре.</p></details><details><summary><span>04</span>У кого останутся доступы?</summary><p>Домен и хостинг оформляем на ваше имя. После сдачи проекта передаём вам доступы.</p></details></div></section><section class="band wrap split" id="contacts">
-<div><small>Контакты</small><h2>Обсудим<br><em>проект?</em></h2>
-<p>Расскажите о задаче в форме или свяжитесь с Билалом напрямую.</p>
-<div class="contact"><a href="tel:+79207619963">+7 (920) 761-99-63</a><a href="https://t.me/obscurantizm1">Написать в Telegram ↗</a><a href="https://wa.me/79207619963">WhatsApp ↗</a><a href="https://t.me/kodbilalweb">Канал студии ↗</a></div>
-<button class="secondary" data-chat>ИИ-консультант ↗</button></div>
+</form></div></section><section class="section" id="process"><div class="container">
+<div class="section-head reveal"><span class="section-head__label"><b>05</b> — Как я работаю</span><h2>Восемь шагов <span class="serif">без сюрпризов</span></h2><p>Вы всегда знаете, что происходит с проектом и что получите на каждом этапе.</p></div>
+<ol class="steps"><li class="step reveal " data-i="0"><span class="step__num">01</span><div class="step-body"><h3>Обсуждение задачи</h3><p>Вы рассказываете о цели проекта. Вместе определяем, какое действие ждём от посетителя.</p></div></li><li class="step reveal " data-i="1"><span class="step__num">02</span><div class="step-body"><h3>Анализ бизнеса</h3><p>Изучаем аудиторию и путь клиента. Вы получаете список сценариев и структуру сайта.</p></div></li><li class="step reveal step--key" data-i="2"><span class="step__num">03</span><div class="step-body"><h3>Подготовка концепции</h3><p>Показываем прототип и визуальное направление. Согласуем объём, стоимость и сроки в договоре.</p><span class="step__note">✓ Макет до оплаты</span></div></li><li class="step reveal " data-i="3"><span class="step__num">04</span><div class="step-body"><h3>Дизайн и разработка</h3><p>Собираем адаптивные страницы, подключаем нужные сервисы. Вы получаете рабочую версию для просмотра.</p></div></li><li class="step reveal " data-i="0"><span class="step__num">05</span><div class="step-body"><h3>Тестирование</h3><p>Проверяем отображение на разных экранах, ссылки, формы и передачу данных. Исправляем найденные ошибки.</p></div></li><li class="step reveal " data-i="1"><span class="step__num">06</span><div class="step-body"><h3>Согласование</h3><p>Вы проходите путь клиента на тестовой версии. Собираем замечания и согласуем финальные правки.</p></div></li><li class="step reveal " data-i="2"><span class="step__num">07</span><div class="step-body"><h3>Публикация</h3><p>С вашего разрешения подключаем домен, проверяем HTTPS и заявки. Передаём доступы и инструкции.</p></div></li><li class="step reveal " data-i="3"><span class="step__num">08</span><div class="step-body"><h3>Поддержка</h3><p>Определяем порядок обновлений и канал для обращений. Дальнейшие задачи и объём сопровождения согласуем отдельно.</p></div></li></ol>
+</div></section><section class="container faq-wrap studio-info" id="about">
+<div class="faq-aside reveal"><div class="section-head"><span class="section-head__label"><b>06</b> — О студии</span><h2>Команда <span class="serif">KodBilalWeb</span></h2>
+<p>Я собрал команду, чтобы заниматься обеими сторонами проекта. Для клиента — удобная запись или покупка. Для бизнеса — инструменты, чтобы вести заказы и отвечать вовремя.</p></div>
+<a class="link" href="workspace.html">Наш продукт Workspace →</a></div>
+<div id="team"><div class="member reveal" data-i="0"><h3 class="serif">Билал</h3><p>Основатель и руководитель KodBilalWeb, веб-разработчик</p></div><div class="member reveal" data-i="1"><h3 class="serif">Сеня</h3><p>Веб-разработка и дизайн</p></div><div class="member reveal" data-i="2"><h3 class="serif">Глеб</h3><p>Поиск клиентов и развитие клиентской базы</p></div></div></section>    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="faq-aside reveal">
+          <div class="section-head">
+            <span class="section-head__label"><b>07</b> — Частые вопросы</span>
+            <h2>Отвечаю <span class="serif">честно</span></h2>
+            <p>Не нашли свой вопрос? Напишите — отвечу и подскажу, с чего начать.</p>
+          </div>
+          <a class="btn btn--ghost btn--sm" href="https://t.me/obscurantizm1" target="_blank" rel="noopener">Задать вопрос в Telegram</a>
+        </div>
+
+        <div class="faq reveal" data-i="1">
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false" id="q1" aria-controls="a1">Сколько стоит сайт?<span class="faq__icon" aria-hidden="true"></span></button>
+            <div class="faq__a" id="a1" role="region" aria-labelledby="q1"><div><p>Разработка сайта — <strong>от 10 000 ₽</strong>. Предварительную оценку даст калькулятор. Итоговую цену фиксируем в договоре.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false" id="q2" aria-controls="a2">Сколько времени занимает разработка?<span class="faq__icon" aria-hidden="true"></span></button>
+            <div class="faq__a" id="a2" role="region" aria-labelledby="q2"><div><p>Срок зависит от числа страниц, дизайна и интеграций. Обсудим желаемую дату и согласуем этапы до начала работ.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false" id="q3" aria-controls="a3">Кому принадлежит домен и хостинг?<span class="faq__icon" aria-hidden="true"></span></button>
+            <div class="faq__a" id="a3" role="region" aria-labelledby="q3"><div><p><strong>Вам.</strong> Оформляем на ваше имя, после сдачи передаю все доступы.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false" id="q4" aria-controls="a4">Вы работаете по договору?<span class="faq__icon" aria-hidden="true"></span></button>
+            <div class="faq__a" id="a4" role="region" aria-labelledby="q4"><div><p><strong>Да,</strong> фиксируем все условия.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+<section class="band wrap split" id="order-section">
+<div class="intro reveal"><div class="section-head"><span class="section-head__label"><b>08</b> — Заявка</span><h2>Расскажите<br> <span class="serif">о задаче</span></h2></div>
+<p>Заполните форму или свяжитесь со мной напрямую. Если уже есть сайт, пришлите ссылку — посмотрим, что можно сохранить.</p>
+<div class="contact"><a href="tel:+79207619963">+7 (920) 761-99-63</a><a href="https://t.me/obscurantizm1">Написать в Telegram ↗</a><a href="https://wa.me/79207619963">WhatsApp ↗</a></div>
+<button class="btn btn--ghost" data-chat>ИИ-консультант ↗</button></div>
 <form id="order" method="post" action="/api/order">
 <div class="fields">
 <label>Имя *<input name="name" autocomplete="given-name" required minlength="2" maxlength="70"></label>
@@ -67,10 +260,41 @@
 <p class="fine" id="availability">Для отправки через сайт нужен JavaScript и подключённый сервер. Также можно написать в Telegram.</p>
 <div class="actions"><button type="submit" disabled>Отправить заявку ↗</button><button class="secondary" id="copy" type="button">Скопировать заявку</button></div>
 <p role="status" id="feedback"></p><textarea aria-label="Текст для ручного копирования" hidden readonly id="manual"></textarea></form></section></main>
-<footer><div class="wrap"><a class="logo" href="/" aria-label="KodBilalWeb — главная">Kod<em>Bilal</em>Web</a><a href="privacy.html">Конфиденциальность</a><a href="https://workspace.kodbilalweb.ru">Workspace ↗</a><a href="#top">Наверх ↑</a></div></footer>
+<footer class="footer" id="contacts"><div class="container">      <div class="footer__cta">
+        <h2 class="footer__title reveal">Обсудим <span class="serif">ваш</span> сайт?</h2>
+        <div class="socials">
+          <a class="social reveal" data-i="0" href="https://t.me/obscurantizm1" target="_blank" rel="noopener">
+            <span class="social__left">
+              <span class="social__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.3L18.3 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.5 13 2 11.6c-1-.3-1-1 .2-1.5L20 3.2c.8-.3 1.6.2 1.4 1.1z"/></svg></span>
+              <span><span class="social__name">Telegram</span><br /><span class="social__handle">@obscurantizm1</span></span>
+            </span>
+            <svg class="social__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="social reveal" data-i="1" href="https://wa.me/79207619963?text=Здравствуйте!%20Хочу%20обсудить%20сайт." target="_blank" rel="noopener">
+            <span class="social__left">
+              <span class="social__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg></span>
+              <span><span class="social__name">WhatsApp</span><br /><span class="social__handle">+7 920 761-99-63</span></span>
+            </span>
+            <svg class="social__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="social reveal" data-i="2" href="https://t.me/kodbilalweb" target="_blank" rel="noopener">
+            <span class="social__left">
+              <span class="social__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.3L18.3 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.5 13 2 11.6c-1-.3-1-1 .2-1.5L20 3.2c.8-.3 1.6.2 1.4 1.1z"/></svg></span>
+              <span><span class="social__name">Канал студии</span><br /><span class="social__handle">@kodbilalweb</span></span>
+            </span>
+            <svg class="social__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </div>
+<div class="footer__bottom"><a class="logo" href="/" aria-label="KodBilalWeb — главная">Kod<span class="serif">Bilal</span>Web</a><a href="#top">Наверх ↑</a><p class="kb-legal"><a href="privacy.html">Политика конфиденциальности</a><a href="privacy.html#cookies">Cookie</a><a href="https://workspace.kodbilalweb.ru">Workspace ↗</a></p></div></div></footer>
+<button class="kb-fab" type="button" aria-expanded="false" aria-controls="helper" aria-label="Задать вопрос"><i aria-hidden="true">?</i><span>Задать вопрос</span></button>
+<aside id="helper" class="kb-chat" role="dialog" aria-label="Консультант" inert>
+<div class="kb-h"><span class="av">K</span><span><b>Консультант</b><small>Справка по частым вопросам</small></span><button aria-label="Закрыть справку">×</button></div>
+<div class="kb-ms" role="log"><div class="kb-m bot">Здравствуйте! Выберите вопрос о работе студии или откройте ИИ-консультанта.</div></div>
+<div class="kb-q"><button data-chat>ИИ-консультант ↗</button></div></aside>
 <dialog aria-labelledby="consultant"><button class="close" aria-label="Закрыть">×</button><h2 id="consultant">ИИ-консультант</h2>
 <p class="fine">Сообщения обрабатывает OpenAI. Не вводите личные данные и закрытую информацию. Проверяйте ответы с командой.</p>
 <div id="messages" role="log"></div><p role="status" id="chatStatus"></p>
 <form id="chat"><label>Вопрос о проекте<textarea maxlength="900" required rows="3" placeholder="Например, как принимать заказы из каталога?"></textarea></label>
-<div class="actions"><button disabled>Спросить</button><button type="button" class="secondary" id="transfer" hidden>В заявку</button></div></form><a class="link" href="/#contacts">Связаться с командой ↗</a></dialog>
+<div class="actions"><button disabled>Спросить</button><button type="button" class="secondary" id="transfer" hidden>В заявку</button></div></form><a class="link" href="/#order-section">Связаться с командой ↗</a></dialog>
 </body></html>

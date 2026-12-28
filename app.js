@@ -2,95 +2,190 @@ import { estimate, range, breakdown, validContact } from './pricing.js'
 /** @returns {any} */
 const $ = (selector) => document.querySelector(selector)
 const all = (selector) => Array.from(document.querySelectorAll(selector))
-const nav = $('nav'),
-  burger = $('.burger')
-function menu(open) {
-  nav.classList.toggle('open', open)
-  burger.setAttribute('aria-expanded', open)
+const burger = $('#burger'),
+  nav = $('#mobile-menu')
+function setMenu(open) {
+  document.body.classList.toggle('menu-open', open)
+  burger.setAttribute('aria-expanded', String(open))
+  burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню')
+  nav.inert = !open
+  for (const el of all('main,footer,.kb-fab')) el.inert = open
+  if (open) {
+    closeHelp()
+    nav.scrollTop = 0
+    nav.querySelector('a').focus({ preventScroll: true })
+  }
 }
-burger.onclick = () => {
-  menu(!nav.classList.contains('open'))
-  if (nav.classList.contains('open')) nav.firstChild.focus()
+burger.onclick = () => setMenu(nav.inert)
+nav.onclick = (e) => {
+  if (e.target.closest('a')) setMenu(false)
 }
+matchMedia('(min-width:900px)').onchange = () => setMenu(false)
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && nav.classList.contains('open')) {
-    menu(false)
-    burger.focus()
+  if (e.key === 'Escape') {
+    if (!nav.inert) {
+      setMenu(false)
+      burger.focus()
+    } else if ($('.kb-chat.on')) closeHelp(true)
   }
 })
-document.addEventListener('click', (e) => {
-  if (!burger.contains(e.target)) menu(false)
+const header = $('#header')
+function onScroll() {
+  header.classList.toggle('is-scrolled', window.scrollY > 20)
+}
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) onScroll()
 })
-document.addEventListener('focusin', (e) => {
-  if (!nav.contains(e.target) && !burger.contains(e.target)) menu(false)
-})
+window.addEventListener('scroll', onScroll, { passive: true })
+const revealEls = all('.reveal')
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries)
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in')
+          io.unobserve(entry.target)
+        }
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+  )
+  revealEls.forEach((el) => io.observe(el))
+} else revealEls.forEach((el) => el.classList.add('is-in'))
+for (const btn of all('.faq__q')) {
+  const item = btn.closest('.faq__item')
+  item.querySelector('.faq__a').inert = true
+  btn.onclick = () => {
+    const wasOpen = item.classList.contains('is-open')
+    for (const entry of item.parentElement.children) {
+      const open = entry === item && !wasOpen
+      entry.classList.toggle('is-open', open)
+      entry.querySelector('.faq__q').setAttribute('aria-expanded', String(open))
+      entry.querySelector('.faq__a').inert = !open
+    }
+  }
+}
+const fab = $('.kb-fab'),
+  helper = $('#helper')
+function closeHelp(focus = false) {
+  if (!helper) return
+  helper.classList.remove('on')
+  helper.inert = true
+  fab.setAttribute('aria-expanded', 'false')
+  if (focus) fab.focus({ preventScroll: true })
+}
+if (helper) {
+  // Keep the floating help control clear of the active form and its buttons.
+  if ('IntersectionObserver' in window) {
+    const visibleForms = new Set()
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visibleForms.add(entry.target)
+        else visibleForms.delete(entry.target)
+      }
+      fab.classList.toggle('over-form', visibleForms.size > 0)
+    })
+    for (const form of all('#calc,#order')) observer.observe(form)
+  }
+  const log = $('.kb-ms')
+  const quick = [
+    [
+      'Сколько стоит сайт?',
+      'Разработка сайта — от 10 000 ₽. Выберите страницы, дизайн и функции, чтобы оценить бюджет.',
+      'Рассчитать стоимость',
+      '#price',
+    ],
+    [
+      'Сколько занимает разработка?',
+      'Срок зависит от объёма, материалов и интеграций. Укажите желаемую дату, и мы обсудим этапы.',
+      'Оставить заявку',
+      '#order-section',
+    ],
+    [
+      'Как вы работаете?',
+      'Начинаем с задачи и аудитории, согласуем концепцию, разрабатываем и тестируем сайт. После вашего одобрения запускаем и передаём доступы.',
+      'Этапы работы',
+      '#process',
+    ],
+    ['Когда нужно платить?', 'Макет показываю до оплаты. Порядок оплаты согласуем в договоре.'],
+    ['Кому принадлежит домен?', 'Вам. Оформляем домен и хостинг на ваше имя и передаём доступы.'],
+    ['Вы работаете по договору?', 'Да, фиксируем стоимость, сроки и состав работ.'],
+    [
+      'Для какого бизнеса?',
+      'Среди примеров есть ресторан, салон красоты, архитектурное бюро, магазин, клиника и агентство недвижимости.',
+      'Примеры по сферам',
+      '#spheres',
+    ],
+    [
+      'Покажите примеры работ',
+      'Сравните компьютерную и мобильную версии в портфолио.',
+      'Смотреть работы',
+      'portfolio.html',
+    ],
+    [
+      'Как с вами связаться?',
+      'Напишите в Telegram или WhatsApp либо оставьте заявку.',
+      'Контакты',
+      '#contacts',
+    ],
+  ]
+  function bubble(kind, text) {
+    const el = document.createElement('div')
+    el.className = 'kb-m ' + kind
+    el.textContent = text
+    log.append(el)
+    log.scrollTop = log.scrollHeight
+    return el
+  }
+  for (const [question, answer, label, href] of quick) {
+    const btn = document.createElement('button')
+    btn.textContent = question
+    $('.kb-q').append(btn)
+    btn.onclick = () => {
+      bubble('me', question)
+      const reply = bubble('bot', '')
+      const dots = document.createElement('span')
+      dots.className = 'kb-dots'
+      dots.setAttribute('aria-label', 'Загрузка ответа')
+      for (let i = 0; i < 3; i++) dots.append(document.createElement('i'))
+      reply.append(dots)
+      log.scrollTop = log.scrollHeight
+      setTimeout(
+        () => {
+          reply.textContent = answer
+          if (href) {
+            const link = document.createElement('a')
+            link.href = href
+            link.textContent = label
+            link.onclick = () => closeHelp()
+            reply.append(document.createElement('br'), link)
+          }
+          log.scrollTop = log.scrollHeight
+        },
+        matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650,
+      )
+    }
+  }
+  fab.onclick = () => {
+    if (!helper.inert) return closeHelp(true)
+    helper.inert = false
+    helper.classList.add('on')
+    fab.setAttribute('aria-expanded', 'true')
+    $('.kb-h button').focus({ preventScroll: true })
+  }
+  $('.kb-h button').onclick = () => closeHelp(true)
+  document.addEventListener('pointerdown', (e) => {
+    if (!helper.contains(e.target) && !fab.contains(e.target)) closeHelp()
+  })
+  document.addEventListener('focusin', (e) => {
+    if (!helper.contains(e.target) && !fab.contains(e.target)) closeHelp()
+  })
+}
 for (const b of all('.filters button'))
   b.onclick = () => {
     for (const a of all('[data-category]'))
       a.hidden = b.textContent !== 'Все' && b.textContent !== a.dataset.category
     for (const item of all('.filters button')) item.setAttribute('aria-pressed', item === b)
   }
-function carousel() {
-  const slides = all('.screen'),
-    labels = all('figcaption a')
-  let current = 0
-  // Project the screenshot onto the four inner display corners in studio.webp.
-  new ResizeObserver(() => {
-    const s = $('.studio').clientWidth / 1402
-    const [x, y] = [175, 188],
-      [u, v] = [959, 200],
-      [r, t] = [1000, 715],
-      [a, b] = [220, 760]
-    const dx = x - u + r - a,
-      dy = y - v + t - b,
-      det = (u - r) * (b - t) - (a - r) * (v - t)
-    const g = (dx * (b - t) - dy * (a - r)) / det,
-      h = ((u - r) * dy - (v - t) * dx) / det
-    const w = 784,
-      k = 572
-    for (const el of slides) {
-      Object.assign(el.style, {
-        left: x * s + 'px',
-        top: y * s + 'px',
-        width: w * s + 'px',
-        height: k * s + 'px',
-        transform:
-          'matrix3d(' +
-          [
-            ((u - x) * (1 + g)) / w,
-            ((v - y) * (1 + g)) / w,
-            0,
-            g / (w * s),
-            ((a - x) * (1 + h)) / k,
-            ((b - y) * (1 + h)) / k,
-            0,
-            h / (k * s),
-            0,
-            0,
-            1,
-            0,
-            0,
-            0,
-            0,
-            1,
-          ].join(',') +
-          ')',
-      })
-    }
-  }).observe($('.studio'))
-  all('.controls button').forEach(
-    (btn, i) =>
-      (btn.onclick = () => {
-        current = (current + (i ? 1 : -1) + slides.length) % slides.length
-        slides.forEach((el, j) => {
-          const img = el.firstChild
-          if (j === current && !img.src) img.src = img.dataset.src
-          labels[j].hidden = el.hidden = j !== current
-        })
-        $('.controls span').textContent = '0' + (current + 1) + ' / 0' + slides.length
-      }),
-  )
-}
 const order = $('#order'),
   calc = $('#calc')
 let attachment = null
@@ -130,7 +225,7 @@ function calculator() {
     order.elements.deadline.value = attachment.deadline
     $('#attachment').hidden = false
     $('#attachment p').textContent = breakdown(attachment)
-    location.hash = 'contacts'
+    location.hash = 'order-section'
     order.elements.name.focus()
   }
   $('#attachment button').onclick = detach
@@ -260,6 +355,7 @@ function assistantChat() {
   $('dialog a').onclick = () => dialog.close()
   for (const btn of all('[data-chat]'))
     btn.onclick = async () => {
+      closeHelp()
       dialog.showModal()
       info.textContent = 'Проверяем подключение…'
       const ready = (await status).ai === true
@@ -314,7 +410,6 @@ function assistantChat() {
   }
 }
 if (order) {
-  carousel()
   calculator()
   orders()
   assistantChat()

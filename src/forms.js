@@ -2,10 +2,10 @@ import { rules, types, deadlines } from '../pricing.js'
 const options = (list) => list.map((x) => '<option>' + x + '</option>').join('')
 export const calculator = `
 <section id="price" class="band green"><div class="wrap split">
-<div><small>Стоимость</small><h2>Оцените свой<br><em>проект</em></h2>
+<div class="intro reveal"><div class="section-head"><span class="section-head__label"><b>04</b> — Стоимость</span><h2>Оцените свой <span class="serif">проект</span></h2></div>
 <p>Разработка сайта от 10 000 ₽. Калькулятор даёт ориентир для планирования бюджета. Финальную смету согласуем после обсуждения.</p>
 <p class="fine">Расчёт демонстрационный. Сроки учитываем как пожелание. Домен, хостинг, регулярное сопровождение и внешние подписки обсуждаются отдельно.</p></div>
-<form id="calc" class="surface"><b id="progress">Шаг 1 из 3</b>
+<form id="calc" class="surface reveal"><b id="progress">Шаг 1 из 3</b>
 <fieldset><legend>Что разрабатываем?</legend><label>Тип проекта<select name="type">${options(Object.keys(rules.types))}</select></label>
 <label>Количество страниц или экранов<input type="number" min="1" max="100" required value="1" name="pages"></label></fieldset>
 <fieldset hidden><legend>Дизайн и возможности</legend><label>Сложность дизайна<select name="design">${options(Object.keys(rules.design))}</select></label>
@@ -16,11 +16,11 @@ export const calculator = `
 <div class="estimate">Предварительная оценка<output aria-live="polite"></output></div>
 <div class="actions"><button type="button" class="secondary" id="back" hidden>Назад</button><button id="next">Далее →</button></div>
 </form></div></section>`
-export const contacts = `<section class="band wrap split" id="contacts">
-<div><small>Контакты</small><h2>Обсудим<br><em>проект?</em></h2>
-<p>Расскажите о задаче в форме или свяжитесь с Билалом напрямую.</p>
-<div class="contact"><a href="tel:+79207619963">+7 (920) 761-99-63</a><a href="https://t.me/obscurantizm1">Написать в Telegram ↗</a><a href="https://wa.me/79207619963">WhatsApp ↗</a><a href="https://t.me/kodbilalweb">Канал студии ↗</a></div>
-<button class="secondary" data-chat>ИИ-консультант ↗</button></div>
+export const contacts = `<section class="band wrap split" id="order-section">
+<div class="intro reveal"><div class="section-head"><span class="section-head__label"><b>08</b> — Заявка</span><h2>Расскажите<br> <span class="serif">о задаче</span></h2></div>
+<p>Заполните форму или свяжитесь со мной напрямую. Если уже есть сайт, пришлите ссылку — посмотрим, что можно сохранить.</p>
+<div class="contact"><a href="tel:+79207619963">+7 (920) 761-99-63</a><a href="https://t.me/obscurantizm1">Написать в Telegram ↗</a><a href="https://wa.me/79207619963">WhatsApp ↗</a></div>
+<button class="btn btn--ghost" data-chat>ИИ-консультант ↗</button></div>
 <form id="order" method="post" action="/api/order">
 <div class="fields">
 <label>Имя *<input name="name" autocomplete="given-name" required minlength="2" maxlength="70"></label>
