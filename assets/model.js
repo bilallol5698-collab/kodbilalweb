@@ -284,4 +284,5 @@ export function createModel(listen) {
   angle = 0.08
   choose(0)
   paint()
+  return houses
 }

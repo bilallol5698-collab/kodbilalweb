@@ -1269,3 +1269,210 @@ canvas:active {
     transition: none !important;
   }
 }
+
+/* Interactive collections */
+.viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 6vw;
+  align-items: center;
+}
+.viewer h2 {
+  font-size: clamp(38px, 4.6vw, 88px);
+  margin-bottom: 20px;
+}
+.studio {
+  position: relative;
+  background: var(--studio-color);
+  overflow: hidden;
+  border-radius: var(--radius, 0);
+}
+.studio canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.28;
+  position: relative;
+  touch-action: pan-y;
+}
+.smena .studio {
+  --studio-color: #e5e5e2;
+}
+.sera .studio {
+  --studio-color: #45261b;
+  border-radius: 44% 44% 8px 8px / 35% 35% 8px 8px;
+}
+.bereg .studio {
+  --studio-color: #e9e3d6;
+}
+.legche .studio {
+  --studio-color: #e6f3ff;
+}
+.legche .studio:before,
+.smena .studio:before {
+  content: '';
+  position: absolute;
+  bottom: 19%;
+  left: 28%;
+  width: 44%;
+  height: 4%;
+  background: #0003;
+  filter: blur(11px);
+  border-radius: 50%;
+}
+.legche .studio:before {
+  width: 15%;
+  left: 42.5%;
+}
+.turns {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 0 12px 20px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+.turns button {
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 20px;
+  width: 46px;
+}
+#choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#choices button {
+  border: 1px solid var(--line);
+  padding: 10px 16px;
+  border-radius: var(--curve, 0);
+  font-size: 14px;
+}
+#choices [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+#choices label,
+#choices select {
+  max-width: 100%;
+  width: 100%;
+}
+#selection {
+  font-size: 16px;
+  min-height: 1.6em;
+  font-weight: 700;
+}
+.rate-list button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+  align-items: center;
+  gap: 24px;
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+}
+.rate-list strong {
+  font-size: clamp(20px, 2.1vw, 38px);
+  letter-spacing: -0.04em;
+}
+.rate-list b {
+  white-space: nowrap;
+}
+#rates p {
+  font-size: 15px;
+  max-width: 72ch;
+}
+#rates .rate-list button:last-child {
+  border-bottom: 1px solid var(--line);
+}
+#panel [data-action='edit'],
+#panel [data-action='save'] {
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  margin: 0 10px 12px 0;
+}
+#panel button {
+  margin-block: 5px;
+}
+#panel #summary {
+  white-space: pre-line;
+}
+#panel output {
+  margin-block: 10px;
+  display: block;
+}
+header nav {
+  flex-wrap: wrap;
+  white-space: normal;
+  row-gap: 0;
+}
+header nav a {
+  white-space: nowrap;
+}
+@media (min-width: 801px) and (max-width: 1120px) {
+  header {
+    height: auto;
+    padding-block: 12px;
+  }
+  header nav {
+    gap: 0 17px;
+    justify-content: center;
+    font-size: 14px;
+  }
+}
+@media (max-width: 800px) {
+  .viewer {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .viewer .studio {
+    max-width: 560px;
+    width: 100%;
+    margin: auto;
+  }
+  .viewer small {
+    margin-bottom: 14px;
+  }
+  .viewer p {
+    margin-block: 12px;
+  }
+  .viewer .primary {
+    margin-top: 5px;
+  }
+  .rate-list button {
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+    padding: 18px 0;
+  }
+  .rate-list button span {
+    grid-row: 2;
+    grid-column: 1/-1;
+    font-size: 15px;
+  }
+  .rate-list b {
+    font-size: 14px;
+  }
+  .options {
+    min-width: 0;
+  }
+  .turns {
+    padding-bottom: 12px;
+  }
+}
+@media (max-width: 410px) {
+  .rate-list button {
+    grid-template-columns: 1fr;
+  }
+  .rate-list button b {
+    font-size: 16px;
+  }
+  #choices button {
+    padding: 8px 11px;
+  }
+  header nav {
+    column-gap: 15px;
+  }
+}

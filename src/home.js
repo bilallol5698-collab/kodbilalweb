@@ -5,10 +5,10 @@ const partial = (name) => readFileSync(new URL('./' + name + '.html', import.met
 const featured = [
   ['lash', 'xl', 'Lash Мастерская', 'Салон красоты · Онлайн-запись'],
   ['atlas', 'l', 'АТЛАС', '3D · Проекты домов'],
-  ['sera', 'l', 'Sera', 'Меню · Выбор столика'],
-  ['smena', 'xl', 'Смена', 'Каталог · Избранное · Корзина'],
-  ['bereg', 'xl', 'Берег', 'Подбор квартир · Ипотека'],
-  ['legche', 'l', 'Легче', 'Врачи · Услуги · Расписание'],
+  ['sera', 'l', 'Sera', 'Меню · Зал в 3D · Бронь'],
+  ['smena', 'xl', 'Смена', 'Каталог · Сумка в 3D · Примерка'],
+  ['bereg', 'xl', 'Берег', 'Квартиры в 3D · Ипотека'],
+  ['legche', 'l', 'Легче', 'Врачи · Модель в 3D · Запись'],
 ]
 const works = `<section class="section" id="works"><div class="container">
 <div class="section-head reveal"><span class="section-head__label"><b>01</b> — Мои работы</span>

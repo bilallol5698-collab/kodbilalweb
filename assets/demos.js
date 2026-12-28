@@ -41,28 +41,91 @@ function tabs(render) {
   })
   render(0)
 }
-function dates() {
-  return Array.from({ length: 14 }, (_, i) => {
-    const d = new Date()
-    d.setDate(d.getDate() + 1 + i)
-    return d.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' })
-  })
+const kind = document.body.className
+let variant = 0,
+  paintModel
+function configure(labels) {
+  const choose = (i) => {
+    variant = i
+    for (const btn of all('[data-variant]'))
+      btn.setAttribute('aria-pressed', String(+btn.dataset.variant === i))
+    $('#selection').textContent = labels[i]
+    paintModel?.(i)
+  }
+  listen('variant', choose)
+  choose(0)
+  const canvas = $('#scene')
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((x) => x.isIntersecting)) return
+      observer.disconnect()
+      import('./scenes.js')
+        .then(({ mount }) => {
+          paintModel = mount(canvas, kind)
+          if (variant) paintModel(variant)
+          canvas.dataset.ready = 'true'
+        })
+        .catch(() => {
+          canvas.replaceWith('3D временно недоступно. Услуги и запись работают ниже.')
+        })
+    },
+    { rootMargin: '500px' },
+  )
+  observer.observe(canvas)
+  return choose
 }
-// The demo deliberately never requests personal or payment information.
+function dates(workdays = false) {
+  const result = []
+  for (let i = 1; result.length < 14; i++) {
+    const d = new Date()
+    d.setDate(d.getDate() + i)
+    if (workdays && [0, 6].includes(d.getDay())) continue
+    result.push(d.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' }))
+  }
+  return result
+}
 function simulation(title, fields, submit) {
   show(
     title,
     `<form>${fields}<p class="muted">Демонстрация. Запрос не отправляется, оплата не требуется.</p><button class="primary">Проверить выбор →</button></form>`,
   )
-  $('#panel form').onsubmit = (e) => {
+  const form = $('#panel form')
+  form.onsubmit = (e) => {
     e.preventDefault()
-    const text = submit(e.target.elements)
+    const text = submit(form.elements)
     show(
       'Ваш выбор',
-      `<p id="summary"></p><p class="muted">Демо завершено. Заявка не отправлена, данные не переданы.</p>${button('done', 'Готово')}`,
+      `<p id="summary"></p><p class="muted">Демо завершено. Заявка не отправлена, данные не переданы.</p>${button('edit', 'Изменить')}${button('save', 'Сохранить в файл')}${button('done', 'Готово')}`,
     )
     $('#summary').textContent = text
+    listen('edit', () => {
+      show(title, '')
+      panel.append(form)
+      form.querySelector('select').focus()
+    })
+    listen('save', () => {
+      const note = ['Демонстрация · ' + document.title, title, text, 'Бронь и заказ не оформлены.'].join(
+        '\n',
+      )
+      const url = URL.createObjectURL(new Blob([note], { type: 'text/plain;charset=utf-8' }))
+      const a = document.createElement('a')
+      a.href = url
+      a.download = kind + '-demo.txt'
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(url), 2000)
+    })
   }
+}
+function offer(i) {
+  const el = all('.rate-list button')[i]
+  return (
+    el.querySelector('strong').textContent + ' · ' + el.querySelector('b').textContent.replace(' ↗', '')
+  )
+}
+function meeting(title, extra, details, times = ['11:00', '13:30', '16:00', '18:00']) {
+  simulation(title, extra + select('day', 'Дата', dates()) + select('slot', 'Время', times), (f) =>
+    [title, details(f), f.day.value + ' · ' + f.slot.value].filter(Boolean).join('\n'),
+  )
 }
 function restaurant() {
   const dishes = [
@@ -99,16 +162,47 @@ function restaurant() {
       )
       .join('')
   })
-  listen('table', () =>
+  configure(['У окна · на двоих', 'Центр зала · до 4 гостей', 'Открытая кухня · до 6 гостей'])
+  function reserve(code = -1, zone = variant) {
+    const fixed = [1, 2, 4][code]
+    const times =
+      code === 0
+        ? ['12:00', '13:00', '14:00']
+        : ['12:00', '13:30', '15:00', '17:00', '18:30', '20:00', '21:00']
+    const title = code < 0 ? 'Ваш столик' : offer(code)
     simulation(
-      'Ваш столик',
-      select('day', 'Дата', dates()) +
-        select('time', 'Начало', ['12:00', '13:30', '15:00', '17:00', '18:30', '20:00', '21:00']) +
-        select('guests', 'Гостей', [2, 1, 3, 4, 5, 6]) +
+      title,
+      select('day', 'Дата', dates(code === 0)) +
+        select('time', 'Начало', code === 1 ? times.slice(4) : times) +
+        select('guests', 'Гостей', fixed ? [fixed] : [1, 2, 3, 4, 5, 6]) +
         select('zone', 'В зале', ['У окна', 'В центре зала', 'У открытой кухни']),
-      (f) => `${f.day.value} в ${f.time.value} · Гостей — ${f.guests.value} · ${f.zone.value}`,
-    ),
-  )
+      (f) =>
+        title +
+        '\n' +
+        f.day.value +
+        ' в ' +
+        f.time.value +
+        ' · Гостей — ' +
+        f.guests.value +
+        ' · ' +
+        f.zone.value,
+    )
+    const guests = $('[name=guests]'),
+      area = $('[name=zone]')
+    area.selectedIndex = zone
+    guests.value = String(fixed || [2, 4, 6][zone])
+    guests.onchange = () => {
+      const min = Math.floor((+guests.value - 1) / 2)
+      Array.from(area.options).forEach((opt, i) => {
+        opt.disabled = i < min
+      })
+      if (area.selectedIndex < min) area.selectedIndex = min
+    }
+    guests.onchange()
+  }
+  listen('table', () => reserve())
+  listen('reserveZone', () => reserve())
+  listen('occasion', (i) => reserve(i))
 }
 function fashion() {
   /** @type {Array<[string,number,number]>} */
@@ -120,9 +214,18 @@ function fashion() {
     ['Джемпер «Тон»', 9900, 1],
     ['Сумка «Модуль»', 4500, 3],
   ]
+  const colors = ['Индиго', 'Графит', 'Глина']
+  configure(colors.map((color) => color + ' · ' + money(products[5][1])))
+  listen('fitting', (i) =>
+    meeting(
+      offer(i),
+      select('product', 'Вещь', [...(bag.length ? ['Вся корзина'] : []), ...products.map((x) => x[0])]),
+      (f) => (f.product.value === 'Вся корзина' ? contents() : f.product.value),
+    ),
+  )
   const favorites = new Set()
   const bag = []
-  const sizes = (i) => (i === 5 ? ['Один размер'] : ['XS', 'S', 'M', 'L', 'XL'])
+  const sizes = (i) => (i === 5 ? colors : ['XS', 'S', 'M', 'L', 'XL'])
   let category = 0
   function counts() {
     $('[data-action="saved"] span').textContent = favorites.size
@@ -162,16 +265,20 @@ function fashion() {
     const [name, price] = products[i]
     show(
       name,
-      `${image(i)}<p>${money(price)}</p>${select('size', 'Размер', sizes(i))}${i === 5 ? '' : '<details><summary>Таблица размеров</summary><p>Грудь / талия, см<br>XS 82 / 64 · S 88 / 70 · M 94 / 76 · L 100 / 82 · XL 106 / 88</p></details>'}<button class="primary" data-add="${i}">Добавить в корзину</button>`,
+      `${image(i)}<p>${money(price)}</p>${select('size', i === 5 ? 'Цвет' : 'Размер', sizes(i))}${i === 5 ? '' : '<details><summary>Таблица размеров</summary><p>Грудь / талия, см<br>XS 82 / 64 · S 88 / 70 · M 94 / 76 · L 100 / 82 · XL 106 / 88</p></details>'}<button class="primary" data-add="${i}">Добавить в корзину</button>`,
     )
   })
-  listen('add', (i) => {
-    const size = $('[name=size]').value
+  listen('addBag', () => add(5, colors[variant]))
+  listen('add', (i) => add(i, $('[name=size]').value))
+  function contents() {
+    return bag.map((row) => products[row.i][0] + ' / ' + row.size + ' × ' + row.qty).join('\n')
+  }
+  function add(i, size) {
     const item = bag.find((el) => el.i === i && el.size === size)
     if (item) item.qty++
     else bag.push({ i, size, qty: 1 })
     cart()
-  })
+  }
   function sum() {
     return bag.reduce((total, row) => total + products[row.i][1] * row.qty, 0)
   }
@@ -203,7 +310,7 @@ function fashion() {
       'Оформление',
       select('delivery', 'Получение', ['Самовывоз · 0 ₽', 'Курьер · 450 ₽']) +
         '<output id="total"></output>',
-      (f) => f.delivery.value + ' · ' + $('#total').textContent,
+      (f) => contents() + '\n' + f.delivery.value + ' · ' + $('#total').textContent,
     )
     const d = $('[name=delivery]')
     d.onchange = () => {
@@ -221,6 +328,36 @@ function property() {
     ['Дальний мыс', '2', 71, 11, 26.8],
     ['Маяк', '2', 64, 4, 23.1],
   ]
+  $('#choices').innerHTML = select(
+    'flatView',
+    'Выберите квартиру',
+    flats.map((f) => f[0] + ' · ' + f[2] + ' м²'),
+  )
+  const choose = configure(flats.map((f) => f[3] + ' этаж · ' + money(f[4] * 1e6)))
+  const list = $('[name=flatView]')
+  list.onchange = () => choose(list.selectedIndex)
+  function tour(i = 0) {
+    meeting(
+      offer(i),
+      select('object', 'Квартира', flats.map(label)) +
+        select(
+          'format',
+          'Формат',
+          i === 0 ? ['На объекте', 'По видеосвязи'] : ['В офисе', 'По видеосвязи'],
+        ),
+      (f) => f.object.value + ' · ' + f.format.value,
+    )
+    $('[name=object]').selectedIndex = variant
+  }
+  listen('agency', (i) => tour(i))
+  listen('tour', () => tour())
+  listen('walk', (i) => {
+    modal.close()
+    list.selectedIndex = i
+    choose(i)
+    location.hash = 'view'
+    list.focus({ preventScroll: true })
+  })
   const compare = new Set()
   const label = (f) => f[0] + ' · ' + f[2] + ' м²'
   function render() {
@@ -262,7 +399,7 @@ function property() {
       'M75 0V90M145 0V90M75 50H145',
       'M66 0V90M66 54H200M145 0V54',
     ][i]
-    return `<article class="plan"><h3>${label(f)}</h3><svg viewBox="-4 -4 208 98" aria-label="Условная планировка"><rect width="200" height="90" fill="#efe9dd" stroke="currentColor" stroke-width="4"/><path d="${partitions}" stroke="currentColor" stroke-width="2" fill="none"/></svg><p>${f[3]} этаж · ${money(f[4] * 1e6)} · ${money((f[4] * 1e6) / f[2])}/м²</p><button data-loan="${i}">Рассчитать платёж ↓</button></article>`
+    return `<article class="plan"><h3>${label(f)}</h3><svg viewBox="-4 -4 208 98" aria-label="Условная планировка"><rect width="200" height="90" fill="#efe9dd" stroke="currentColor" stroke-width="4"/><path d="${partitions}" stroke="currentColor" stroke-width="2" fill="none"/></svg><p>${f[3]} этаж · ${money(f[4] * 1e6)} · ${money((f[4] * 1e6) / f[2])}/м²</p><button data-loan="${i}">Рассчитать платёж ↓</button><button data-walk="${i}">3D и запись на показ ↗</button></article>`
   }
   listen('compare', () =>
     show(
@@ -305,6 +442,11 @@ function clinic() {
     ['Консультация ортопеда', 1800, 1],
     ['Подбор коронки', 2200, 1],
   ]
+  configure([
+    'Консультация ортопеда · ' + money(services[3][1]),
+    'Подбор коронки · ' + money(services[4][1]),
+  ])
+  listen('crown', () => book(3 + variant))
   const doctors = ['Анна Ветрова', 'Михаил Лесин']
   items.innerHTML = services
     .map(
@@ -352,4 +494,28 @@ if ($('.sera')) restaurant()
 if ($('.smena')) fashion()
 if ($('.bereg')) property()
 if ($('.legche')) clinic()
-if ($('.atlas')) import('./model.js').then(({ createModel }) => createModel(listen))
+if ($('.atlas'))
+  import('./model.js').then(({ createModel }) => {
+    const homes = createModel(listen)
+    function brief(i) {
+      meeting(
+        offer(i),
+        select(
+          'villa',
+          'Дом',
+          homes.map((h) => h.name + ' · ' + h.area + ' м²'),
+        ) + '<output id="cost"></output>',
+        (f) => f.villa.value + ' · ' + $('#cost').textContent,
+      )
+      const field = $('[name=villa]')
+      field.selectedIndex = Number($('#counter').textContent.split('/')[0]) - 1
+      field.onchange = () => {
+        $('#cost').textContent = i
+          ? 'По площади — ' + money(homes[field.selectedIndex].area * [0, 1500, 3200][i])
+          : 'Первая встреча без оплаты'
+      }
+      field.onchange()
+    }
+    listen('architect', brief)
+    listen('brief', () => brief(0))
+  })

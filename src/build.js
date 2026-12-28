@@ -100,6 +100,7 @@ ${p.id === 'workspace' ? '' : `<a class="btn btn--primary btn--sm" href="${p.url
 <small>${p.industry} · ${p.kind}</small><h1>${p.title}</h1>
 <div class="split"><div><h2>Задача</h2><p>${p.goal}</p></div><div><h2>Решение</h2><p>${p.result}</p>${p.id === 'workspace' ? '<p>Node.js · Express · PostgreSQL</p>' : ''}</div></div>
 ${p.id === 'lash' ? '<a class="link" href="https://lash-masterskaya-v6.adaptableartichoke128.chatgpt.site/#reviews" target="_blank" rel="noopener">Отзывы на сайте салона ↗</a>' : ''}
+${p.url.startsWith('demo-') ? `<a class="link" href="${p.url}#${p.id === 'atlas' ? 'top' : 'view'}" target="_blank" rel="noopener">Посмотреть в 3D ↗</a>` : ''}
 <div class="devices">${cover(p)}${p.id === 'workspace' ? '' : `<img src="assets/${p.id}-mobile.webp" alt="${p.title} на телефоне" width="390" height="844">`}</div>
 <div class="actions"><a class="btn btn--ghost" href="${p.url}" target="_blank" rel="noopener">${p.id === 'workspace' ? 'Вход для команды' : p.id === 'lash' ? 'Открыть сайт' : 'Открыть демо'} ${arrow}</a>${quote}</div></article>`,
   )
