@@ -2455,7 +2455,7 @@ fieldset:not([hidden]) {
   }
 }
 @media (max-width: 1060px) {
-  .nav a[href='/#spheres'] {
+  .nav a[href='index.html#spheres'] {
     display: none;
   }
 }

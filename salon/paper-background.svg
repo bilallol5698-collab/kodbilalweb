@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Transparent only near the poster's pale pink matte. No artwork or blur. -->
+  <filter id="matte" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+    <feColorMatrix in="SourceGraphic" values="
+      42.5 0 0 0 -41
+      0 42.5 0 0 -38.16667
+      0 0 31.875 0 -28.875
+      0 0 0 0 1"/>
+    <feColorMatrix values="
+      0 0 0 0 0
+      0 0 0 0 0
+      0 0 0 0 0
+      1 1 1 0 -2" result="pale"/>
+    <feColorMatrix in="SourceGraphic" values="
+      0 0 0 0 0
+      0 0 0 0 0
+      0 0 0 0 0
+      0 42.5 0 0 -40.33333" result="highlights"/>
+    <feComposite in="pale" in2="highlights" operator="out" result="matte"/>
+    <feComposite in="SourceGraphic" in2="matte" operator="out"/>
+  </filter>
+</svg>
