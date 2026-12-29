@@ -44,6 +44,60 @@ window.addEventListener('pageshow', (e) => {
   if (e.persisted) onScroll()
 })
 window.addEventListener('scroll', onScroll, { passive: true })
+
+// Follow the section at the reading line, even after anchor jumps and reflow.
+function followChapters() {
+  const sections = all('main > section, #contacts')
+  const desktop = all('.nav a')
+  const mobile = all('#mobile-menu a')
+  const groups = {
+    spheres: 'services',
+    workspace: 'about',
+    'order-section': 'contacts',
+  }
+  const theme = $('meta[name="theme-color"]')
+  function mark(links, id) {
+    for (const link of links) {
+      if (link.hash === '#' + id) link.setAttribute('aria-current', 'location')
+      else link.removeAttribute('aria-current')
+    }
+  }
+  function activate(section) {
+    const id = section.id || 'home'
+    if (document.body.dataset.chapter === id) return
+    document.body.dataset.chapter = id
+    mark(desktop, groups[id] || id)
+    mark(mobile, id)
+    const color = getComputedStyle(header).getPropertyValue('--chrome').trim()
+    if (theme && color) theme.content = color
+  }
+  let observer
+  let height = 0
+  function observe() {
+    if (height === innerHeight && observer) return
+    observer?.disconnect()
+    height = innerHeight
+    // Pixel margins also work on landscape and very tall screens.
+    const line = Math.min(440, Math.round(height * 0.5))
+    observer = new IntersectionObserver(
+      (entries, source) => {
+        if (observer !== source) return
+        for (const entry of entries) if (entry.isIntersecting) activate(entry.target)
+      },
+      { rootMargin: `-${line}px 0px -${height - line - 1}px 0px` },
+    )
+    sections.forEach((section) => observer.observe(section))
+  }
+  observe()
+  window.addEventListener('resize', observe)
+  window.addEventListener('pagehide', () => {
+    observer?.disconnect()
+    observer = null
+  })
+  window.addEventListener('pageshow', observe)
+}
+if ($('.workbench') && 'IntersectionObserver' in window) followChapters()
+
 const revealEls = all('.reveal')
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(
@@ -289,10 +343,10 @@ function studioDesk() {
     }
   }
   if ('IntersectionObserver' in window) {
-    const visibility = new IntersectionObserver(([entry]) =>
-      shelf.closest('.workbench').classList.toggle('offstage', !entry.isIntersecting),
-    )
-    visibility.observe(shelf.closest('.workbench'))
+    const visibility = new IntersectionObserver((entries) => {
+      for (const entry of entries) entry.target.classList.toggle('offstage', !entry.isIntersecting)
+    })
+    for (const element of all('.workbench .bars, .workbench .shot__bar')) visibility.observe(element)
   }
 }
 if ($('.shelf')) studioDesk()

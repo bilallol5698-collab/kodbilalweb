@@ -2783,7 +2783,7 @@ progress {
 .kb-fab:hover {
   background: var(--accent);
 }
-.offstage :is(.bars i, .shot__bar i) {
+:is(.bars, .shot__bar).offstage i {
   animation-play-state: paused;
 }
 .studio-system {
@@ -3299,4 +3299,133 @@ a:focus-visible {
   .dossier.selected :is(.file-label, .file-note, .folder-no) {
     transition: opacity 0.28s 0.12s;
   }
+}
+
+/* The desk changes colour with the file being read. The dark spread has its
+   own surface so that text never crosses a mid-grey background. */
+body[data-chapter] {
+  --sheet: var(--bg);
+  --night: #064334;
+  --chrome: var(--sheet);
+  --wash: 540ms cubic-bezier(0.35, 0, 0.18, 1);
+  background-color: var(--chrome);
+}
+body[data-chapter='works'] {
+  --sheet: #bdebd4;
+}
+body[data-chapter='services'] {
+  --sheet: #ffe599;
+}
+body:is([data-chapter='spheres'], [data-chapter='price']) {
+  --sheet: #ffdec6;
+}
+body:is([data-chapter='process'], [data-chapter='about']) {
+  --sheet: #c5dcfa;
+  --night: #192323;
+}
+body[data-chapter='workspace'] {
+  --sheet: #b8e4de;
+}
+body[data-chapter='faq'] {
+  --sheet: #f9edd8;
+}
+body:is([data-chapter='order-section'], [data-chapter='contacts']) {
+  --sheet: #c9efbc;
+}
+body:is([data-chapter='price'], [data-chapter='process']) {
+  --chrome: var(--night);
+}
+body[data-chapter] :is(main, .footer, .header) {
+  background-color: var(--sheet);
+}
+body[data-chapter] :is(#services, #workspace) {
+  background-color: transparent;
+}
+body[data-chapter] :is(#price, #process) {
+  background-color: var(--night);
+  color: #fffef7;
+  border-color: #ffffff3d;
+}
+body[data-chapter] #process {
+  --accent: #ffdc84;
+  --ink-2: #d7e6df;
+  --rule: #ffffff47;
+}
+body[data-chapter] .step__note {
+  color: #192323;
+}
+body[data-chapter] :is(main, .footer, #price, #process) {
+  transition: background-color var(--wash);
+}
+body[data-chapter] .header {
+  transition:
+    background-color var(--wash),
+    box-shadow 0.3s;
+}
+body[data-chapter] .mobile-menu {
+  background-color: var(--chrome);
+}
+body[data-chapter]
+  :where(.header, .mobile-menu, .footer, main > section:not(.green, #process, .workbench)) {
+  --accent: #005940;
+  --green: var(--accent);
+  --rule: #122e2145;
+  --ink-3: #344b40;
+}
+body[data-chapter] .archive-list button[aria-pressed='true'] svg {
+  background: #005940;
+  color: #fff;
+  box-shadow: 0 0 0 6px #005940;
+}
+body[data-chapter] #services .kicker {
+  --tab: #ffc43c;
+}
+body[data-chapter] #about .section-head__label {
+  --tab: #16477b;
+  color: white;
+}
+body[data-chapter] #order :is(select, input, textarea) {
+  border-color: #526a57;
+}
+.nav a[aria-current],
+.mobile-menu a[aria-current]:not(.btn) {
+  color: var(--accent);
+}
+.nav a[aria-current]:after {
+  transform: scaleX(1);
+}
+body:is([data-chapter='price'], [data-chapter='process']) :is(.header, .mobile-menu) {
+  --accent: #ffdc84;
+  --ink: #fffef7;
+  --line: #ffffff47;
+  color: var(--ink);
+}
+body[data-chapter] .header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--night);
+  transition: background-color var(--wash);
+  visibility: hidden;
+}
+body:is([data-chapter='price'], [data-chapter='process']) .header::before {
+  visibility: visible;
+}
+body[data-chapter] :is(.header, .mobile-menu) .btn {
+  transition-property: transform, box-shadow;
+}
+body:is([data-chapter='price'], [data-chapter='process']) .burger {
+  background-color: transparent;
+}
+body:is([data-chapter='price'], [data-chapter='process']) :is(.header, .mobile-menu) .btn {
+  background: var(--accent);
+  color: #14251f;
+}
+body:is([data-chapter='price'], [data-chapter='process']) :is(.header, .mobile-menu) :focus-visible {
+  outline-color: var(--accent);
+}
+body:is([data-chapter='price'], [data-chapter='process']) .kb-fab {
+  background: #ffdc84;
+  color: #14251f;
 }

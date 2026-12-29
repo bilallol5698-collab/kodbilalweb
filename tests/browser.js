@@ -92,6 +92,19 @@ try {
       .evaluate((e) => getComputedStyle(e).animationName),
     'none',
   )
+  const theme = () => p.getAttribute('meta[name=theme-color]', 'content')
+  const paper = await theme()
+  const palette = new Set([paper])
+  for (const id of ['works', 'services', 'price', 'process', 'about', 'workspace', 'order-section']) {
+    await p.locator('#' + id).evaluate((section) => section.scrollIntoView())
+    await p.waitForSelector('body[data-chapter="' + id + '"]')
+    palette.add(await theme())
+  }
+  assert.equal(palette.size, 8)
+  assert.equal(await p.locator('main').evaluate((el) => getComputedStyle(el).transitionDuration), '0s')
+  await p.evaluate(() => window.scrollTo(0, 0))
+  await p.waitForSelector('body[data-chapter="home"]')
+  assert.equal(await theme(), paper)
   await p.click('[data-file="offers"]')
   await p.click('.offers')
   assert.ok(await p.isVisible('#capabilities'))
@@ -120,6 +133,8 @@ try {
   )
   await p.click('[data-sector="2"]')
   await p.click('a[data-preset]:visible')
+  await p.waitForSelector('body[data-chapter="price"]')
+  assert.equal(await p.getAttribute('.nav a[aria-current]', 'href'), '/#price')
   assert.equal(await p.inputValue('#calc [name=type]'), 'Интернет-магазин')
   assert.equal(await p.inputValue('[name=pages]'), '5')
   assert.ok(await p.isChecked('[name=features][value="Интеграции"]'))
@@ -179,6 +194,7 @@ try {
   assert.equal(received.lead.estimate.pages, 4)
   assert.deepEqual(received.lead.estimate.features, ['Онлайн-запись'])
   await p.goto(env.APP_ORIGIN + '/portfolio.html')
+  assert.equal(await p.getAttribute('body', 'data-chapter'), null)
   await p.setViewportSize({ width: 1440, height: 940 })
   assert.equal(await p.locator('.gallery a').count(), 7)
   await p.click('.gallery a[href="atlas.html"]')
