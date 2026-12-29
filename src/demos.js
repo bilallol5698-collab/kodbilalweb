@@ -1,3 +1,4 @@
+import { icons } from './metadata.js'
 // Standalone demo pages. No back-end or third-party requests.
 const photo = (i, label) => `<div class="photo p${i}" role="img" aria-label="${label}"></div>`
 const control = (key, label) => `<button data-action="${key}">${label}</button>`
@@ -105,7 +106,7 @@ export function renderDemo({ id, title, industry }) {
   return `<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} — ${industry} | Демо KodBilalWeb</title><meta name="robots" content="noindex,follow">
-<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/demos.css"><script type="module" src="assets/demos.js"></script>
+${icons}<link rel="stylesheet" href="assets/demos.css"><script type="module" src="assets/demos.js"></script>
 </head><body class="${id}" id="top"><div class="notice" role="banner"><a href="${id}.html">← KodBilalWeb</a><span>Демо · без отправки данных</span></div>
 <main>${pages[id]}</main>
 <footer><span>${title} · Демонстрационный проект<br>Все цены, имена и предложения условны.</span><a href="portfolio.html">Ещё работы студии ↗</a></footer>

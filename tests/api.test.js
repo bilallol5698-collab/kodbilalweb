@@ -139,3 +139,60 @@ test('opt-in local inbox saves once and has no HTTP read route', async (t) => {
   assert.equal(JSON.parse(String(rows[0].payload)).task, sample.task)
   assert.equal((await fetch(url + '/api/inbox')).status, 404)
 })
+
+test('indexed pages have matching canonical, social image, schema and sitemap', async (t) => {
+  const get = await run(t, null)
+  const site = 'https://kodbilalweb.ru'
+  const robots = await (await get('/robots.txt')).text()
+  assert.ok(robots.includes('Sitemap: ' + site + '/sitemap.xml'))
+  assert.deepEqual(robots.match(/Disallow:.+/g), ['Disallow: /api/'])
+  const xml = await (await get('/sitemap.xml')).text()
+  const urls = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1])
+  assert.equal(new Set(urls).size, 10)
+  const titles = new Set()
+  for (const url of urls) {
+    assert.ok(url.startsWith(site + '/'))
+    const res = await get(url.slice(site.length))
+    assert.equal(res.status, 200)
+    const html = await res.text()
+    assert.ok(html.includes('rel="canonical" href="' + url + '"'))
+    assert.ok(html.includes('property="og:image" content="' + site + '/assets/share.jpg"'))
+    assert.match(html, /<meta name="description" content="[^"]+"/)
+    assert.doesNotMatch(html, /noindex/)
+    titles.add(html.match(/<title>(.+?)<\/title>/)[1])
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])[
+      '@graph'
+    ]
+    assert.ok(graph.some((x) => x['@id'] === url + '#page'))
+    if (url !== site + '/') assert.ok(graph.some((x) => x['@type'] === 'BreadcrumbList'))
+  }
+  assert.equal(titles.size, 10)
+  for (const name of ['atlas', 'smena', 'sera', 'bereg', 'legche']) {
+    const demo = '/demo-' + name + '.html'
+    assert.ok(!xml.includes(demo))
+    assert.match(await (await get(demo)).text(), /name="robots" content="noindex/)
+  }
+})
+test('icon formats and dimensions are publicly readable', async (t) => {
+  const get = await run(t, null)
+  const html = await (await get('/')).text()
+  for (const [path, size] of [
+    ['assets/apple-touch-icon.png', 180],
+    ['assets/favicon-32.png', 32],
+    ['assets/favicon-48.png', 48],
+  ]) {
+    assert.ok(html.includes('href="' + path + '"'))
+    const res = await get('/' + path)
+    assert.equal(res.headers.get('content-type'), 'image/png')
+    const bytes = Buffer.from(await res.arrayBuffer())
+    assert.equal(bytes.readUInt32BE(16), size)
+    assert.equal(bytes.readUInt32BE(20), size)
+  }
+  const ico = await get('/favicon.ico')
+  assert.equal(ico.headers.get('content-type'), 'image/x-icon')
+  const data = Buffer.from(await ico.arrayBuffer())
+  assert.deepEqual([data[6], data[22], data[38]], [16, 32, 48])
+  const svg = await get('/assets/icon.svg')
+  assert.match(svg.headers.get('content-type'), /^image\/svg\+xml/)
+  assert.match(await svg.text(), /<title>KodBilalWeb<\/title>/)
+})

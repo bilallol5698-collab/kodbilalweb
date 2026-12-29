@@ -84,13 +84,56 @@ try {
   console.log(files.length + ' pages × 8 widths; ' + targets.size + ' link targets')
   await p.setViewportSize({ width: 360, height: 800 })
   await p.goto(env.APP_ORIGIN + '/')
+  assert.equal(
+    await p
+      .locator('.bars i')
+      .first()
+      .evaluate((e) => getComputedStyle(e).animationName),
+    'none',
+  )
+  await p.click('.folder')
+  assert.equal(await p.locator('#archive-title').innerText(), 'Lash Мастерская')
+  await shot('folder')
+  await p.keyboard.press('ArrowRight')
+  assert.equal(await p.locator('#archive-title').innerText(), 'АТЛАС')
+  await p.click('[data-thumb="4"]')
+  await p.click('[data-shift="1"]')
+  assert.equal(await p.locator('#slide a.display-link').getAttribute('href'), 'legche.html')
+  await p.keyboard.press('Escape')
+  assert.ok(await p.locator('.folder').evaluate((el) => document.activeElement === el))
+  await p.click('[data-project="3"]')
+  assert.equal(
+    await p.locator('.exhibits article:visible .display-link').getAttribute('href'),
+    'smena.html',
+  )
+  await p.click('[data-sector="2"]')
+  await p.click('a[data-preset]:visible')
+  assert.equal(await p.inputValue('#calc [name=type]'), 'Интернет-магазин')
+  assert.equal(await p.inputValue('[name=pages]'), '5')
+  assert.ok(await p.isChecked('[name=features][value="Интеграции"]'))
+  await p.click('[data-count="1"]')
+  assert.equal(await p.inputValue('[name=pages]'), '6')
+  await p.click('[data-count="-1"]')
+  await p.click('#next')
+  await p.click('#next')
+  await p.click('#next')
+  assert.ok(await p.isVisible('#attachment'))
+  await p.click('#back')
+  await p.selectOption('#calc [name=design]', 'Сложный')
+  assert.ok(await p.isHidden('#attachment'))
+  await p.click('#clearCalc')
+  assert.equal(await p.inputValue('[name=pages]'), '1')
+  assert.equal(await p.locator('#calc :checked[type=checkbox]').count(), 0)
   await p.click('.burger')
+  await shot('menu')
   await p.click('#mobile-menu a[href="/#services"]')
   assert.equal(await p.getAttribute('.burger', 'aria-expanded'), 'false')
   assert.equal(await p.locator('.shot__bar i').count(), 9)
   assert.equal(await p.locator('.shot').count(), 3)
   await p.locator('#services .faq__q').first().click()
   assert.equal(await p.locator('#services .is-open').count(), 1)
+  await p.locator('#services [data-inquiry]').first().click()
+  assert.equal(await p.inputValue('#order [name=type]'), 'Лендинг')
   await p.click('#q1')
   assert.match(await p.innerText('#a1'), /10 000/)
   await p.click('.kb-fab')
@@ -132,13 +175,22 @@ try {
     .evaluateAll((nodes) => nodes.slice(0, 2).map((node) => node.getBoundingClientRect().left))
   assert.ok(secondLeft > firstLeft, 'Portfolio should display multiple columns on desktop')
   await p.setViewportSize({ width: 360, height: 800 })
+  await p.click('button:text("Демо")')
+  assert.equal(await p.locator('.gallery a:visible').count(), 5)
+  await p.click('button:text("Клиентские")')
+  assert.equal(await p.locator('.gallery a:visible').getAttribute('href'), 'lash.html')
+  await p.selectOption('#industry', 'atlas')
+  assert.equal(await p.locator('.gallery a:visible').getAttribute('href'), 'atlas.html')
   await p.click('button:text("Продукты")')
   assert.equal(await p.locator('.gallery a:visible').count(), 1)
   await p.emulateMedia({ reducedMotion: 'no-preference' })
   await p.goto(env.APP_ORIGIN + '/')
   assert.equal(
-    await p.locator('.marquee__track').evaluate((el) => getComputedStyle(el).animationName),
-    'marquee',
+    await p
+      .locator('.bars i')
+      .first()
+      .evaluate((el) => getComputedStyle(el).animationName),
+    'bars',
   )
   assert.equal(
     await p
@@ -172,7 +224,7 @@ try {
   await testDemos(p, env.APP_ORIGIN)
   assert.deepEqual(errors, [])
   console.log(
-    'OK: menu, FAQ, collage, filters, calculator, chat transfer, validation and receipt, no console errors',
+    'OK: menu, FAQ, folder, sectors, filters, calculator, chat transfer, validation and receipt, no console errors',
   )
 } finally {
   await b.close()

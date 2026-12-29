@@ -7,7 +7,7 @@ if (!existsSync(salon + '/index.html'))
   throw Error('Build the static salon first with scripts/salon.mjs')
 rmSync(root, { recursive: true, force: true })
 mkdirSync(root, { recursive: true })
-for (const file of ['assets', 'app.js', 'style.css', 'pricing.js'])
+for (const file of ['assets', 'favicon.ico', 'app.js', 'style.css', 'pricing.js'])
   cpSync('dist/' + file, root + file, { recursive: true })
 for (const file of readdirSync('dist').filter((f) => f.endsWith('.html'))) {
   const html = readFileSync('dist/' + file, 'utf8')

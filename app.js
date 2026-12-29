@@ -18,7 +18,14 @@ function setMenu(open) {
 }
 burger.onclick = () => setMenu(nav.inert)
 nav.onclick = (e) => {
-  if (e.target.closest('a')) setMenu(false)
+  const a = e.target.closest('a')
+  if (!a) return
+  setMenu(false)
+  if (a.hash && document.getElementById(a.hash.slice(1))) {
+    const target = document.getElementById(a.hash.slice(1))
+    target.setAttribute('tabindex', '-1')
+    target.focus({ preventScroll: true })
+  }
 }
 matchMedia('(min-width:900px)').onchange = () => setMenu(false)
 document.addEventListener('keydown', (e) => {
@@ -180,12 +187,94 @@ if (helper) {
     if (!helper.contains(e.target) && !fab.contains(e.target)) closeHelp()
   })
 }
-for (const b of all('.filters button'))
-  b.onclick = () => {
-    for (const a of all('[data-category]'))
-      a.hidden = b.textContent !== 'Все' && b.textContent !== a.dataset.category
-    for (const item of all('.filters button')) item.setAttribute('aria-pressed', item === b)
+const filters = all('.filters button')
+function filterPortfolio(type, id = '') {
+  for (const a of all('[data-category]'))
+    a.hidden = id ? a.dataset.case !== id : type !== 'Все' && type !== a.dataset.category
+  for (const item of filters) item.setAttribute('aria-pressed', String(item.textContent === type))
+}
+for (const btn of filters)
+  btn.onclick = () => {
+    $('#industry').value = ''
+    filterPortfolio(btn.textContent)
   }
+if (filters.length) $('#industry').onchange = (e) => filterPortfolio('Все', e.target.value)
+function portfolios() {
+  const viewer = $('#archive'),
+    slide = $('#slide')
+  const panels = all('.exhibit'),
+    rows = all('[data-project]'),
+    thumbs = all('[data-thumb]')
+  let current = 0
+  function choose(i, focus = false) {
+    current = (i + panels.length) % panels.length
+    panels.forEach((p, k) => {
+      p.hidden = current !== k
+      rows[k].setAttribute('aria-pressed', String(current === k))
+      thumbs[k].setAttribute('aria-pressed', String(current === k))
+    })
+    const active = panels[current]
+    if (viewer.open) {
+      const copy = active.cloneNode(true)
+      copy.removeAttribute('id')
+      copy.querySelector('h3').id = 'archive-title'
+      slide.replaceChildren(copy)
+      $('#position').textContent = '0' + (current + 1) + ' / 06'
+      viewer.scrollTop = 0
+    } else if (focus && matchMedia('(max-width:760px)').matches)
+      active.scrollIntoView({ block: 'start' })
+  }
+  rows.forEach((r, i) => {
+    r.onclick = () => choose(i, true)
+  })
+  thumbs.forEach((r, i) => {
+    r.onclick = () => choose(i)
+  })
+  for (const a of all('[data-archive]'))
+    a.onclick = (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || !viewer.showModal) return
+      e.preventDefault()
+      viewer.showModal()
+      choose(current)
+      viewer.querySelector('.dismiss').focus({ preventScroll: true })
+    }
+  viewer.querySelector('.dismiss').onclick = () => viewer.close()
+  viewer.onclick = (e) => {
+    if (e.target === viewer) {
+      const r = viewer.getBoundingClientRect()
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+        viewer.close()
+    }
+  }
+  for (const key of all('[data-shift]')) key.onclick = () => choose(current + Number(key.dataset.shift))
+  viewer.onkeydown = (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault()
+      choose(current + (e.key === 'ArrowRight' ? 1 : -1))
+    }
+  }
+  let startX = 0,
+    startY = 0
+  slide.ontouchstart = (e) => {
+    startX = e.touches[0].clientX
+    startY = e.touches[0].clientY
+  }
+  slide.ontouchend = (e) => {
+    const dx = e.changedTouches[0].clientX - startX,
+      dy = e.changedTouches[0].clientY - startY
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) choose(current + (dx < 0 ? 1 : -1))
+  }
+  const niches = all('[data-sector]')
+  niches.forEach((el, i) => {
+    el.onclick = () => {
+      niches.forEach((button, k) => {
+        button.setAttribute('aria-pressed', String(i === k))
+        $('#sector-' + k).hidden = i !== k
+      })
+    }
+  })
+}
+if ($('#archive')) portfolios()
 const order = $('#order'),
   calc = $('#calc')
 let attachment = null
@@ -205,10 +294,17 @@ function calculator() {
   function render() {
     steps.forEach((el, i) => (el.hidden = i !== step))
     $('#progress').textContent = 'Шаг ' + (step + 1) + ' из 3'
+    $('#steps').value = step + 1
     $('#back').hidden = !step
     $('#next').textContent = step === 2 ? 'В заявку ↓' : 'Далее →'
-    $('output').textContent = calc.checkValidity() ? range(estimate(selection())) : 'От 1 до 100 страниц'
-    if (step === 2) $('#recap').textContent = breakdown(selection())
+    const valid = calc.checkValidity()
+    const value = selection()
+    $('#calc output').textContent = valid ? range(estimate(value)) : 'От 1 до 100 страниц'
+    $('#composition').textContent = valid
+      ? [value.type, value.pages + ' стр.', value.design + ' дизайн', ...value.features].join(' · ')
+      : 'Укажите целое число страниц'
+    $('#recap').textContent = step === 2 && valid ? breakdown(value) : ''
+    if (attachment && JSON.stringify(attachment) !== JSON.stringify(value)) detach()
   }
   function move(n) {
     step += n
@@ -216,6 +312,37 @@ function calculator() {
     steps[step].querySelector('select').focus()
   }
   calc.oninput = render
+  for (const a of all('[data-count]'))
+    a.onclick = () => {
+      const pages = calc.elements.pages
+      if (Number(a.dataset.count) > 0) pages.stepUp()
+      else pages.stepDown()
+      render()
+    }
+  function reset() {
+    calc.reset()
+    step = 0
+    $('#preset').hidden = true
+    detach()
+    render()
+  }
+  $('#clearCalc').onclick = reset
+  for (const a of all('[data-preset]'))
+    a.onclick = () => {
+      reset()
+      calc.elements.type.value = a.dataset.preset
+      calc.elements.pages.value = a.dataset.pages
+      for (const input of all('[name=features]'))
+        input.checked = a.dataset.features.split('|').includes(input.value)
+      $('#preset').textContent = 'Подборка «' + a.dataset.name + '». Настройки можно изменить.'
+      $('#preset').hidden = false
+      render()
+    }
+  for (const a of all('[data-inquiry]'))
+    a.onclick = () => {
+      detach()
+      order.elements.type.value = a.dataset.inquiry
+    }
   $('#back').onclick = () => move(-1)
   calc.onsubmit = (e) => {
     e.preventDefault()
@@ -338,12 +465,14 @@ async function orders() {
   $('#availability').textContent = 'Проверяем подключение…'
   const ready = (await status).orders === true
   submit.disabled = !ready
+  submit.hidden = !ready
+  if (!ready) $('#copy').classList.remove('secondary')
   $('#availability').textContent = ready
     ? '* Обязательные поля.'
     : 'Онлайн-приём не подключён или временно недоступен. Скопируйте заявку и отправьте её в Telegram или WhatsApp.'
 }
 function assistantChat() {
-  const dialog = $('dialog'),
+  const dialog = $('#assistant'),
     chat = $('#chat'),
     input = $('#chat textarea'),
     send = $('#chat button'),
@@ -352,7 +481,7 @@ function assistantChat() {
     info = $('#chatStatus')
   const history = []
   $('.close').onclick = () => dialog.close()
-  $('dialog a').onclick = () => dialog.close()
+  $('#assistant a').onclick = () => dialog.close()
   for (const btn of all('[data-chat]'))
     btn.onclick = async () => {
       closeHelp()

@@ -3,28 +3,32 @@ import { homePage, socials, help } from './home.js'
 import { writeFileSync as write, cpSync, mkdirSync, rmSync } from 'node:fs'
 import { projects, workspace } from './content.js'
 
-const origin = 'https://kodbilalweb.ru'
+import { icons, origin, structured } from './metadata.js'
+import { preview, arrow } from './folders.js'
 const logo =
-  '<a class="logo" href="/" aria-label="KodBilalWeb — главная">Kod<span class="serif">Bilal</span>Web</a>'
+  '<a class="logo" href="/" aria-label="KodBilalWeb — главная"><img src="assets/icon.svg" width="36" height="36" alt="">Kod<span class="serif">Bilal</span>Web</a>'
 const nav = [
-  ['top', 'Главная'],
-  ['works', 'Работы'],
-  ['spheres', 'Кому подойдёт'],
+  ['works', 'Портфолио'],
   ['services', 'Услуги'],
   ['price', 'Стоимость'],
-  ['process', 'Как работаю'],
-  ['about', 'О студии'],
-  ['team', 'Команда'],
-  ['faq', 'Вопросы'],
+  ['about', 'Студия'],
   ['contacts', 'Контакты'],
 ]
 const links = (mobile) =>
-  nav
-    .filter(([id]) => mobile || !['top', 'contacts', 'team'].includes(id))
+  (mobile
+    ? [
+        ...nav.slice(0, 2),
+        ['spheres', 'Решения по отраслям'],
+        nav[2],
+        ['process', 'Этапы'],
+        nav[3],
+        ['faq', 'Вопросы'],
+        nav[4],
+      ]
+    : nav
+  )
     .map(([id, label]) => `<a href="/#${id}">${label}</a>`)
     .join('')
-const arrow =
-  '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg>'
 const quote = `<a class="btn btn--primary" href="/#order-section">Обсудить проект ${arrow}</a>`
 const demos = projects.filter((p) => p.url.startsWith('demo-'))
 for (const p of demos) write(p.url, renderDemo(p))
@@ -39,26 +43,27 @@ function page(file, title, description, html) {
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title><meta name="description" content="${description}">
-<link rel="canonical" href="${url}"><meta name="theme-color" content="#f6f4ef">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="canonical" href="${url}"><meta name="theme-color" content="#f8f8f3">
+${icons}
 <meta property="og:url" content="${url}"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="KodBilalWeb"><meta property="og:type" content="website">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
 <meta property="og:image" content="${origin}/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="KodBilalWeb — сайты и приложения для бизнеса">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${origin}/assets/share.jpg"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}">
 <link rel="preload" href="assets/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+${home ? '<link rel="preload" href="assets/grain.webp" as="image" fetchpriority="high">' : ''}
 <link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'KodBilalWeb', url: origin + '/', logo: origin + '/assets/icon.svg', telephone: '+79207619963', sameAs: ['https://t.me/kodbilalweb'] })}</script>
+<script type="application/ld+json">${structured(file, title, description, projects)}</script>
 </head><body id="top"><a href="#main" class="skip">К содержанию</a>
 <header class="header" id="header"><div class="container header__inner">${logo}
 <nav class="nav" aria-label="Основная навигация">${links(false)}</nav>
-<a class="btn btn--primary btn--sm header__cta" href="/#order-section">Обсудить проект</a>
+<a class="btn btn--primary btn--sm header__cta" href="/#order-section">Обсудить проект ${arrow}</a>
 <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><span></span></button></div></header>
-<nav class="mobile-menu" aria-label="Мобильное меню" id="mobile-menu" inert>${links(true)}<a class="btn btn--primary" href="https://t.me/obscurantizm1" target="_blank" rel="noopener">Обсудить проект в Telegram</a></nav>
+<nav class="mobile-menu" aria-label="Мобильное меню" id="mobile-menu" inert>${links(true)}<a class="btn btn--primary" href="/#order-section">Оставить заявку ${arrow}</a><a class="btn btn--primary" href="https://t.me/obscurantizm1" target="_blank" rel="noopener">Написать в Telegram ↗</a></nav>
 <main id="main">${html}</main>
 <footer class="footer" id="contacts"><div class="container">${home ? socials : ''}
 <div class="footer__bottom">${logo}<a href="#top">Наверх ↑</a><p class="kb-legal"><a href="privacy.html">Политика конфиденциальности</a><a href="privacy.html#cookies">Cookie</a><a href="${workspace}">Workspace ↗</a></p></div></div></footer>
 ${home ? help : ''}
-<dialog aria-labelledby="consultant"><button class="close" aria-label="Закрыть">×</button><h2 id="consultant">ИИ-консультант</h2>
+<dialog id="assistant" aria-labelledby="consultant"><button class="close" aria-label="Закрыть">×</button><h2 id="consultant">ИИ-консультант</h2>
 <p class="fine">Сообщения обрабатывает OpenAI. Не вводите личные данные и закрытую информацию. Проверяйте ответы с командой.</p>
 <div id="messages" role="log"></div><p role="status" id="chatStatus"></p>
 <form id="chat"><label>Вопрос о проекте<textarea maxlength="900" required rows="3" placeholder="Например, как принимать заказы из каталога?"></textarea></label>
@@ -68,24 +73,35 @@ ${home ? help : ''}
 }
 function cover(p) {
   return p.id === 'workspace'
-    ? `<div class="product"><div>Kod<span class="serif">Bilal</span>Web<br>Workspace</div></div>`
-    : `<img loading="lazy" src="assets/${p.id}.webp" srcset="assets/${p.id}-preview.webp 720w, assets/${p.id}.webp 1440w" sizes="(max-width:640px) 90vw, 680px" width="1440" height="960" alt="Сайт — ${p.title}">`
+    ? '<div class="product"><div>Kod<span class="serif">Bilal</span>Web<br>Workspace</div></div>'
+    : preview(p)
 }
+const tags = {
+  lash: ['Каталог и прайс', 'Выбор мастера', 'Запись в YCLIENTS', 'Букет в 3D'],
+  atlas: ['Три модели домов', 'Разбор по этажам', 'Расчёт по площади', 'Выбор встречи'],
+  sera: ['Меню с фильтрами', 'Трёхмерная рассадка', 'Подбор столика', 'Сохранение выбора'],
+  smena: ['Варианты цвета в 3D', 'Избранное', 'Корзина и доставка', 'Запись на примерку'],
+  bereg: ['Подбор жилья', 'Сравнение квартир', '3D-планировки', 'Расчёт ипотеки'],
+  legche: ['Прайс', 'Расписание', 'Профили врачей', 'Учебная модель в 3D'],
+  workspace: ['Проекты', 'Назначение ответственных', 'Уведомления', 'Роли сотрудников'],
+}
+const group = (p) => (p.id === 'lash' ? 'Клиентские' : p.id === 'workspace' ? 'Продукты' : 'Демо')
 function gallery() {
-  return `<section class="wrap band" id="works">
- <div class="heading load"><h1>Порт<span class="serif accent">фолио</span></h1></div>
- <div class="filters" aria-label="Категории">${['Все', ...new Set(projects.map((p) => p.category))].map((c, i) => `<button aria-pressed="${!i}">${c}</button>`).join('')}</div>
- <div class="gallery">${projects.map((p) => `<a class="reveal work" href="${p.id}.html" data-category="${p.category}"><div class="cover">${cover(p)}</div><h2>${p.title} ${arrow}</h2><span>${p.industry} · ${p.kind}</span></a>`).join('')}</div></section>`
+  return `<section class="container inner-page" id="works">
+<div class="kicker">KodBilalWeb / Проекты</div><h1>Портфолио<sup>07</sup></h1>
+<div class="filters" role="group" aria-label="Тип работы">${['Все', 'Клиентские', 'Демо', 'Продукты'].map((c, i) => `<button aria-pressed="${!i}">${c}</button>`).join('')}<label>Сфера<select id="industry"><option value="">Все направления</option>${projects.map((p) => `<option value="${p.id}">${p.industry}</option>`).join('')}</select></label></div>
+<div class="gallery">${projects.map((p) => `<a class="work" href="${p.id}.html" data-category="${group(p)}" data-case="${p.id}">${cover(p)}<h2>${p.title} ${arrow}</h2><small>${p.industry} · ${p.kind}</small></a>`).join('')}</div>
+</section>`
 }
 page(
   'index.html',
-  'KodBilalWeb — разработка сайтов и веб-приложений для бизнеса',
+  'KodBilalWeb — разработка сайтов от 10 000 ₽ и веб-приложений',
   'Разрабатываем сайты от 10 000 ₽, интернет-магазины, CRM и веб-приложения. Посмотрите работы студии и оцените бюджет своего проекта.',
   homePage,
 )
 page(
   'portfolio.html',
-  'Портфолио веб-студии KodBilalWeb',
+  'Портфолио KodBilalWeb — сайты, магазины и веб-приложения',
   'Lash Мастерская, пять демосайтов и собственная платформа студии. Задачи, решения и реальные экраны.',
   gallery(),
 )
@@ -95,14 +111,17 @@ for (const p of projects)
     p.title + ' — ' + p.industry + ' | KodBilalWeb',
     p.result,
     `
-<article class="wrap case load"><div class="case-top"><a href="portfolio.html" class="link">← Портфолио</a>
-${p.id === 'workspace' ? '' : `<a class="btn btn--primary btn--sm" href="${p.url}" target="_blank" rel="noopener">${p.id === 'lash' ? 'Открыть сайт' : 'Открыть демо'} ${arrow}</a>`}</div>
-<small>${p.industry} · ${p.kind}</small><h1>${p.title}</h1>
-<div class="split"><div><h2>Задача</h2><p>${p.goal}</p></div><div><h2>Решение</h2><p>${p.result}</p>${p.id === 'workspace' ? '<p>Node.js · Express · PostgreSQL</p>' : ''}</div></div>
-${p.id === 'lash' ? '<a class="link" href="https://lash-masterskaya-v6.adaptableartichoke128.chatgpt.site/#reviews" target="_blank" rel="noopener">Отзывы на сайте салона ↗</a>' : ''}
-${p.url.startsWith('demo-') ? `<a class="link" href="${p.url}#${p.id === 'atlas' ? 'top' : 'view'}" target="_blank" rel="noopener">Посмотреть в 3D ↗</a>` : ''}
-<div class="devices">${cover(p)}${p.id === 'workspace' ? '' : `<img src="assets/${p.id}-mobile.webp" alt="${p.title} на телефоне" width="390" height="844">`}</div>
-<div class="actions"><a class="btn btn--ghost" href="${p.url}" target="_blank" rel="noopener">${p.id === 'workspace' ? 'Вход для команды' : p.id === 'lash' ? 'Открыть сайт' : 'Открыть демо'} ${arrow}</a>${quote}</div></article>`,
+<article class="container case inner-page"><div class="case-top"><a href="portfolio.html" class="link">← Все проекты</a>
+${p.id === 'workspace' ? '' : `<a target="_blank" rel="noopener" class="btn btn--primary btn--sm" href="${p.url}">${p.id === 'lash' ? 'Открыть сайт' : 'Открыть демо'} ${arrow}</a>`}</div>
+<p class="kicker">${p.kind}</p><h1>${p.title}</h1>
+<p class="industry">${p.industry} · ${p.id === 'workspace' ? 'Node.js, Express, PostgreSQL' : p.id === 'lash' ? 'React, TypeScript, Three.js' : 'HTML, CSS, JavaScript, Canvas'}</p>
+${cover(p)}
+<div class="case-info"><div><h2>Задача</h2><p>${p.goal}</p></div><div><h2>Решение</h2><p>${p.result}</p></div></div>
+<ul class="tags">${tags[p.id].map((t) => `<li>${t}</li>`).join('')}</ul>
+${p.id === 'lash' ? '<p>Проект на согласовании. Внешняя запись через YCLIENTS настоящая. <a class="link" href="https://lash-masterskaya-v6.adaptableartichoke128.chatgpt.site/#reviews" target="_blank" rel="noopener">Отзывы на сайте салона ↗</a></p>' : ''}
+${p.url.startsWith('demo-') ? `<p>Учебный пример. Данные не отправляются, оплата и запись не выполняются. <a class="link" href="${p.url}#${p.id === 'atlas' ? 'top' : 'view'}" target="_blank" rel="noopener">Посмотреть в 3D ↗</a></p>` : ''}
+<div class="actions"><a class="btn btn--ghost" href="${p.url}" target="_blank" rel="noopener">${p.id === 'workspace' ? 'Вход для команды' : p.id === 'lash' ? 'Открыть сайт' : 'Открыть демо'} ${arrow}</a>${quote}</div>
+<a class="next-case" href="${projects[(projects.indexOf(p) + 1) % projects.length].id}.html"><small>Следующий проект</small> ${projects[(projects.indexOf(p) + 1) % projects.length].title} →</a></article>`,
   )
 page(
   'privacy.html',
@@ -129,6 +148,7 @@ for (const file of [
   'assets',
   ...demos.map((p) => p.url),
   'CNAME',
+  'favicon.ico',
   'style.css',
   'app.js',
   'pricing.js',

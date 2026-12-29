@@ -2,23 +2,23 @@ import { rules, types, deadlines } from '../pricing.js'
 const options = (list) => list.map((x) => '<option>' + x + '</option>').join('')
 export const calculator = `
 <section id="price" class="band green"><div class="wrap split">
-<div class="intro reveal"><div class="section-head"><span class="section-head__label"><b>04</b> — Стоимость</span><h2>Оцените свой <span class="serif">проект</span></h2></div>
+<div class="intro reveal"><div class="section-head"><span class="section-head__label"><b>04</b> — Стоимость</span><h2>Сколько стоит <em>проект?</em></h2></div>
 <p>Разработка сайта от 10 000 ₽. Калькулятор даёт ориентир для планирования бюджета. Финальную смету согласуем после обсуждения.</p>
 <p class="fine">Расчёт демонстрационный. Сроки учитываем как пожелание. Домен, хостинг, регулярное сопровождение и внешние подписки обсуждаются отдельно.</p></div>
-<form id="calc" class="surface reveal"><b id="progress">Шаг 1 из 3</b>
+<form id="calc" class="surface reveal"><div class="calc-top"><b id="progress">Шаг 1 из 3</b><button type="button" class="link" id="clearCalc">Сбросить</button></div><progress id="steps" max="3" value="1" aria-label="Этап расчёта"></progress><p id="preset" hidden></p>
 <fieldset><legend>Что разрабатываем?</legend><label>Тип проекта<select name="type">${options(Object.keys(rules.types))}</select></label>
-<label>Количество страниц или экранов<input type="number" min="1" max="100" required value="1" name="pages"></label></fieldset>
+<label for="pages">Количество страниц или экранов</label><span class="counter"><button type="button" aria-label="Уменьшить число страниц" data-count="-1">−</button><input id="pages" type="number" min="1" max="100" required value="1" name="pages"><button type="button" aria-label="Увеличить число страниц" data-count="1">+</button></span></fieldset>
 <fieldset hidden><legend>Дизайн и возможности</legend><label>Сложность дизайна<select name="design">${options(Object.keys(rules.design))}</select></label>
 <div class="checks">${Object.keys(rules.features)
   .map((x) => `<label class="check"><input type="checkbox" name="features" value="${x}">${x}</label>`)
   .join('')}</div></fieldset>
 <fieldset hidden><legend>Когда нужен запуск?</legend><label>Желаемый срок<select name="deadline">${options(deadlines)}</select></label><p id="recap"></p></fieldset>
-<div class="estimate">Предварительная оценка<output aria-live="polite"></output></div>
+<p id="composition"></p><div class="estimate">Предварительная оценка<output aria-live="polite"></output></div>
 <div class="actions"><button type="button" class="secondary" id="back" hidden>Назад</button><button id="next">Далее →</button></div>
 </form></div></section>`
 export const contacts = `<section class="band wrap split" id="order-section">
 <div class="intro reveal"><div class="section-head"><span class="section-head__label"><b>08</b> — Заявка</span><h2>Расскажите<br> <span class="serif">о задаче</span></h2></div>
-<p>Заполните форму или свяжитесь со мной напрямую. Если уже есть сайт, пришлите ссылку — посмотрим, что можно сохранить.</p>
+<p>Заполните форму или свяжитесь с нами напрямую. Если уже есть сайт, пришлите ссылку — посмотрим, что можно сохранить.</p>
 <div class="contact"><a href="tel:+79207619963">+7 (920) 761-99-63</a><a href="https://t.me/obscurantizm1">Написать в Telegram ↗</a><a href="https://wa.me/79207619963">WhatsApp ↗</a></div>
 <button class="btn btn--ghost" data-chat>ИИ-консультант ↗</button></div>
 <form id="order" method="post" action="/api/order">
