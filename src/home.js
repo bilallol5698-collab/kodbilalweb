@@ -1,0 +1,54 @@
+import { readFileSync } from 'node:fs'
+import { stages } from './content.js'
+import { calculator, contacts } from './forms.js'
+const partial = (name) => readFileSync(new URL('./' + name + '.html', import.meta.url), 'utf8')
+import { works, catalog, niches, archive, directories } from './folders.js'
+const processSection = `<section class="section" id="process"><div class="container">
+<div class="section-head reveal"><span class="section-head__label">Как работаем</span><h2>От задачи <em>до запуска</em></h2><p>На каждом этапе обсуждаем результат и согласуем следующий шаг.</p></div>
+<ol class="steps">${stages.map(([title, text], i) => `<li class="step reveal ${i === 2 ? 'step--key' : ''}" data-i="${i % 4}"><span class="step__num">0${i + 1}</span><div class="step-body"><h3>${title}</h3><p>${text}</p>${i === 2 ? '<span class="step__note">✓ Макет до оплаты</span>' : ''}</div></li>`).join('')}</ol>
+</div></section>`
+const about = `<section class="container faq-wrap studio-info" id="about">
+<div class="faq-aside reveal"><div class="section-head"><span class="section-head__label">О студии</span><h2>Команда <span class="serif">KodBilalWeb</span></h2>
+<p>Над проектом вместе работают разработчики и дизайнер. Мы обсуждаем задачу напрямую, показываем прототип и остаёмся на связи после запуска.</p></div>
+<a class="link" href="#workspace">Наш продукт Workspace ↓</a></div>
+<div id="team">${[
+  ['Билал', 'Основатель и руководитель KodBilalWeb, веб-разработчик'],
+  ['Сеня', 'Веб-разработка и дизайн'],
+  ['Глеб', 'Поиск клиентов и развитие клиентской базы'],
+]
+  .map(
+    ([name, role], i) =>
+      `<div class="member reveal" data-i="${i}"><h3 class="serif">${name}</h3><p>${role}</p></div>`,
+  )
+  .join('')}</div></section>`
+const workspaceSection = `<section class="studio-system section" id="workspace">
+<div class="container">
+<div><p class="kicker">Свой продукт</p><h2>KodBilalWeb <em>Workspace</em></h2>
+<p>Внутри студии мы ведём проекты в одной системе. От первого обращения клиента до отчёта о выполненной работе.</p>
+<dl>
+<dt>Клиенты</dt><dd>Ведём потенциальных клиентов и отслеживаем обращения.</dd>
+<dt>Проекты</dt><dd>Разбиваем работу на задачи и назначаем ответственных.</dd>
+<dt>Отчёты</dt><dd>Сотрудники отмечают, что сделано по проектам.</dd>
+</dl>
+<a class="line-link" href="workspace.html">Подробнее о платформе ↗</a></div>
+<figure><img loading="lazy" src="assets/workspace.webp" width="1280" height="840" alt="Вход в KodBilalWeb Workspace на фоне зелёных гор">
+<figcaption>Экран входа · доступ по приглашению <a href="https://workspace.kodbilalweb.ru/" rel="noopener" target="_blank">Вход для команды ↗</a></figcaption></figure></div></section>`
+export const homePage =
+  partial('hero') +
+  works +
+  catalog +
+  niches +
+  calculator +
+  processSection +
+  about +
+  workspaceSection +
+  partial('faq') +
+  contacts +
+  archive +
+  directories
+export const socials = partial('socials')
+export const help = `<button class="kb-fab" type="button" aria-expanded="false" aria-controls="helper" aria-label="Задать вопрос"><i aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a9 9 0 0 1-12.8 8.2L3 21l1.5-5A9 9 0 1 1 21 11.5Z"/><path d="M7.5 11.5h1.7m2 0h1.7m2 0h1.7"/></svg></i><span>Задать вопрос</span></button>
+<aside id="helper" class="kb-chat" role="dialog" aria-label="Консультант" inert>
+<div class="kb-h"><span class="av">K</span><span><b>Консультант</b><small>Справка по частым вопросам</small></span><button aria-label="Закрыть справку">×</button></div>
+<div class="kb-ms" role="log"><div class="kb-m bot">Здравствуйте! Выберите вопрос о работе студии или откройте ИИ-консультанта.</div></div>
+<div class="kb-q"><button data-chat>ИИ-консультант ↗</button></div></aside>`

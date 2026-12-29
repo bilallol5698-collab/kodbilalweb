@@ -1,0 +1,202 @@
+import { createServer } from 'node:http'
+import { createHash, randomUUID } from 'node:crypto'
+import { DatabaseSync } from 'node:sqlite'
+import { mkdirSync, readFileSync, readdirSync } from 'node:fs'
+import { gzipSync } from 'node:zlib'
+import { check, integrations, messages, normalize } from './src/integrations.js'
+const sha = (value) => createHash('sha256').update(value).digest('hex')
+const mime = {
+  html: 'text/html',
+  css: 'text/css',
+  js: 'text/javascript',
+  txt: 'text/plain',
+  xml: 'application/xml',
+  svg: 'image/svg+xml',
+  webp: 'image/webp',
+  jpg: 'image/jpeg',
+  png: 'image/png',
+  ico: 'image/x-icon',
+  woff2: 'font/woff2',
+}
+function files() {
+  const cache = new Map()
+  const paths = [...readdirSync('dist'), ...readdirSync('dist/assets').map((s) => 'assets/' + s)]
+  for (const name of paths) {
+    const ext = name.split('.').pop()
+    if (!Object.hasOwn(mime, ext)) continue
+    let bytes = readFileSync('dist/' + name)
+    if (name === 'index.html')
+      bytes = Buffer.from(
+        bytes.toString().replace('</head>', '<meta name="kbw-api" content="enabled"></head>'),
+      )
+    const zip = ['html', 'js', 'css', 'txt', 'xml', 'svg'].includes(ext)
+    cache.set('/' + name, {
+      mime: mime[ext] + (zip ? '; charset=utf-8' : ''),
+      bytes,
+      compressed: zip ? gzipSync(bytes) : null,
+      etag: 'W/"' + sha(bytes) + '"',
+    })
+  }
+  return cache
+}
+async function body(req) {
+  check(req.headers['content-type']?.split(';')[0] === 'application/json', 415)
+  let size = 0
+  const chunks = []
+  for await (const chunk of req) {
+    size += chunk.length
+    check(size <= 32000, 413)
+    chunks.push(chunk)
+  }
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString('utf8'))
+  } catch {
+    check(false)
+  }
+}
+export function createApp(env, db, transport = fetch) {
+  const cache = files(),
+    api = integrations(env, transport)
+  const inbox = env.ORDER_MODE === 'inbox'
+  check(!env.ORDER_MODE || inbox || env.ORDER_MODE === 'workspace')
+  check(!inbox || !api.orders)
+  if (inbox)
+    db.exec('CREATE TABLE IF NOT EXISTS inbox (id TEXT PRIMARY KEY, created TEXT, payload TEXT)')
+  db.exec(
+    'CREATE TABLE IF NOT EXISTS limits (key TEXT PRIMARY KEY, expires INTEGER, count INTEGER);CREATE TABLE IF NOT EXISTS receipts (digest TEXT PRIMARY KEY, id TEXT, state TEXT, expires INTEGER)',
+  )
+  const cleanup = () => {
+    db.prepare('DELETE FROM limits WHERE expires<=?').run(Date.now())
+    db.prepare('DELETE FROM receipts WHERE expires<=?').run(Date.now())
+  }
+  cleanup()
+  const timer = setInterval(cleanup, 60000).unref()
+  function limit(key, max, ms) {
+    const now = Date.now()
+    const row = db
+      .prepare(
+        'INSERT INTO limits VALUES (?, ?, 1) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN expires<=? THEN 1 ELSE count+1 END, expires=CASE WHEN expires<=? THEN excluded.expires ELSE expires END RETURNING count',
+      )
+      .get(key, now + ms, now, now)
+    check(Number(row.count) <= max, 429)
+  }
+  async function accept(lead) {
+    const digest = sha(JSON.stringify(lead))
+    const prior = db
+      .prepare('SELECT * FROM receipts WHERE digest=? AND expires>?')
+      .get(digest, Date.now())
+    if (prior?.state === 'done') return prior.id
+    check(prior?.state !== 'pending', 409)
+    const id = prior?.id || randomUUID()
+    db.prepare("INSERT OR REPLACE INTO receipts VALUES (?,?,'pending',?)").run(
+      digest,
+      id,
+      Date.now() + 86400000,
+    )
+    try {
+      if (inbox) {
+        db.prepare('INSERT OR IGNORE INTO inbox VALUES (?,?,?)').run(
+          id,
+          new Date().toISOString(),
+          JSON.stringify(lead),
+        )
+      } else await api.send(id, lead)
+      db.prepare("UPDATE receipts SET state='done' WHERE digest=?").run(digest)
+      return id
+    } catch (err) {
+      db.prepare("UPDATE receipts SET state='retry' WHERE digest=?").run(digest)
+      throw err
+    }
+  }
+  // Single process on a persistent volume. Reuse the same key after a restart.
+  db.exec("UPDATE receipts SET state='retry' WHERE state='pending'")
+  const server = createServer({ requestTimeout: 30000, headersTimeout: 12000 }, async (req, res) => {
+    const path = req.url.split('?')[0],
+      requestId = randomUUID()
+    if (env.PREVIEW === true) res.setHeader('X-Robots-Tag', 'noindex, nofollow')
+    res.setHeader('X-Content-Type-Options', 'nosniff')
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+    res.setHeader(
+      'Content-Security-Policy',
+      "default-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'self'; script-src 'self'",
+    )
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
+    if (!path.startsWith('/api/')) {
+      const item = cache.get(path === '/' ? '/index.html' : path)
+      if (!item || !['GET', 'HEAD'].includes(req.method)) {
+        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' })
+        res.end(cache.get('/404.html').bytes)
+        return
+      }
+      res.setHeader('Content-Type', item.mime)
+      res.setHeader('Cache-Control', path.startsWith('/assets/') ? 'public,max-age=86400' : 'no-cache')
+      res.setHeader('ETag', item.etag)
+      res.setHeader('Vary', 'Accept-Encoding')
+      if (req.headers['if-none-match'] === item.etag) {
+        res.writeHead(304)
+        res.end()
+        return
+      }
+      const zip = item.compressed && req.headers['accept-encoding']?.includes('gzip')
+      if (zip) res.setHeader('Content-Encoding', 'gzip')
+      res.end(zip ? item.compressed : item.bytes)
+      return
+    }
+    const reply = (status, data) => {
+      res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
+      res.end(JSON.stringify(data))
+      if (req.method === 'POST')
+        console.info(
+          JSON.stringify({
+            requestId,
+            time: new Date().toISOString(),
+            route: path === '/api/order' ? 'order' : path === '/api/chat' ? 'chat' : 'other',
+            status,
+          }),
+        )
+    }
+    try {
+      if (path === '/api/status' && req.method === 'GET')
+        return reply(200, {
+          orders: inbox || api.orders,
+          ai: api.ai,
+          ...(env.PREVIEW === true ? { preview: true } : {}),
+        })
+      check(req.method === 'POST' && ['/api/order', '/api/chat'].includes(path), 404)
+      check(env.APP_ORIGIN && req.headers.origin === env.APP_ORIGIN, 403)
+      const ip = env.TRUST_PROXY === '1' ? req.headers['x-real-ip'] : req.socket.remoteAddress
+      check(typeof ip === 'string' && ip.length > 0 && ip.length <= 64, 403)
+      const chat = path === '/api/chat'
+      limit(path + sha(ip), chat ? 12 : 6, 600000)
+      const data = await body(req)
+      if (chat) {
+        const history = messages(data)
+        check(api.ai, 503)
+        limit('ai:' + new Date().toISOString().slice(0, 10), Number(env.AI_DAILY_REQUESTS), 86400000)
+        return reply(200, { answer: await api.ask(history) })
+      }
+      const lead = normalize(data)
+      check(inbox || api.orders, 503)
+      return reply(200, { accepted: true, id: await accept(lead) })
+    } catch (err) {
+      reply(err.status || 502, { error: 'Запрос не выполнен', requestId })
+    }
+  })
+  server.on('close', () => {
+    clearInterval(timer)
+    db.close()
+  })
+  return server
+}
+if (import.meta.main) {
+  const port = Number(process.env.PORT || 3000)
+  const origin = process.env.APP_ORIGIN || 'http://127.0.0.1:' + port
+  if (process.env.NODE_ENV === 'production')
+    check(origin.startsWith('https://') && new URL(origin).origin === origin)
+  process.umask(0o077)
+  mkdirSync('.local', { recursive: true })
+  createApp({ ...process.env, APP_ORIGIN: origin }, new DatabaseSync('.local/state.sqlite')).listen(
+    port,
+    process.env.HOST || '127.0.0.1',
+  )
+}

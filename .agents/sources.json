@@ -1,0 +1,71 @@
+{
+  "anthropics": {
+    "repository": "https://github.com/anthropics/skills",
+    "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+    "skills": {
+      "frontend-design": "skills/frontend-design"
+    }
+  },
+  "nextlevelbuilder": {
+    "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "commit": "c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6",
+    "skills": {
+      "ui-ux-pro-max": "cli/assets/templates/platforms/codex.json + cli/assets/{data,scripts}"
+    }
+  },
+  "flash-hero": {
+    "repository": "https://github.com/flash-hero/GOATED-UI-SKILL",
+    "commit": "8c51536e2525797f0e5a0743bf68cf03b3bfaf61",
+    "skills": {
+      "frontend-atlas": "skills/frontend-atlas"
+    }
+  },
+  "greensock": {
+    "repository": "https://github.com/greensock/gsap-skills",
+    "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+    "skills": {
+      "gsap-core": "skills/gsap-core",
+      "gsap-frameworks": "skills/gsap-frameworks",
+      "gsap-performance": "skills/gsap-performance",
+      "gsap-plugins": "skills/gsap-plugins",
+      "gsap-react": "skills/gsap-react",
+      "gsap-scrolltrigger": "skills/gsap-scrolltrigger",
+      "gsap-timeline": "skills/gsap-timeline",
+      "gsap-utils": "skills/gsap-utils"
+    }
+  },
+  "Leonxlnx": {
+    "repository": "https://github.com/Leonxlnx/taste-skill",
+    "commit": "033b4aa63209158a6a8dd90c8a20bc2e782efbca",
+    "skills": {
+      "design-taste-frontend": "tools/pack.mjs → design-taste-frontend-2.6.0.zip"
+    }
+  },
+  "b4Help": {
+    "repository": "https://github.com/b4Help/WebDesignSkills",
+    "commit": "25f872a94e3bbee85ecacba4041fa52c21cb0e44",
+    "skills": {
+      "animation-systems": "agent-skills/web-design/animation-systems",
+      "cinematic-gsap-lenis-motion-system": "agent-skills/web-design/cinematic-gsap-lenis-motion-system",
+      "threejs": "agent-skills/web-design/threejs",
+      "landing-page": "agent-skills/web-design/landing-page",
+      "image-first-grid-layout": "agent-skills/web-design/image-first-grid-layout",
+      "optimize-web-animations": "agent-skills/codex/optimize-web-animations",
+      "seo-audit": "agent-skills/ui/seo-audit"
+    }
+  },
+  "heydamir": {
+    "repository": "https://github.com/heydamir/unslop",
+    "commit": "86c7e48a902b3ebab404a79489efdf16ae068773",
+    "skills": {
+      "unslop": "skills/unslop"
+    }
+  },
+  "pbakaus": {
+    "repository": "https://github.com/pbakaus/impeccable",
+    "commit": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
+    "skills": {
+      "impeccable": ".agents/skills/impeccable"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+# GitHub Pages builds from the root of main. Keep the published files in sync
+# with the static output of src/build.js and leave tooling out of the web root.
+exclude:
+  - .agents
+  - .env.example
+  - .gitignore
+  - .prettierrc
+  - AGENTS.md
+  - README.md
+  - docs
+  - eslint.config.js
+  - package.json
+  - package-lock.json
+  - scripts
+  - server.js
+  - src
+  - tests
+  - tsconfig.json
+  - node_modules
+  - dist

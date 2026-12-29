@@ -1,739 +1,224 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>KodBilalWeb — сайты для бизнеса под ключ</title>
-  <meta name="description" content="Делаю сайты для бизнеса — от визитки до интернет-магазина. Структура, дизайн, программирование, запуск и поддержка. Макет до оплаты, работа по договору." />
-  <meta name="theme-color" content="#f6f4ef" />
-  <meta property="og:title" content="KodBilalWeb — сайты, которые продают" />
-  <meta property="og:description" content="Сайты для кофеен, брендов, салонов и любого бизнеса. Беру проект целиком." />
-  <meta property="og:image" content="https://kodbilalweb.ru/sharmtaim.jpg" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e5a45'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='38' fill='%23f6f4ef'%3EK%3C/text%3E%3C/svg%3E" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114915410', 'ym');
-
-    ym(114915410, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114915410" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
-  <style>
-    /* ============ Токены ============ */
-    :root {
-      --bg: #f6f4ef;
-      --bg-soft: #efece4;
-      --surface: #fffefb;
-      --ink: #1a1a1a;
-      --ink-2: #4a4843;
-      --ink-3: #8a867d;
-      --line: rgba(26, 26, 26, 0.1);
-      --accent: #0e5a45;
-      --accent-hover: #0a4636;
-      --accent-tint: #e2ebe5;
-      --radius: 22px;
-      --radius-sm: 14px;
-      --container: 1240px;
-      --pad: clamp(20px, 5vw, 56px);
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-      --shadow: 0 1px 2px rgba(26, 26, 26, 0.04), 0 12px 32px -12px rgba(26, 26, 26, 0.14);
-      --shadow-lg: 0 2px 4px rgba(26, 26, 26, 0.04), 0 30px 60px -20px rgba(26, 26, 26, 0.25);
-    }
-
-    /* ============ База ============ */
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      font-size: 16px;
-      line-height: 1.6;
-      color: var(--ink);
-      background: var(--bg);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      overflow-x: hidden;
-    }
-    img { display: block; max-width: 100%; height: auto; }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
-    h1, h2, h3, p { margin: 0; }
-    ul, ol { margin: 0; padding: 0; list-style: none; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-    ::selection { background: var(--accent); color: var(--bg); }
-
-    /* Лёгкое зерно поверх фона — фиксированный слой, не мешает кликам */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      pointer-events: none;
-      opacity: 0.045;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--pad); }
-    .serif { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -0.01em; }
-    .accent { color: var(--accent); }
-
-    /* ============ Кнопки ============ */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      min-height: 56px;
-      padding: 0 28px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: -0.01em;
-      transition: background-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
-      white-space: nowrap;
-    }
-    .btn svg { width: 18px; height: 18px; flex: none; transition: transform 0.35s var(--ease); }
-    .btn:hover svg { transform: translate(3px, -3px); }
-    .btn:active { transform: scale(0.97); }
-    .btn--primary {
-      background: var(--accent);
-      color: #f6f4ef;
-      box-shadow: 0 10px 24px -10px rgba(14, 90, 69, 0.7);
-    }
-    .btn--primary:hover { background: var(--accent-hover); box-shadow: 0 16px 30px -12px rgba(14, 90, 69, 0.8); }
-    .btn--ghost { border: 1px solid var(--line); background: rgba(255, 255, 255, 0.5); }
-    .btn--ghost:hover { border-color: var(--ink); background: var(--surface); }
-    .btn--sm { min-height: 44px; padding: 0 20px; font-size: 14px; }
-
-    /* ============ Шапка сайта ============ */
-    .header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 50;
-      transition: background-color 0.4s var(--ease), box-shadow 0.4s var(--ease), backdrop-filter 0.4s;
-    }
-    .header.is-scrolled {
-      background: rgba(246, 244, 239, 0.82);
-      backdrop-filter: saturate(1.4) blur(14px);
-      -webkit-backdrop-filter: saturate(1.4) blur(14px);
-      box-shadow: 0 1px 0 var(--line);
-    }
-    .header__inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
-    .logo { display: inline-flex; align-items: baseline; gap: 2px; font-weight: 800; font-size: 19px; letter-spacing: -0.03em; }
-    .logo .serif { font-size: 23px; color: var(--accent); }
-    .nav { display: none; }
-    .nav a { position: relative; font-size: 15px; font-weight: 500; color: var(--ink-2); transition: color 0.25s; }
-    .nav a::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor;
-      transform: scaleX(0); transform-origin: right; transition: transform 0.4s var(--ease);
-    }
-    .nav a:hover { color: var(--ink); }
-    .nav a:hover::after { transform: scaleX(1); transform-origin: left; }
-    .header__cta { display: none; }
-
-    .burger { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: rgba(255,255,255,0.6); }
-    .burger span { display: block; width: 18px; height: 1.5px; background: var(--ink); position: relative; transition: background 0.3s; }
-    .burger span::before, .burger span::after { content: ""; position: absolute; left: 0; width: 100%; height: 100%; background: var(--ink); transition: transform 0.4s var(--ease); }
-    .burger span::before { transform: translateY(-6px); }
-    .burger span::after { transform: translateY(6px); }
-    .menu-open .burger span { background: transparent; }
-    .menu-open .burger span::before { transform: rotate(45deg); }
-    .menu-open .burger span::after { transform: rotate(-45deg); }
-
-    .mobile-menu {
-      position: fixed; inset: 0; z-index: 40;
-      background: var(--bg);
-      padding: 110px var(--pad) 40px;
-      display: flex; flex-direction: column; gap: 8px;
-      opacity: 0; visibility: hidden; transform: translateY(-12px);
-      transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), visibility 0.4s;
-    }
-    .menu-open .mobile-menu { opacity: 1; visibility: visible; transform: none; }
-    .menu-open { overflow: hidden; }
-    .mobile-menu a:not(.btn) { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; padding: 8px 0; border-bottom: 1px solid var(--line); }
-    .mobile-menu .btn { margin-top: 28px; }
-
-    /* ============ 1. Hero ============ */
-    .hero { position: relative; padding: 128px 0 72px; overflow: hidden; }
-    .hero::after {
-      content: ""; position: absolute; z-index: -1;
-      width: 720px; height: 720px; right: -260px; top: -160px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(14, 90, 69, 0.12), transparent 65%);
-    }
-    .hero__grid { display: grid; gap: 56px; align-items: center; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2);
-    }
-    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--accent-tint); }
-    .hero__title {
-      margin-top: 26px;
-      font-size: clamp(40px, 6.6vw, 84px);
-      line-height: 0.98;
-      font-weight: 800;
-      letter-spacing: -0.045em;
-    }
-    .hero__title .serif { font-size: 1.04em; font-weight: 500; letter-spacing: -0.02em; color: var(--accent); }
-    .hero__lead { margin-top: 28px; max-width: 560px; font-size: clamp(17px, 1.6vw, 19px); line-height: 1.6; color: var(--ink-2); }
-    .hero__actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
-    .hero__facts { margin-top: 48px; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px 36px; }
-    .fact b { display: block; white-space: nowrap; font-size: clamp(21px, 3vw, 32px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
-    .fact span { font-size: 13px; color: var(--ink-3); }
-
-    /* коллаж из реальных работ */
-    .collage { position: relative; aspect-ratio: 1 / 0.86; max-width: 620px; width: 100%; margin: 0 auto; }
-    .shot {
-      position: absolute;
-      border-radius: 16px;
-      overflow: hidden;
-      background: var(--surface);
-      box-shadow: var(--shadow-lg);
-      border: 1px solid rgba(26, 26, 26, 0.08);
-    }
-    .shot__bar { display: flex; gap: 5px; align-items: center; height: 24px; padding: 0 10px; background: var(--surface); border-bottom: 1px solid var(--line); }
-    .shot__bar i { width: 7px; height: 7px; border-radius: 50%; background: #dcd8cf; }
-    .shot img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: top; }
-    .shot--1 { width: 74%; left: 0; top: 4%; transform: rotate(-3deg); z-index: 1; }
-    .shot--2 { width: 62%; right: 0; top: 30%; transform: rotate(2.5deg); z-index: 2; }
-    .shot--3 { width: 50%; left: 10%; bottom: 0; transform: rotate(-1deg); z-index: 3; }
-    .badge {
-      position: absolute; z-index: 4; right: 4%; top: 2%;
-      display: flex; align-items: center; gap: 10px;
-      padding: 12px 16px 12px 12px; border-radius: 999px;
-      background: var(--surface); box-shadow: var(--shadow); font-size: 14px; font-weight: 600;
-    }
-    .badge.load { animation: rise 1s var(--ease) forwards, float 6s ease-in-out 1.8s infinite; }
-    .badge__icon { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; }
-    .badge__icon svg { width: 16px; height: 16px; }
-    @keyframes float { 50% { transform: translateY(-8px); } }
-
-    /* Hero load-анимация */
-    .load { opacity: 0; transform: translateY(24px); animation: rise 1s var(--ease) forwards; animation-delay: calc(var(--d, 0) * 110ms + 100ms); }
-    .shot.load { animation-name: rise-shot; }
-    @keyframes rise { to { opacity: 1; transform: none; } }
-    @keyframes rise-shot { from { opacity: 0; translate: 0 40px; } to { opacity: 1; translate: 0 0; } }
-    .shot.load { transform: var(--rot); opacity: 0; }
-    .shot--1.load { --rot: rotate(-3deg); }
-    .shot--2.load { --rot: rotate(2.5deg); }
-    .shot--3.load { --rot: rotate(-1deg); }
-
-    /* Бегущая строка */
-    .marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; padding: 22px 0; background: var(--bg-soft); }
-    .marquee__track { display: flex; width: max-content; gap: 48px; animation: marquee 38s linear infinite; }
-    .marquee__track span { display: inline-flex; align-items: center; gap: 48px; font-size: clamp(22px, 3vw, 34px); font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; }
-    .marquee__track span::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-    .marquee__track span:nth-child(even) { font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--ink-2); }
-    @keyframes marquee { to { transform: translateX(-50%); } }
-
-    /* ============ Секции: общий заголовок ============ */
-    .section { padding: clamp(80px, 11vw, 150px) 0; }
-    .section-head { display: grid; gap: 20px; margin-bottom: clamp(40px, 6vw, 72px); }
-    .section-head__label { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
-    .section-head__label b { color: var(--accent); font-weight: 700; }
-    .section-head h2 { font-size: clamp(36px, 5.6vw, 72px); line-height: 1; font-weight: 800; letter-spacing: -0.045em; }
-    .section-head h2 .serif { color: var(--accent); font-size: 1.08em; }
-    .section-head p { color: var(--ink-2); font-size: 17px; max-width: 440px; }
-
-    /* ============ 2. Портфолио ============ */
-    .works { display: grid; gap: 20px; }
-    .work {
-      display: flex; flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 12px;
-      transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.3s;
-    }
-    .work:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: transparent; }
-    .work__cover { position: relative; border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-soft); }
-    .work__cover img { width: 100%; aspect-ratio: 16 / 10.5; object-fit: cover; object-position: top center; transition: transform 1.2s var(--ease); }
-    .work:hover .work__cover img { transform: scale(1.045); }
-    .work__tag-top {
-      position: absolute; left: 14px; top: 14px;
-      padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.02em;
-      background: rgba(255, 254, 251, 0.92); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    }
-    .work__tag-top--accent { background: var(--accent); color: #f6f4ef; }
-    .work__body { display: flex; flex-direction: column; flex: 1; padding: 22px 12px 12px; }
-    .work__meta { font-size: 13px; color: var(--ink-3); font-weight: 600; }
-    .work__title { margin-top: 6px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.15; }
-    .work__desc { margin-top: 10px; color: var(--ink-2); font-size: 15px; }
-    .chips { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
-    .chips li { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
-    .work__foot { margin-top: auto; padding-top: 22px; }
-    .link-btn {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-weight: 700; font-size: 15px;
-      padding: 12px 18px 12px 20px; border-radius: 999px;
-      background: var(--ink); color: var(--bg);
-      transition: background-color 0.3s var(--ease), gap 0.3s var(--ease);
-    }
-    .link-btn svg { width: 16px; height: 16px; transition: transform 0.35s var(--ease); }
-    .work:hover .link-btn { background: var(--accent); }
-    .work:hover .link-btn svg { transform: translate(2px, -2px); }
-
-    /* ============ 3. Сферы ============ */
-    .spheres { background: var(--ink); color: #f1eee7; border-radius: clamp(24px, 4vw, 44px); margin: 0 clamp(8px, 1.5vw, 20px); }
-    .spheres .section-head__label { color: #8f8b82; }
-    .spheres .section-head__label b { color: #7fc4a9; }
-    .spheres .section-head h2 .serif { color: #7fc4a9; }
-    .spheres .section-head p { color: #b8b4aa; }
-    .sphere-grid { display: grid; gap: 16px; }
-    .sphere {
-      position: relative;
-      display: flex; flex-direction: column;
-      padding: 28px;
-      border-radius: var(--radius);
-      background: #232321;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      transition: background-color 0.4s var(--ease), transform 0.5s var(--ease);
-      overflow: hidden;
-    }
-    .sphere:hover { background: #292927; transform: translateY(-4px); }
-    .sphere__num { position: absolute; right: 24px; top: 22px; font-family: var(--serif); font-style: italic; font-size: 22px; color: #6d6a63; }
-    .sphere__icon { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: rgba(127, 196, 169, 0.12); color: #7fc4a9; }
-    .sphere__icon svg { width: 26px; height: 26px; }
-    .sphere h3 { margin-top: 26px; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
-    .sphere > p { margin-top: 10px; color: #b8b4aa; font-size: 15px; }
-    .sphere ul { margin-top: 20px; display: grid; gap: 10px; }
-    .sphere li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #e6e2d9; }
-    .sphere li::before { content: ""; flex: none; width: 16px; height: 16px; margin-top: 4px; border-radius: 50%; background: #7fc4a9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%231a1a1a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
-    .sphere__example { margin-top: auto; padding-top: 26px; font-size: 14px; color: #8f8b82; }
-    .sphere__example a { color: #f1eee7; font-weight: 600; border-bottom: 1px solid rgba(241, 238, 231, 0.3); transition: border-color 0.3s, color 0.3s; }
-    .sphere__example a:hover { color: #7fc4a9; border-color: #7fc4a9; }
-
-    /* ============ 4. Процесс ============ */
-    .steps { display: grid; gap: 0; counter-reset: step; border-top: 1px solid var(--line); }
-    .step { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 6px 16px; padding: 28px 0; border-bottom: 1px solid var(--line); }
-    .step__num { grid-row: span 2; font-family: var(--serif); font-style: italic; font-size: 44px; line-height: 0.9; color: var(--accent); }
-    .step h3 { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
-    .step p { color: var(--ink-2); font-size: 15.5px; }
-    .step--key { }
-    .step__note {
-      display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; width: fit-content;
-      padding: 5px 11px; border-radius: 999px; background: var(--accent-tint); color: var(--accent);
-      font-size: 12.5px; font-weight: 700;
-    }
-    .step__note svg { width: 14px; height: 14px; }
-    .step-body { display: flex; flex-direction: column; }
-
-    /* ============ 5. FAQ ============ */
-    .faq-wrap { display: grid; gap: 40px; }
-    .faq-aside { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
-    .faq-aside .section-head { margin-bottom: 0; }
-    .faq { border-top: 1px solid var(--line); }
-    .faq__item { border-bottom: 1px solid var(--line); }
-    .faq__q {
-      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px;
-      padding: 26px 0; text-align: left;
-      font-size: clamp(19px, 2.2vw, 24px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.3;
-      transition: color 0.3s;
-    }
-    .faq__q:hover { color: var(--accent); }
-    .faq__icon {
-      position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%;
-      border: 1px solid var(--line); transition: background-color 0.4s var(--ease), border-color 0.4s, transform 0.5s var(--ease);
-    }
-    .faq__icon::before, .faq__icon::after {
-      content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; margin: -0.75px 0 0 -7px;
-      background: currentColor; transition: transform 0.5s var(--ease);
-    }
-    .faq__icon::after { transform: rotate(90deg); }
-    .faq__item.is-open .faq__icon { background: var(--accent); border-color: var(--accent); color: #fff; transform: rotate(180deg); }
-    .faq__item.is-open .faq__icon::after { transform: rotate(0); }
-    .faq__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease); }
-    .faq__item.is-open .faq__a { grid-template-rows: 1fr; }
-    .faq__a > div { overflow: hidden; }
-    .faq__a p { padding: 0 64px 28px 0; color: var(--ink-2); font-size: 17px; max-width: 640px; }
-    .faq__a strong { color: var(--ink); }
-
-    /* ============ 6. Футер ============ */
-    .footer { padding: clamp(80px, 10vw, 130px) 0 32px; background: var(--bg-soft); border-top: 1px solid var(--line); }
-    .footer__cta { display: grid; gap: 32px; padding-bottom: clamp(56px, 8vw, 96px); border-bottom: 1px solid var(--line); }
-    .footer__title { font-size: clamp(40px, 7.5vw, 104px); line-height: 0.95; font-weight: 800; letter-spacing: -0.05em; }
-    .footer__title .serif { color: var(--accent); font-size: 1.06em; }
-    .socials { display: grid; gap: 10px; }
-    .social {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 20px 22px; border-radius: var(--radius-sm);
-      background: var(--surface); border: 1px solid var(--line);
-      transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s, transform 0.35s var(--ease);
-    }
-    .social:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); transform: translateX(4px); }
-    .social__left { display: flex; align-items: center; gap: 14px; }
-    .social__icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--bg-soft); color: var(--accent); transition: background-color 0.35s, color 0.35s; }
-    .social:hover .social__icon { background: var(--accent); color: #fff; }
-    .social__icon svg { width: 22px; height: 22px; }
-    .social__name { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; line-height: 1.2; }
-    .social__handle { font-size: 13.5px; color: var(--ink-3); transition: color 0.35s; }
-    .social:hover .social__handle { color: #a9a59c; }
-    .social__arrow { width: 20px; height: 20px; transition: transform 0.35s var(--ease); }
-    .social:hover .social__arrow { transform: translate(3px, -3px); }
-    .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding-top: 28px; font-size: 14px; color: var(--ink-3); }
-    .footer__bottom .logo { color: var(--ink); }
-
-    /* ============ Появление при скролле ============ */
-    .reveal { opacity: 0; transform: translateY(36px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
-    .reveal.is-in { opacity: 1; transform: none; }
-
-    /* ============ Адаптив (mobile-first) ============ */
-    @media (min-width: 640px) {
-      .works { grid-template-columns: repeat(2, 1fr); }
-      .sphere-grid { grid-template-columns: repeat(2, 1fr); }
-      .socials { grid-template-columns: repeat(3, 1fr); }
-      .social { flex-direction: column; align-items: flex-start; min-height: 170px; }
-      .social__arrow { align-self: flex-end; margin-top: auto; }
-      .social__left { flex-direction: column; align-items: flex-start; }
-    }
-    @media (min-width: 900px) {
-      .nav { display: flex; gap: 34px; }
-      .header__cta { display: inline-flex; }
-      .burger, .mobile-menu { display: none; }
-      .hero { padding: 150px 0 96px; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
-      .hero__grid { grid-template-columns: 1.12fr 0.88fr; gap: 48px; }
-      .section-head { grid-template-columns: 1fr auto; align-items: end; gap: 40px; }
-      .section-head__label { grid-column: 1 / -1; }
-      .section-head p { justify-self: end; }
-
-      /* bento-сетка работ */
-      .works { grid-template-columns: repeat(12, 1fr); gap: 24px; }
-      .work { grid-column: span 4; }
-      .work--xl { grid-column: span 7; }
-      .work--l { grid-column: span 5; }
-      .work--xl .work__cover img, .work--l .work__cover img { aspect-ratio: auto; height: 380px; }
-
-      .sphere-grid { grid-template-columns: repeat(4, 1fr); }
-      .sphere:nth-child(even) { transform: translateY(40px); }
-      .sphere:nth-child(even):hover { transform: translateY(36px); }
-      .sphere-grid { padding-bottom: 40px; }
-
-      .steps { grid-template-columns: repeat(5, 1fr); border-top: 0; gap: 16px; }
-      .step {
-        grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; gap: 12px;
-        padding: 28px 24px 30px; border: 1px solid var(--line); border-radius: var(--radius);
-        background: var(--surface); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
-      }
-      .step:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
-      .step__num { grid-row: auto; font-size: 64px; margin-bottom: 28px; }
-      .step::after {
-        content: ""; position: absolute; top: 54px; right: -17px; width: 18px; height: 1px; background: var(--ink-3); opacity: 0.4;
-      }
-      .step:last-child::after { display: none; }
-      .step--key { background: var(--accent); border-color: var(--accent); color: #f6f4ef; }
-      .step--key .step__num { color: #b9e0cf; }
-      .step--key p { color: #cfe3da; }
-      .step--key .step__note { background: rgba(255,255,255,0.14); color: #fff; }
-
-      .faq-wrap { grid-template-columns: 0.8fr 1.2fr; gap: 80px; }
-      .faq-aside { position: sticky; top: 110px; align-self: start; }
-      .faq-aside .section-head { grid-template-columns: 1fr; }
-      .faq-aside .section-head p { justify-self: start; }
-
-      .footer__cta { grid-template-columns: 1fr 1fr; align-items: end; gap: 56px; }
-      .socials { grid-template-columns: 1fr; }
-      .social { flex-direction: row; align-items: center; min-height: 0; }
-      .social__left { flex-direction: row; align-items: center; }
-      .social__arrow { align-self: center; margin-top: 0; }
-    }
-    @media (min-width: 1200px) {
-      .work--xl .work__cover img, .work--l .work__cover img { height: 440px; }
-    }
-    @media (max-width: 420px) {
-      .hero__facts { grid-template-columns: repeat(3, 1fr); gap: 12px 16px; }
-      .btn { width: 100%; }
-      .hero__actions .btn--ghost { width: 100%; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-      .reveal, .load { opacity: 1 !important; transform: none !important; }
-    }
-  
-    /* ===== Консультант, cookie ===== */
-.kb-cookie{position:fixed;z-index:80;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;padding:18px;border-radius:20px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-lg);font:500 14px/1.55 var(--sans);color:var(--ink);transform:translateY(160%);transition:transform .7s var(--ease)}
-.kb-cookie.on{transform:none}
-.kb-cookie a{color:var(--accent);text-decoration:underline}
-.kb-cb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.kb-btn{min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font:700 14px var(--sans);cursor:pointer;transition:background .25s,color .25s}
-.kb-btn--ghost{background:transparent;color:var(--accent)}
-@media (hover:hover){.kb-btn:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff}}
-@media (min-width:768px){.kb-cookie{left:24px;bottom:24px}}
-
-.kb-fab{position:fixed;z-index:70;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 20px 8px 8px;border-radius:999px;background:var(--accent);color:#fff;font:700 15px var(--sans);box-shadow:0 14px 34px -10px rgba(14,90,69,.8);cursor:pointer;transition:transform .3s var(--ease),opacity .4s}
-.kb-fab i{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font:italic 600 26px/1 var(--serif);animation:kbp 2.6s ease-in-out infinite}
-.kb-cookie~.kb-fab{opacity:0;pointer-events:none}
-.kb-chat{position:fixed;z-index:75;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));height:min(72vh,540px);display:flex;flex-direction:column;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-lg);overflow:hidden;opacity:0;transform:translateY(24px) scale(.97);pointer-events:none;transition:opacity .3s,transform .4s var(--ease)}
-.kb-chat.on{opacity:1;transform:none;pointer-events:auto}
-.kb-h{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--accent-tint)}
-.kb-h .av{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:italic 600 24px/1 var(--serif)}
-.kb-h b{display:block;font-size:15px}.kb-h small{color:rgba(26,26,26,.6);font-size:12px}
-.kb-h button{margin-left:auto;width:40px;height:40px;border-radius:50%;font-size:24px;line-height:1}
-.kb-ms{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.kb-m{max-width:88%;padding:12px 15px;border-radius:18px;font-size:14.5px;line-height:1.5;animation:kbr .4s var(--ease) both}
-.kb-m.bot{align-self:flex-start;background:var(--bg-soft);border-bottom-left-radius:6px}
-.kb-m.me{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:6px}
-.kb-m a{display:inline-block;margin:8px 6px 0 0;padding:8px 14px;border-radius:999px;border:1.5px solid var(--accent);color:var(--accent);font-size:13px;font-weight:700}
-.kb-dots{display:inline-flex;gap:5px}.kb-dots i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:kbb 1.1s infinite}
-.kb-dots i:nth-child(2){animation-delay:.18s}.kb-dots i:nth-child(3){animation-delay:.36s}
-.kb-q{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 14px;border-top:1px solid var(--line);max-height:38%;overflow-y:auto}
-.kb-q button{min-height:40px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font:600 13px var(--sans);transition:border-color .25s,background .25s}
-.kb-legal{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;opacity:.75}
-.kb-legal a:hover{opacity:1;text-decoration:underline}
-@media (hover:hover){.kb-fab:hover{transform:translateY(-3px)}.kb-q button:hover{border-color:var(--accent);background:var(--accent-tint)}}
-@keyframes kbp{50%{transform:scale(1.12)}}
-@keyframes kbb{50%{opacity:.25}}
-@keyframes kbr{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (min-width:768px){.kb-chat{left:auto;right:24px;width:390px;bottom:96px}.kb-fab{right:24px;bottom:24px}}
-@media (prefers-reduced-motion:reduce){.kb-fab i,.kb-m,.kb-dots i{animation:none}}
-  </style>
-</head>
-<body>
-
-  <!-- ============ Навигация ============ -->
-  <header class="header" id="header">
-    <div class="container header__inner">
-      <a href="#top" class="logo" aria-label="KodBilalWeb — на главную">Kod<span class="serif">Bilal</span>Web</a>
-      <nav class="nav" aria-label="Основная навигация">
-        <a href="#works">Работы</a>
-        <a href="#spheres">Кому подойдёт</a>
-        <a href="#process">Как работаю</a>
-        <a href="#faq">Вопросы</a>
-      </nav>
-      <a class="btn btn--primary btn--sm header__cta" data-link="telegram" target="_blank" rel="noopener">Обсудить проект</a>
-      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
-    </div>
-  </header>
-
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="#works">Работы</a>
-    <a href="#spheres">Кому подойдёт</a>
-    <a href="#process">Как работаю</a>
-    <a href="#faq">Вопросы</a>
-    <a class="btn btn--primary" data-link="telegram" target="_blank" rel="noopener">Обсудить проект в Telegram</a>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KodBilalWeb — разработка сайтов от 10 000 ₽ и веб-приложений</title><meta name="description" content="Разрабатываем сайты от 10 000 ₽, интернет-магазины, CRM и веб-приложения. Посмотрите работы студии и оцените бюджет своего проекта.">
+<link rel="canonical" href="https://kodbilalweb.ru/"><meta name="theme-color" content="#fbf7ed">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="assets/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:url" content="https://kodbilalweb.ru/"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="KodBilalWeb"><meta property="og:type" content="website">
+<meta property="og:title" content="KodBilalWeb — разработка сайтов от 10 000 ₽ и веб-приложений"><meta property="og:description" content="Разрабатываем сайты от 10 000 ₽, интернет-магазины, CRM и веб-приложения. Посмотрите работы студии и оцените бюджет своего проекта.">
+<meta property="og:image" content="https://kodbilalweb.ru/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="KodBilalWeb — сайты и приложения для бизнеса">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kodbilalweb.ru/assets/share.jpg"><meta name="twitter:title" content="KodBilalWeb — разработка сайтов от 10 000 ₽ и веб-приложений"><meta name="twitter:description" content="Разрабатываем сайты от 10 000 ₽, интернет-магазины, CRM и веб-приложения. Посмотрите работы студии и оцените бюджет своего проекта.">
+<link rel="preload" href="assets/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/cormorant-garamond-cyrillic-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/cormorant-garamond-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="pricing.js">
+<link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://kodbilalweb.ru/#studio","name":"KodBilalWeb","url":"https://kodbilalweb.ru/","logo":"https://kodbilalweb.ru/assets/apple-touch-icon.png","telephone":"+79207619963","sameAs":["https://t.me/kodbilalweb"]},{"@type":"WebSite","@id":"https://kodbilalweb.ru/#website","name":"KodBilalWeb","url":"https://kodbilalweb.ru/","publisher":{"@id":"https://kodbilalweb.ru/#studio"},"inLanguage":"ru-RU"},{"@type":"WebPage","@id":"https://kodbilalweb.ru/#page","url":"https://kodbilalweb.ru/","name":"KodBilalWeb — разработка сайтов от 10 000 ₽ и веб-приложений","description":"Разрабатываем сайты от 10 000 ₽, интернет-магазины, CRM и веб-приложения. Посмотрите работы студии и оцените бюджет своего проекта.","isPartOf":{"@id":"https://kodbilalweb.ru/#website"},"inLanguage":"ru-RU","about":{"@id":"https://kodbilalweb.ru/#studio"}},{"@type":"Service","provider":{"@id":"https://kodbilalweb.ru/#studio"},"name":"Создание сайтов для бизнеса","offers":{"@type":"Offer","priceSpecification":{"@type":"PriceSpecification","minPrice":10000,"priceCurrency":"RUB"}},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Услуги студии","itemListElement":[{"@type":"Service","name":"Лендинги","description":"Для запуска отдельной услуги, курса или акции. На одной странице показываем предложение, отвечаем на вопросы и ведём к записи или покупке."},{"@type":"Service","name":"Корпоративные сайты","description":"Помогаем компаниям объяснить, чем они занимаются. Разделы услуг, кейсы и контакты филиалов позволяют клиенту найти нужного специалиста."},{"@type":"Service","name":"Интернет-магазины","description":"Для продажи товаров онлайн. Собираем каталог с фильтрами, карточки товаров и корзину, подключаем оплату и доставку под ваш процесс."},{"@type":"Service","name":"Веб-приложения","description":"Для сервисов, которыми пользуются регулярно. Проектируем сценарии от регистрации до работы с заказами, документами и уведомлениями в браузере."},{"@type":"Service","name":"CRM-системы","description":"Собираем обращения, историю контактов и этапы сделок в одном месте, чтобы менеджеры видели следующий шаг по каждому клиенту."},{"@type":"Service","name":"Внутренние платформы","description":"Для совместной работы отделов. Настраиваем роли, задачи и согласование материалов, чтобы команда работала с актуальными версиями."},{"@type":"Service","name":"Telegram-боты","description":"Для приёма заказов и записи в чате. Бот собирает ответы, передаёт их менеджеру и сообщает клиенту об изменении статуса."},{"@type":"Service","name":"ИИ-ассистенты","description":"Для консультаций по вашему каталогу или базе знаний. Помощник уточняет запрос и передаёт сложные вопросы сотруднику вместе с контекстом."},{"@type":"Service","name":"Автоматизация бизнес-процессов","description":"Находим повторяющиеся ручные операции. Настраиваем передачу заявок, подготовку документов и напоминания, экономя время сотрудников."},{"@type":"Service","name":"Редизайн сайта","description":"Изучаем, где посетители теряются. Пересобираем навигацию и формы, обновляем мобильный интерфейс с сохранением полезных материалов."},{"@type":"Service","name":"Техническая поддержка","description":"Для работающего проекта. Обновляем содержание и зависимости, разбираем ошибки, проверяем формы и восстанавливаем нарушенные сценарии."},{"@type":"Service","name":"Домены и хостинг","description":"Помогаем выбрать адрес и площадку, настраиваем DNS и HTTPS. Передаём доступы владельцу, чтобы он мог управлять размещением."},{"@type":"Service","name":"Интеграции с внешними сервисами","description":"Связываем сайт с CRM, складом и платёжными системами через API. Заказ попадает в рабочую систему без ручного переноса."}]}}]}</script>
+</head><body id="top" class="studio-home"><a href="#main" class="skip">К содержанию</a>
+<header class="header" id="header"><div class="container header__inner"><a class="logo" href="/" aria-label="KodBilalWeb — главная"><svg viewBox="0 0 70 66" aria-hidden="true" fill="currentColor"><path d="M1 2H18V64H1ZM22 28 45 2H67L39 32 68 64H45L22 38Z"/></svg>KodBilalWeb</a>
+<nav class="nav" aria-label="Основная навигация"><a href="/#works">Портфолио</a><a href="/#services">Услуги</a><a href="/#price">Стоимость</a><a href="/#about">Студия</a><a href="/#contacts">Контакты</a></nav>
+<a class="btn btn--primary btn--sm header__cta" href="https://t.me/obscurantizm1" target="_blank" rel="noopener">Написать в Telegram <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><span></span></button></div></header>
+<nav class="mobile-menu" aria-label="Мобильное меню" id="mobile-menu" inert><a href="/#works">Портфолио</a><a href="/#services">Услуги</a><a href="/#spheres">Решения по отраслям</a><a href="/#price">Стоимость</a><a href="/#process">Этапы</a><a href="/#workspace">Workspace</a><a href="/#about">Студия</a><a href="/#faq">Вопросы</a><a href="/#contacts">Контакты</a><a class="btn btn--primary" href="/#order-section">Оставить заявку <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="btn btn--primary" href="https://t.me/obscurantizm1" target="_blank" rel="noopener">Написать в Telegram ↗</a></nav>
+<main id="main"><section class="workbench" aria-label="Веб-студия">
+ <div class="container">
+  <div class="opening">
+   <h1 class="headline"><span><b>Сайты и сервисы</b></span> <span><b>для бизнеса</b></span></h1>
+   <div class="brief">
+    <p class="studio-mark"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Веб-студия KodBilalWeb</p>
+    <p>Разрабатываем интернет-магазины, сайты с онлайн-записью и CRM для работы с клиентами.</p>
+    <div class="quick"><a href="#order-section" class="btn btn--primary">Обсудить проект <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#price" aria-label="Рассчитать стоимость от 10 000 рублей">от 10 000 ₽</a></div>
+   </div>
   </div>
-
-  <main id="top">
-
-    <!-- ============ 1. Hero ============ -->
-    <section class="hero">
-      <div class="container hero__grid">
-        <div>
-          <span class="eyebrow load" style="--d:0">Принимаю новые проекты</span>
-          <h1 class="hero__title load" style="--d:1">
-            Делаю сайты для бизнеса&nbsp;— <span class="serif">от визитки до интернет-магазина</span>
-          </h1>
-          <p class="hero__lead load" style="--d:2">
-            Сайты для кофеен, брендов, салонов и любого бизнеса. Беру проект целиком: структура, дизайн, программирование, запуск и поддержка.
-          </p>
-          <div class="hero__actions load" style="--d:3">
-            <a class="btn btn--primary" data-link="telegram" target="_blank" rel="noopener">
-              Обсудить проект
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-            </a>
-            <a class="btn btn--ghost" data-link="whatsapp" target="_blank" rel="noopener">Написать в WhatsApp</a>
-          </div>
-          <div class="hero__facts load" style="--d:4">
-            <div class="fact"><b>7</b><span>запущенных сайтов</span></div>
-            <div class="fact"><b>2–5</b><span>дней на проект</span></div>
-            <div class="fact"><b>от 3000 ₽</b><span>сайт-визитка</span></div>
-          </div>
-        </div>
-
-        <div class="collage" aria-hidden="true">
-          <div class="shot shot--1 load" style="--d:2">
-            <div class="shot__bar"><i></i><i></i><i></i></div>
-            <img src="sharmtaim.jpg" alt="" width="1440" height="960" />
-          </div>
-          <div class="shot shot--2 load" style="--d:3">
-            <div class="shot__bar"><i></i><i></i><i></i></div>
-            <img src="blackline.jpg" alt="" width="1440" height="960" />
-          </div>
-          <div class="shot shot--3 load" style="--d:4">
-            <div class="shot__bar"><i></i><i></i><i></i></div>
-            <img src="kolokolnya.jpg" alt="" width="1440" height="960" />
-          </div>
-          <div class="badge load" style="--d:6">
-            <span class="badge__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-            Макет — до оплаты
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Кофейни</span><span>салоны красоты</span><span>Автосервисы</span><span>частные мастера</span><span>Бренды</span><span>интернет-магазины</span>
-        <span>Кофейни</span><span>салоны красоты</span><span>Автосервисы</span><span>частные мастера</span><span>Бренды</span><span>интернет-магазины</span>
-      </div>
-    </div>
-
-    <!-- ============ 2. Мои работы ============ -->
-    <section class="section" id="works">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-head__label"><b>01</b> — Мои работы</span>
-          <h2>Реальные проекты, <span class="serif">а не шаблоны</span></h2>
-          <p>Каждый сайт сделан с нуля под конкретный бизнес. Откройте любой — они работают прямо сейчас.</p>
-        </div>
-
-        <div class="works" id="works-grid"><!-- карточки собираются из массива WORKS в скрипте ниже --></div>
-      </div>
-    </section>
-
-    <!-- ============ 3. Кому подойдёт ============ -->
-    <section class="section spheres" id="spheres">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-head__label"><b>02</b> — Кому подойдёт</span>
-          <h2>Знаю, что нужно <span class="serif">вашей сфере</span></h2>
-          <p>Не нужно продумывать структуру самому — я уже знаю, какие блоки приводят клиентов в вашей нише.</p>
-        </div>
-
-        <div class="sphere-grid">
-          <article class="sphere reveal" style="--i:0">
-            <span class="sphere__num">01</span>
-            <div class="sphere__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a6 6 0 01-6 6h-1a6 6 0 01-6-6V9z"/><path d="M17 10h1.5a2.5 2.5 0 010 5H17"/><path d="M8 2.5c-.6.8-.6 1.7 0 2.5M12 2.5c-.6.8-.6 1.7 0 2.5"/></svg></div>
-            <h3>Сайт для кофейни</h3>
-            <p>Чтобы гости находили вас на карте и приходили, а не проходили мимо.</p>
-            <ul>
-              <li>Меню с ценами и фото</li>
-              <li>Атмосфера зала и отзывы</li>
-              <li>Часы работы, адрес на карте</li>
-              <li>Бронь стола в один клик</li>
-            </ul>
-            <p class="sphere__example">Пример: <a href="https://bilallol5698-collab.github.io/Sait/" target="_blank" rel="noopener">кофейня «Колокольня»</a></p>
-          </article>
-
-          <article class="sphere reveal" style="--i:1">
-            <span class="sphere__num">02</span>
-            <div class="sphere__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="17.5" r="3"/><circle cx="17.5" cy="17.5" r="3"/><path d="M8.6 15.4L19 3M15.4 15.4L5 3"/></svg></div>
-            <h3>Сайт для салона красоты</h3>
-            <p>Витрина мастеров, которая сама записывает клиентов на свободные окна.</p>
-            <ul>
-              <li>Прайс по всем услугам</li>
-              <li>Мастера и портфолио работ</li>
-              <li>Онлайн-запись и WhatsApp</li>
-              <li>Акции для новых клиентов</li>
-            </ul>
-            <p class="sphere__example">Пример: <a href="https://bilallol5698-collab.github.io/Sharmtaim/" target="_blank" rel="noopener">салон «ШармТайм»</a></p>
-          </article>
-
-          <article class="sphere reveal" style="--i:2">
-            <span class="sphere__num">03</span>
-            <div class="sphere__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16H3.5v-3.6l2-4.4A2 2 0 017.3 7h9.4a2 2 0 011.8 1l2 4.4V16H19"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/><path d="M9.5 16.5h5M3.5 12h17"/></svg></div>
-            <h3>Сайт для автосервиса</h3>
-            <p>Понятный список работ и цен — клиент звонит уже готовым записаться.</p>
-            <ul>
-              <li>Услуги и стоимость работ</li>
-              <li>Фото «до» и «после»</li>
-              <li>Заявка и звонок в один клик</li>
-              <li>Как добраться и график</li>
-            </ul>
-            <p class="sphere__example">Пример: <a href="https://bilallol5698-collab.github.io/BlacKline/" target="_blank" rel="noopener">детейлинг «Blackline»</a></p>
-          </article>
-
-          <article class="sphere reveal" style="--i:3">
-            <span class="sphere__num">04</span>
-            <div class="sphere__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 00-5.4 5.1L3.5 17.2a1.8 1.8 0 002.6 2.6l5.8-5.8a4 4 0 005.1-5.4l-2.4 2.4-2.3-.4-.4-2.3 2.8-2z"/></svg></div>
-            <h3>Сайт для мастера</h3>
-            <p>Личная страница, которая продаёт ваши руки и опыт лучше любой визитки.</p>
-            <ul>
-              <li>Портфолио ваших работ</li>
-              <li>Прайс без «уточняйте»</li>
-              <li>Отзывы реальных клиентов</li>
-              <li>Кнопка записи в мессенджер</li>
-            </ul>
-            <p class="sphere__example">Пример: <a href="https://velomasterskaya.netlify.app" target="_blank" rel="noopener">«Веломастерская №1»</a></p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 4. Как я работаю ============ -->
-    <section class="section" id="process">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-head__label"><b>03</b> — Как я работаю</span>
-          <h2>Пять шагов <span class="serif">без сюрпризов</span></h2>
-          <p>Вы всегда знаете, что происходит с проектом, сколько он стоит и когда будет готов.</p>
-        </div>
-
-        <ol class="steps">
-          <li class="step reveal" style="--i:0">
-            <span class="step__num">01</span>
-            <div class="step-body">
-              <h3>Знакомство</h3>
-              <p>Обсуждаем задачу, ваш бизнес и клиентов. Помогаю понять, какой сайт нужен.</p>
-            </div>
-          </li>
-          <li class="step reveal" style="--i:1">
-            <span class="step__num">02</span>
-            <div class="step-body">
-              <h3>Договор</h3>
-              <p>Фиксируем цену и срок. Никаких доплат «по ходу дела».</p>
-            </div>
-          </li>
-          <li class="step step--key reveal" style="--i:2">
-            <span class="step__num">03</span>
-            <div class="step-body">
-              <h3>Дизайн</h3>
-              <p>Показываю макет до оплаты — вы видите результат заранее.</p>
-              <span class="step__note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Без риска для вас</span>
-            </div>
-          </li>
-          <li class="step reveal" style="--i:3">
-            <span class="step__num">04</span>
-            <div class="step-body">
-              <h3>Разработка</h3>
-              <p>Верстаю и программирую. Сайт быстро открывается и удобен с телефона.</p>
-            </div>
-          </li>
-          <li class="step reveal" style="--i:4">
-            <span class="step__num">05</span>
-            <div class="step-body">
-              <h3>Запуск</h3>
-              <p>Подключаю домен, передаю все доступы и остаюсь на связи.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ 5. FAQ ============ -->
-    <section class="section" id="faq" style="padding-top: 0;">
+  <div class="shelf" data-active="work" role="group" aria-label="Папки студии">
+   <a class="dossier offers" href="#services" data-drawer="capabilities" aria-haspopup="dialog">
+    <span class="file-inner">
+     <span class="file-back"></span>
+     <span class="leaves" aria-hidden="true"><span class="leaf plan"><svg viewBox="0 0 340 226" fill="none" stroke="currentColor" stroke-width="2.2">
+<rect x="21" y="21" width="298" height="184" rx="8"/><path d="M21 48H319M44 76h89m-89 13h63M44 117h100M44 129h87M44 141h94M172 66h127v114H172zM172 66l127 114m0-114L172 180"/><path stroke-width="6" stroke-dasharray="6" d="M33 35h34"/><rect x="44" y="159" width="65" height="18" rx="9" fill="currentColor"/>
+</svg></span>
+<span class="leaf code">&lt;/&gt;</span></span>
+     <span class="cover">
+      <svg class="face" viewBox="0 0 500 245" preserveAspectRatio="none" aria-hidden="true">
+       <path d="M1 22Q1 1 21 1H150Q161 1 170 9L189 27Q196 34 210 34H479Q499 34 499 54V224Q499 244 479 244H21Q1 244 1 224Z"/>
+      </svg>
+      <span class="folder-no" aria-hidden="true">KBW&nbsp; /&nbsp; 01</span>
+      <span class="file-label">Услуги<span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></span>
+      <span class="file-note">Разработка и дизайн</span>
+      <span aria-hidden="true" class="barcode"></span>
+      <span aria-hidden="true"><svg class="pointer" viewBox="0 0 96 114"><path stroke="#fff" stroke-width="10" stroke-linejoin="round" fill="#141715" d="M13 8 84 70H52l15 29-19 9-14-31L10 99Z"/><path fill="#fff" d="m22 28 40 34H39l15 32-3 1-15-32-15 15Z"/></svg></span>
+     </span>
+    </span>
+   </a>
+   <a class="dossier folder work selected" href="portfolio.html" data-archive aria-haspopup="dialog">
+    <span class="file-inner">
+     <span class="file-back"></span>
+     <span class="leaves" aria-hidden="true"><span class="shot leaf page1"><span class="shot__bar"><i></i><i></i><i></i></span><img src="assets/smena-thumb.webp" fetchpriority="high" width="400" height="267" alt="" ></span><span class="shot leaf page2"><span class="shot__bar"><i></i><i></i><i></i></span><img src="assets/sera-thumb.webp" fetchpriority="high" width="400" height="267" alt="" ></span><span class="shot leaf page3"><span class="shot__bar"><i></i><i></i><i></i></span><img src="assets/lash-thumb.webp" width="400" height="267" alt="" fetchpriority="high"></span></span>
+     <span class="cover">
+      <svg class="face" viewBox="0 0 500 245" preserveAspectRatio="none" aria-hidden="true">
+       <path d="M1 22Q1 1 21 1H150Q161 1 170 9L189 27Q196 34 210 34H479Q499 34 499 54V224Q499 244 479 244H21Q1 244 1 224Z"/>
+      </svg>
+      <span class="folder-no" aria-hidden="true">KBW&nbsp; /&nbsp; 02</span>
+      <span class="file-label">Проекты<span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></span>
+      <span class="file-note">Смотреть работы · 06</span>
+      <span aria-hidden="true" class="barcode"></span>
+      <span aria-hidden="true"><svg class="clip" viewBox="0 0 48 116" fill="none" stroke-linecap="round"><defs><linearGradient id="steel" x2="95%" y2="17%"><stop stop-color="#565656"/><stop offset=".08" stop-color="#fff"/><stop offset=".23" stop-color="#7c8287"/><stop offset=".45" stop-color="#fff"/><stop offset=".68" stop-color="#646769"/><stop offset=".87" stop-color="#fff"/><stop offset="1" stop-color="#525756"/></linearGradient><path id="wire" d="M43 32V22C43-3 5-3 5 22v73c0 21 29 21 29 0V34c0-15-19-15-19 0v48"/></defs><use href="#wire" stroke="#484947" stroke-width="5"/><use href="#wire" stroke="url(#steel)" stroke-width="4"/><use href="#wire" stroke="#ffffffbf" stroke-width="1.3" x="-1"/></svg></span>
+     </span>
+    </span>
+   </a>
+   <a class="dossier team" href="#about" data-drawer="people" aria-haspopup="dialog">
+    <span class="file-inner">
+     <span class="file-back"></span>
+     <span class="leaves" aria-hidden="true"><span class="leaf print"><svg viewBox="0 0 170 150" fill="none" stroke="currentColor" stroke-width="2"><g transform="rotate(-24 85 75)"><circle cx="85" cy="75" r="63"/><ellipse cx="85" cy="75" rx="45" ry="63"/><ellipse cx="85" cy="75" rx="20" ry="63"/><ellipse cx="85" cy="75" rx="63" ry="25"/><ellipse cx="85" cy="75" rx="63" ry="47"/><path d="M22 75h126"/></g></svg><b>KBW</b></span>
+<span class="leaf badge"><img src="assets/workspace-mini.webp" width="1280" height="840" alt=""></span></span>
+     <span class="cover">
+      <svg class="face" viewBox="0 0 500 245" preserveAspectRatio="none" aria-hidden="true">
+       <path d="M1 22Q1 1 21 1H150Q161 1 170 9L189 27Q196 34 210 34H479Q499 34 499 54V224Q499 244 479 244H21Q1 244 1 224Z"/>
+      </svg>
+      <span class="folder-no" aria-hidden="true">KBW&nbsp; /&nbsp; 03</span>
+      <span class="file-label">Студия<span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></span>
+      <span class="file-note">Команда и Workspace</span>
+      <span aria-hidden="true" class="barcode"></span>
+      <span aria-hidden="true"><img alt="" class="star" src="assets/star.webp" width="360" height="360"></span>
+     </span>
+    </span>
+   </a>
+  </div>
+  <div class="shelf-nav" role="group" aria-label="Выбрать папку">
+   <button data-file="offers" aria-pressed="false">Услуги</button><button data-file="work" aria-pressed="true">Проекты</button><button data-file="team" aria-pressed="false">Студия</button>
+  </div>
+ </div>
+</section>
+<section class="container section" id="works">
+<div class="section-top"><div><div class="kicker"><svg viewBox="0 0 32 25" width="26" height="21" aria-hidden="true"><path d="M1 22V3q0-2 2-2h10l4 4h12q2 0 2 2v15q0 2-2 2H3q-2 0-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 23 1 11q0-1 1-1h28q1 0 1 1l-1 12z" fill="none" stroke="currentColor" stroke-width="2"/></svg> Портфолио</div><h2>Шесть <em>проектов</em></h2></div>
+<a class="line-link" href="portfolio.html">Все кейсы <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<div class="showroom">
+<div class="exhibits"><article id="project-0" class="exhibit" >
+<a class="display-link" href="lash.html" aria-label="Кейс Lash Мастерская"><span class="mount tone-lash"><span class="screen"><img loading="lazy" src="assets/lash-preview.webp" srcset="assets/lash-preview.webp 720w, assets/lash.webp 1440w" sizes="(max-width:760px) 80vw, 55vw" width="1440" height="960" alt="Lash Мастерская на компьютере"></span><span class="phone"><img loading="lazy" src="assets/lash-mobile.webp" srcset="assets/lash-phone.webp 160w, assets/lash-mobile.webp 390w" sizes="(max-width:760px) 18vw, 15vw" alt="Lash Мастерская на телефоне" width="390" height="844"></span></span></a>
+<div class="exhibit-notes"><div><small>Клиентский проект · В разработке</small><h3>Lash Мастерская</h3></div>
+<a class="line-link" target="_blank" rel="noopener" href="https://lash-masterskaya-v6.adaptableartichoke128.chatgpt.site/">На сайт <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<p>На сайте можно посмотреть цены, познакомиться с мастерами, увидеть работы и интерьер, перейти к онлайн-записи. В центре первого экрана — интерактивный букет.</p>
+<a class="line-link" href="lash.html">Открыть кейс <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></article><article id="project-1" class="exhibit" hidden>
+<a class="display-link" href="atlas.html" aria-label="Кейс АТЛАС"><span class="mount tone-atlas"><span class="screen"><img loading="lazy" src="assets/atlas-preview.webp" srcset="assets/atlas-preview.webp 720w, assets/atlas.webp 1440w" sizes="(max-width:760px) 80vw, 55vw" width="1440" height="960" alt="АТЛАС на компьютере"></span><span class="phone"><img loading="lazy" src="assets/atlas-mobile.webp"  alt="АТЛАС на телефоне" width="390" height="844"></span></span></a>
+<div class="exhibit-notes"><div><small>Демонстрационная работа</small><h3>АТЛАС</h3></div>
+<a class="line-link" target="_blank" rel="noopener" href="demo-atlas.html">На сайт <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<p>Интерактивный макет можно вращать и разбирать по этажам. Выберите дом и этап проектирования, чтобы узнать стоимость по площади и подобрать время встречи.</p>
+<a class="line-link" href="atlas.html">Открыть кейс <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></article><article id="project-2" class="exhibit" hidden>
+<a class="display-link" href="sera.html" aria-label="Кейс Sera"><span class="mount tone-sera"><span class="screen"><img loading="lazy" src="assets/sera-preview.webp" srcset="assets/sera-preview.webp 720w, assets/sera.webp 1440w" sizes="(max-width:760px) 80vw, 55vw" width="1440" height="960" alt="Sera на компьютере"></span><span class="phone"><img loading="lazy" src="assets/sera-mobile.webp"  alt="Sera на телефоне" width="390" height="844"></span></span></a>
+<div class="exhibit-notes"><div><small>Демонстрационная работа</small><h3>Sera</h3></div>
+<a class="line-link" target="_blank" rel="noopener" href="demo-sera.html">На сайт <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<p>Меню с ценами, сервировка в 3D для двух, четырёх или шести гостей и выбор времени бронирования.</p>
+<a class="line-link" href="sera.html">Открыть кейс <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></article><article id="project-3" class="exhibit" hidden>
+<a class="display-link" href="smena.html" aria-label="Кейс Смена"><span class="mount tone-smena"><span class="screen"><img loading="lazy" src="assets/smena-preview.webp" srcset="assets/smena-preview.webp 720w, assets/smena.webp 1440w" sizes="(max-width:760px) 80vw, 55vw" width="1440" height="960" alt="Смена на компьютере"></span><span class="phone"><img loading="lazy" src="assets/smena-mobile.webp"  alt="Смена на телефоне" width="390" height="844"></span></span></a>
+<div class="exhibit-notes"><div><small>Демонстрационная работа</small><h3>Смена</h3></div>
+<a class="line-link" target="_blank" rel="noopener" href="demo-smena.html">На сайт <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<p>Примерка в шоуруме, сумка в 3D с выбором цвета, избранное, корзина и расчёт доставки.</p>
+<a class="line-link" href="smena.html">Открыть кейс <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></article><article id="project-4" class="exhibit" hidden>
+<a class="display-link" href="bereg.html" aria-label="Кейс Берег"><span class="mount tone-bereg"><span class="screen"><img loading="lazy" src="assets/bereg-preview.webp" srcset="assets/bereg-preview.webp 720w, assets/bereg.webp 1440w" sizes="(max-width:760px) 80vw, 55vw" width="1440" height="960" alt="Берег на компьютере"></span><span class="phone"><img loading="lazy" src="assets/bereg-mobile.webp"  alt="Берег на телефоне" width="390" height="844"></span></span></a>
+<div class="exhibit-notes"><div><small>Демонстрационная работа</small><h3>Берег</h3></div>
+<a class="line-link" target="_blank" rel="noopener" href="demo-bereg.html">На сайт <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<p>Фильтры, сравнение планировок, квартиры с мебелью в 3D, ипотечный калькулятор и запись на показ.</p>
+<a class="line-link" href="bereg.html">Открыть кейс <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></article><article id="project-5" class="exhibit" hidden>
+<a class="display-link" href="legche.html" aria-label="Кейс Легче"><span class="mount tone-legche"><span class="screen"><img loading="lazy" src="assets/legche-preview.webp" srcset="assets/legche-preview.webp 720w, assets/legche.webp 1440w" sizes="(max-width:760px) 80vw, 55vw" width="1440" height="960" alt="Легче на компьютере"></span><span class="phone"><img loading="lazy" src="assets/legche-mobile.webp"  alt="Легче на телефоне" width="390" height="844"></span></span></a>
+<div class="exhibit-notes"><div><small>Демонстрационная работа</small><h3>Легче</h3></div>
+<a class="line-link" target="_blank" rel="noopener" href="demo-legche.html">На сайт <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<p>Услуги с ценами, объёмная модель коронки и запись на приём к профильному врачу.</p>
+<a class="line-link" href="legche.html">Открыть кейс <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></article></div>
+<div class="archive-list" role="group" aria-label="Выбрать проект">
+<button data-project="0" aria-controls="project-0" aria-pressed="true"><span>01</span><span>Lash Мастерская<small>Салон красоты · Клиентский проект</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></button><button data-project="1" aria-controls="project-1" aria-pressed="false"><span>02</span><span>АТЛАС<small>Архитектура · Демо</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></button><button data-project="2" aria-controls="project-2" aria-pressed="false"><span>03</span><span>Sera<small>Ресторан · Демо</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></button><button data-project="3" aria-controls="project-3" aria-pressed="false"><span>04</span><span>Смена<small>Магазин одежды · Демо</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></button><button data-project="4" aria-controls="project-4" aria-pressed="false"><span>05</span><span>Берег<small>Недвижимость · Демо</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></button><button data-project="5" aria-controls="project-5" aria-pressed="false"><span>06</span><span>Легче<small>Стоматология · Демо</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></button>
+<a class="line-link" data-archive aria-haspopup="dialog" href="portfolio.html"><svg viewBox="0 0 32 25" width="26" height="21" aria-hidden="true"><path d="M1 22V3q0-2 2-2h10l4 4h12q2 0 2 2v15q0 2-2 2H3q-2 0-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 23 1 11q0-1 1-1h28q1 0 1 1l-1 12z" fill="none" stroke="currentColor" stroke-width="2"/></svg> Открыть папку проектов</a>
+</div></div></section><section class="service-room section" id="services"><div class="container">
+<div class="kicker"><svg viewBox="0 0 32 25" width="26" height="21" aria-hidden="true"><path d="M1 22V3q0-2 2-2h10l4 4h12q2 0 2 2v15q0 2-2 2H3q-2 0-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 23 1 11q0-1 1-1h28q1 0 1 1l-1 12z" fill="none" stroke="currentColor" stroke-width="2"/></svg> Услуги</div><h2>Что мы <em>разрабатываем</em></h2>
+<div class="files"><div class="faq__item service-file"><h3><button class="faq__q" aria-controls="service-0" aria-expanded="false"><svg viewBox="0 0 32 25" width="26" height="21" aria-hidden="true"><path d="M1 22V3q0-2 2-2h10l4 4h12q2 0 2 2v15q0 2-2 2H3q-2 0-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 23 1 11q0-1 1-1h28q1 0 1 1l-1 12z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Сайты под ключ</span><small>Представить услугу и получать заявки</small><span class="faq__icon" aria-hidden="true"></span></button></h3>
+<div id="service-0" class="faq__a"><div><div class="details"><p><b>Лендинги</b>Для запуска отдельной услуги, курса или акции. На одной странице показываем предложение, отвечаем на вопросы и ведём к записи или покупке.</p><p><b>Корпоративные сайты</b>Помогаем компаниям объяснить, чем они занимаются. Разделы услуг, кейсы и контакты филиалов позволяют клиенту найти нужного специалиста.</p><p><b>Домены и хостинг</b>Помогаем выбрать адрес и площадку, настраиваем DNS и HTTPS. Передаём доступы владельцу, чтобы он мог управлять размещением.</p></div><a class="line-link" data-inquiry="Лендинг" href="#order-section">Обсудить задачу <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></div><div class="faq__item service-file"><h3><button class="faq__q" aria-controls="service-1" aria-expanded="false"><svg viewBox="0 0 32 25" width="26" height="21" aria-hidden="true"><path d="M1 22V3q0-2 2-2h10l4 4h12q2 0 2 2v15q0 2-2 2H3q-2 0-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 23 1 11q0-1 1-1h28q1 0 1 1l-1 12z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Интернет-магазины</span><small>Дать покупателю пройти от каталога до заказа</small><span class="faq__icon" aria-hidden="true"></span></button></h3>
+<div id="service-1" class="faq__a"><div><div class="details"><p><b>Интернет-магазины</b>Для продажи товаров онлайн. Собираем каталог с фильтрами, карточки товаров и корзину, подключаем оплату и доставку под ваш процесс.</p><p><b>Интеграции с внешними сервисами</b>Связываем сайт с CRM, складом и платёжными системами через API. Заказ попадает в рабочую систему без ручного переноса.</p></div><a class="line-link" data-inquiry="Интернет-магазин" href="#order-section">Обсудить задачу <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></div><div class="faq__item service-file"><h3><button class="faq__q" aria-controls="service-2" aria-expanded="false"><svg viewBox="0 0 32 25" width="26" height="21" aria-hidden="true"><path d="M1 22V3q0-2 2-2h10l4 4h12q2 0 2 2v15q0 2-2 2H3q-2 0-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 23 1 11q0-1 1-1h28q1 0 1 1l-1 12z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Веб-приложения</span><small>Запустить личный кабинет или онлайн-сервис</small><span class="faq__icon" aria-hidden="true"></span></button></h3>
+<div id="service-2" class="faq__a"><div><div class="details"><p><b>Веб-приложения</b>Для сервисов, которыми пользуются регулярно. Проектируем сценарии от регистрации до работы с заказами, документами и уведомлениями в браузере.</p></div><a class="line-link" data-inquiry="Веб-приложение" href="#order-section">Обсудить задачу <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></div><div class="faq__item service-file"><h3><button class="faq__q" aria-controls="service-3" aria-expanded="false"><svg viewBox="0 0 32 25" width="26" height="21" aria-hidden="true"><path d="M1 22V3q0-2 2-2h10l4 4h12q2 0 2 2v15q0 2-2 2H3q-2 0-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 23 1 11q0-1 1-1h28q1 0 1 1l-1 12z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Автоматизация</span><small>Сократить ручную работу с заказами</small><span class="faq__icon" aria-hidden="true"></span></button></h3>
+<div id="service-3" class="faq__a"><div><div class="details"><p><b>Автоматизация бизнес-процессов</b>Находим повторяющиеся ручные операции. Настраиваем передачу заявок, подготовку документов и напоминания, экономя время сотрудников.</p><p><b>Telegram-боты</b>Для приёма заказов и записи в чате. Бот собирает ответы, передаёт их менеджеру и сообщает клиенту об изменении статуса.</p></div><a class="line-link" data-inquiry="Автоматизация" href="#order-section">Обсудить задачу <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></div><div class="faq__item service-file"><h3><button class="faq__q" aria-controls="service-4" aria-expanded="false"><svg viewBox="0 0 32 25" width="26" height="21" aria-hidden="true"><path d="M1 22V3q0-2 2-2h10l4 4h12q2 0 2 2v15q0 2-2 2H3q-2 0-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 23 1 11q0-1 1-1h28q1 0 1 1l-1 12z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>ИИ-ассистенты</span><small>Отвечать на вопросы по базе знаний</small><span class="faq__icon" aria-hidden="true"></span></button></h3>
+<div id="service-4" class="faq__a"><div><div class="details"><p><b>ИИ-ассистенты</b>Для консультаций по вашему каталогу или базе знаний. Помощник уточняет запрос и передаёт сложные вопросы сотруднику вместе с контекстом.</p></div><a class="line-link" data-inquiry="ИИ-ассистент" href="#order-section">Обсудить задачу <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></div><div class="faq__item service-file"><h3><button class="faq__q" aria-controls="service-5" aria-expanded="false"><svg viewBox="0 0 32 25" width="26" height="21" aria-hidden="true"><path d="M1 22V3q0-2 2-2h10l4 4h12q2 0 2 2v15q0 2-2 2H3q-2 0-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 23 1 11q0-1 1-1h28q1 0 1 1l-1 12z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>CRM и внутренние системы</span><small>Собрать клиентов и задачи в одном месте</small><span class="faq__icon" aria-hidden="true"></span></button></h3>
+<div id="service-5" class="faq__a"><div><div class="details"><p><b>CRM-системы</b>Собираем обращения, историю контактов и этапы сделок в одном месте, чтобы менеджеры видели следующий шаг по каждому клиенту.</p><p><b>Внутренние платформы</b>Для совместной работы отделов. Настраиваем роли, задачи и согласование материалов, чтобы команда работала с актуальными версиями.</p></div><a class="line-link" data-inquiry="CRM-система" href="#order-section">Обсудить задачу <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></div><div class="faq__item service-file"><h3><button class="faq__q" aria-controls="service-6" aria-expanded="false"><svg viewBox="0 0 32 25" width="26" height="21" aria-hidden="true"><path d="M1 22V3q0-2 2-2h10l4 4h12q2 0 2 2v15q0 2-2 2H3q-2 0-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 23 1 11q0-1 1-1h28q1 0 1 1l-1 12z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Редизайн и поддержка</span><small>Упростить путь к покупке и обновить сайт</small><span class="faq__icon" aria-hidden="true"></span></button></h3>
+<div id="service-6" class="faq__a"><div><div class="details"><p><b>Редизайн сайта</b>Изучаем, где посетители теряются. Пересобираем навигацию и формы, обновляем мобильный интерфейс с сохранением полезных материалов.</p><p><b>Техническая поддержка</b>Для работающего проекта. Обновляем содержание и зависимости, разбираем ошибки, проверяем формы и восстанавливаем нарушенные сценарии.</p></div><a class="line-link" data-inquiry="Редизайн" href="#order-section">Обсудить задачу <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></div></div></div></section><section class="container section" id="spheres"><div class="kicker"><svg viewBox="0 0 32 25" width="26" height="21" aria-hidden="true"><path d="M1 22V3q0-2 2-2h10l4 4h12q2 0 2 2v15q0 2-2 2H3q-2 0-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 23 1 11q0-1 1-1h28q1 0 1 1l-1 12z" fill="none" stroke="currentColor" stroke-width="2"/></svg> Решения по отраслям</div><h2>Ваша <em>сфера</em></h2>
+<div class="sectors" role="group" aria-label="Направление бизнеса"><button data-sector="0" aria-pressed="true" aria-controls="sector-0">Красота</button><button data-sector="1" aria-pressed="false" aria-controls="sector-1">Рестораны</button><button data-sector="2" aria-pressed="false" aria-controls="sector-2">Торговля</button><button data-sector="3" aria-pressed="false" aria-controls="sector-3">Недвижимость</button><button data-sector="4" aria-pressed="false" aria-controls="sector-4">Медицина</button><button data-sector="5" aria-pressed="false" aria-controls="sector-5">Архитектура</button><button data-sector="6" aria-pressed="false" aria-controls="sector-6">Услуги для бизнеса</button></div>
+<article class="solution" id="sector-0" >
+<div><h3>Запись к мастеру</h3><p>Покажите работы и стоимость процедур. Клиент сам подберёт мастера и перейдёт к свободным окнам в вашем сервисе записи.</p><small>В расчёте · Лендинг</small>
+<a class="btn btn--primary" href="#price" data-preset="Лендинг" data-pages="1" data-features="Онлайн-запись" data-name="Красота">Рассчитать проект <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<a class="sample tone-lash" href="lash.html"><img loading="lazy" width="720" height="480" src="assets/lash-preview.webp" alt=""><span>Кейс · Lash Мастерская <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></article><article class="solution" id="sector-1" hidden>
+<div><h3>Выбор столика</h3><p>Соберите меню с ценами, фотографии зала и выбор времени на одной странице. Гость заранее укажет число человек.</p><small>В расчёте · Лендинг</small>
+<a class="btn btn--primary" href="#price" data-preset="Лендинг" data-pages="1" data-features="Онлайн-запись" data-name="Рестораны">Рассчитать проект <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<a class="sample tone-sera" href="sera.html"><img loading="lazy" width="720" height="480" src="assets/sera-preview.webp" alt=""><span>Кейс · Sera <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></article><article class="solution" id="sector-2" hidden>
+<div><h3>Заказ из каталога</h3><p>Фильтры, карточки с вариантами товара, корзина и доставка. Свяжем остатки с вашей системой учёта.</p><small>В расчёте · Интернет-магазин</small>
+<a class="btn btn--primary" href="#price" data-preset="Интернет-магазин" data-pages="5" data-features="Интеграции" data-name="Торговля">Рассчитать проект <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<a class="sample tone-smena" href="smena.html"><img loading="lazy" width="720" height="480" src="assets/smena-preview.webp" alt=""><span>Кейс · Смена <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></article><article class="solution" id="sector-3" hidden>
+<div><h3>Подбор квартиры</h3><p>Дайте покупателю сравнить планировки, посчитать платёж и выбрать время показа.</p><small>В расчёте · Веб-приложение</small>
+<a class="btn btn--primary" href="#price" data-preset="Веб-приложение" data-pages="4" data-features="База данных|Онлайн-запись" data-name="Недвижимость">Рассчитать проект <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<a class="sample tone-bereg" href="bereg.html"><img loading="lazy" width="720" height="480" src="assets/bereg-preview.webp" alt=""><span>Кейс · Берег <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></article><article class="solution" id="sector-4" hidden>
+<div><h3>Выбор специалиста</h3><p>Свяжите перечень услуг и прайс с профилями врачей и расписанием приёмов.</p><small>В расчёте · Корпоративный сайт</small>
+<a class="btn btn--primary" href="#price" data-preset="Корпоративный сайт" data-pages="4" data-features="Онлайн-запись" data-name="Медицина">Рассчитать проект <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<a class="sample tone-legche" href="legche.html"><img loading="lazy" width="720" height="480" src="assets/legche-preview.webp" alt=""><span>Кейс · Легче <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></article><article class="solution" id="sector-5" hidden>
+<div><h3>Знакомство с проектом</h3><p>Покажите дома в объёме. Дайте сравнить решения, узнать состав проекта и договориться о встрече.</p><small>В расчёте · Корпоративный сайт</small>
+<a class="btn btn--primary" href="#price" data-preset="Корпоративный сайт" data-pages="4" data-features="" data-name="Архитектура">Рассчитать проект <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<a class="sample tone-atlas" href="atlas.html"><img loading="lazy" width="720" height="480" src="assets/atlas-preview.webp" alt=""><span>Кейс · АТЛАС <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></article><article class="solution" id="sector-6" hidden>
+<div><h3>Работа с заявками</h3><p>Свяжите входящие обращения с задачами команды. Менеджер видит историю переговоров, руководитель — загрузку сотрудников.</p><small>В расчёте · CRM-система</small>
+<a class="btn btn--primary" href="#price" data-preset="CRM-система" data-pages="3" data-features="База данных|Личный кабинет" data-name="Услуги для бизнеса">Рассчитать проект <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<a class="sample tone-workspace" href="workspace.html"><img loading="lazy" src="assets/workspace.webp" alt="Экран входа в Workspace" width="1280" height="840"><span>Кейс · KodBilalWeb Workspace <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></article></section>
+<section id="price" class="band"><div class="wrap split">
+<div class="intro reveal"><div class="section-head"><span class="section-head__label">Стоимость</span><h2>Сколько стоит <em>проект?</em></h2></div>
+<p>Разработка сайта от 10 000 ₽. Калькулятор даёт ориентир для планирования бюджета. Финальную смету согласуем после обсуждения.</p>
+<p class="fine">Оценка предварительная. Желаемый срок не меняет диапазон. Домен, хостинг, регулярное сопровождение и внешние подписки обсуждаются отдельно.</p></div>
+<form id="calc" class="surface reveal"><div class="calc-top"><b id="progress">Шаг 1 из 3</b><button type="button" class="link" id="clearCalc">Сбросить</button></div><progress id="steps" max="3" value="1" aria-label="Этап расчёта"></progress><p id="preset" hidden></p>
+<fieldset><legend>Что разрабатываем?</legend><label>Тип проекта<select name="type"><option>Лендинг</option><option>Корпоративный сайт</option><option>Интернет-магазин</option><option>Веб-приложение</option><option>CRM-система</option><option>Внутренняя платформа</option><option>Редизайн</option></select></label>
+<label for="pages">Количество страниц или экранов</label><span class="counter"><button type="button" aria-label="Уменьшить число страниц" data-count="-1">−</button><input id="pages" type="number" min="1" max="100" required value="1" name="pages"><button type="button" aria-label="Увеличить число страниц" data-count="1">+</button></span></fieldset>
+<fieldset hidden><legend>Дизайн и возможности</legend><label>Сложность дизайна<select name="design"><option>Базовый</option><option>Индивидуальный</option><option>Сложный</option></select></label>
+<div class="checks"><label class="check"><input type="checkbox" name="features" value="Онлайн-запись">Онлайн-запись</label><label class="check"><input type="checkbox" name="features" value="Личный кабинет">Личный кабинет</label><label class="check"><input type="checkbox" name="features" value="База данных">База данных</label><label class="check"><input type="checkbox" name="features" value="ИИ-ассистент">ИИ-ассистент</label><label class="check"><input type="checkbox" name="features" value="Интеграции">Интеграции</label><label class="check"><input type="checkbox" name="features" value="Техническая поддержка">Техническая поддержка</label></div></fieldset>
+<fieldset hidden><legend>Когда нужен запуск?</legend><label>Желаемый срок<select name="deadline"><option>Обсудим</option><option>В течение месяца</option><option>Через 1–3 месяца</option><option>Позже</option></select></label><p id="recap"></p></fieldset>
+<p id="composition"></p><details class="bill"><summary>Из чего складывается оценка</summary><dl id="bill"></dl><small>Показаны составляющие до округления. Верхняя граница учитывает запас на уточнение задачи.</small></details><div class="estimate">Предварительная оценка<output aria-live="polite"></output></div>
+<div class="actions"><button type="button" class="secondary" id="back" hidden>Назад</button><button id="next">Далее →</button></div>
+</form></div></section><section class="section" id="process"><div class="container">
+<div class="section-head reveal"><span class="section-head__label">Как работаем</span><h2>От задачи <em>до запуска</em></h2><p>На каждом этапе обсуждаем результат и согласуем следующий шаг.</p></div>
+<ol class="steps"><li class="step reveal " data-i="0"><span class="step__num">01</span><div class="step-body"><h3>Обсуждение задачи</h3><p>Вы рассказываете о цели проекта. Вместе определяем, какое действие ждём от посетителя.</p></div></li><li class="step reveal " data-i="1"><span class="step__num">02</span><div class="step-body"><h3>Анализ бизнеса</h3><p>Изучаем аудиторию и путь клиента. Вы получаете список сценариев и структуру сайта.</p></div></li><li class="step reveal step--key" data-i="2"><span class="step__num">03</span><div class="step-body"><h3>Подготовка концепции</h3><p>Показываем прототип и визуальное направление. Согласуем объём, стоимость и сроки в договоре.</p><span class="step__note">✓ Макет до оплаты</span></div></li><li class="step reveal " data-i="3"><span class="step__num">04</span><div class="step-body"><h3>Дизайн и разработка</h3><p>Собираем адаптивные страницы, подключаем нужные сервисы. Вы получаете рабочую версию для просмотра.</p></div></li><li class="step reveal " data-i="0"><span class="step__num">05</span><div class="step-body"><h3>Тестирование</h3><p>Проверяем отображение на разных экранах, ссылки, формы и передачу данных. Исправляем найденные ошибки.</p></div></li><li class="step reveal " data-i="1"><span class="step__num">06</span><div class="step-body"><h3>Согласование</h3><p>Вы проходите путь клиента на тестовой версии. Собираем замечания и согласуем финальные правки.</p></div></li><li class="step reveal " data-i="2"><span class="step__num">07</span><div class="step-body"><h3>Публикация</h3><p>С вашего разрешения подключаем домен, проверяем HTTPS и заявки. Передаём доступы и инструкции.</p></div></li><li class="step reveal " data-i="3"><span class="step__num">08</span><div class="step-body"><h3>Поддержка</h3><p>Определяем порядок обновлений и канал для обращений. Дальнейшие задачи и объём сопровождения согласуем отдельно.</p></div></li></ol>
+</div></section><section class="container faq-wrap studio-info" id="about">
+<div class="faq-aside reveal"><div class="section-head"><span class="section-head__label">О студии</span><h2>Команда <span class="serif">KodBilalWeb</span></h2>
+<p>Над проектом вместе работают разработчики и дизайнер. Мы обсуждаем задачу напрямую, показываем прототип и остаёмся на связи после запуска.</p></div>
+<a class="link" href="#workspace">Наш продукт Workspace ↓</a></div>
+<div id="team"><div class="member reveal" data-i="0"><h3 class="serif">Билал</h3><p>Основатель и руководитель KodBilalWeb, веб-разработчик</p></div><div class="member reveal" data-i="1"><h3 class="serif">Сеня</h3><p>Веб-разработка и дизайн</p></div><div class="member reveal" data-i="2"><h3 class="serif">Глеб</h3><p>Поиск клиентов и развитие клиентской базы</p></div></div></section><section class="studio-system section" id="workspace">
+<div class="container">
+<div><p class="kicker">Свой продукт</p><h2>KodBilalWeb <em>Workspace</em></h2>
+<p>Внутри студии мы ведём проекты в одной системе. От первого обращения клиента до отчёта о выполненной работе.</p>
+<dl>
+<dt>Клиенты</dt><dd>Ведём потенциальных клиентов и отслеживаем обращения.</dd>
+<dt>Проекты</dt><dd>Разбиваем работу на задачи и назначаем ответственных.</dd>
+<dt>Отчёты</dt><dd>Сотрудники отмечают, что сделано по проектам.</dd>
+</dl>
+<a class="line-link" href="workspace.html">Подробнее о платформе ↗</a></div>
+<figure><img loading="lazy" src="assets/workspace.webp" width="1280" height="840" alt="Вход в KodBilalWeb Workspace на фоне зелёных гор">
+<figcaption>Экран входа · доступ по приглашению <a href="https://workspace.kodbilalweb.ru/" rel="noopener" target="_blank">Вход для команды ↗</a></figcaption></figure></div></section>    <section class="section" id="faq">
       <div class="container faq-wrap">
         <div class="faq-aside reveal">
           <div class="section-head">
-            <span class="section-head__label"><b>04</b> — Частые вопросы</span>
-            <h2>Отвечаю <span class="serif">честно</span></h2>
-            <p>Не нашли свой вопрос? Напишите — отвечу и подскажу, с чего начать.</p>
+            <span class="section-head__label">Частые вопросы</span>
+            <h2>Вопросы <em>и ответы</em></h2>
+            <p>Не нашли свой вопрос? Напишите — подскажем, с чего начать.</p>
           </div>
-          <a class="btn btn--ghost btn--sm" data-link="telegram" target="_blank" rel="noopener">Задать вопрос в Telegram</a>
+          <a class="btn btn--ghost btn--sm" href="https://t.me/obscurantizm1" target="_blank" rel="noopener">Задать вопрос в Telegram</a>
         </div>
 
-        <div class="faq reveal" style="--i:1">
+        <div class="faq reveal" data-i="1">
           <div class="faq__item">
             <button class="faq__q" aria-expanded="false" id="q1" aria-controls="a1">Сколько стоит сайт?<span class="faq__icon" aria-hidden="true"></span></button>
-            <div class="faq__a" id="a1" role="region" aria-labelledby="q1"><div><p>Цена зависит от объёма. Визитка — <strong>от 3000 руб.</strong> Называю точную цену до начала работ.</p></div></div>
+            <div class="faq__a" id="a1" role="region" aria-labelledby="q1"><div><p>Разработка сайта — <strong>от 10 000 ₽</strong>. Предварительную оценку даст калькулятор. Итоговую цену фиксируем в договоре.</p></div></div>
           </div>
           <div class="faq__item">
             <button class="faq__q" aria-expanded="false" id="q2" aria-controls="a2">Сколько времени занимает разработка?<span class="faq__icon" aria-hidden="true"></span></button>
-            <div class="faq__a" id="a2" role="region" aria-labelledby="q2"><div><p>Обычно <strong>от 2 до 5 дней</strong>, в зависимости от сложности.</p></div></div>
+            <div class="faq__a" id="a2" role="region" aria-labelledby="q2"><div><p>Срок зависит от числа страниц, дизайна и интеграций. Обсудим желаемую дату и согласуем этапы до начала работ.</p></div></div>
           </div>
           <div class="faq__item">
             <button class="faq__q" aria-expanded="false" id="q3" aria-controls="a3">Кому принадлежит домен и хостинг?<span class="faq__icon" aria-hidden="true"></span></button>
-            <div class="faq__a" id="a3" role="region" aria-labelledby="q3"><div><p><strong>Вам.</strong> Оформляем на ваше имя, после сдачи передаю все доступы.</p></div></div>
+            <div class="faq__a" id="a3" role="region" aria-labelledby="q3"><div><p><strong>Вам.</strong> Оформляем на ваше имя, после сдачи передаём все доступы.</p></div></div>
           </div>
           <div class="faq__item">
             <button class="faq__q" aria-expanded="false" id="q4" aria-controls="a4">Вы работаете по договору?<span class="faq__icon" aria-hidden="true"></span></button>
@@ -742,249 +227,71 @@
         </div>
       </div>
     </section>
-  </main>
-
-  <!-- ============ 6. Футер ============ -->
-  <footer class="footer" id="contacts">
-    <div class="container">
-      <div class="footer__cta">
+<section class="band wrap split" id="order-section">
+<div class="intro reveal"><div class="section-head"><span class="section-head__label">Заявка</span><h2>Расскажите<br> <span class="serif">о задаче</span></h2></div>
+<p>Заполните форму или свяжитесь с нами напрямую. Если уже есть сайт, пришлите ссылку — посмотрим, что можно сохранить.</p>
+<div class="contact"><a href="tel:+79207619963">+7 (920) 761-99-63</a><a href="https://t.me/obscurantizm1">Написать в Telegram ↗</a><a href="https://wa.me/79207619963">WhatsApp ↗</a></div>
+<button class="btn btn--ghost" data-chat>ИИ-консультант ↗</button></div>
+<form id="order" method="post" action="/api/order">
+<div class="fields">
+<label>Имя *<input name="name" autocomplete="given-name" required minlength="2" maxlength="70"></label>
+<label>Название бизнеса<input name="business" autocomplete="organization" maxlength="120"></label>
+<label class="wide">Телефон, почта или Telegram *<input name="contact" placeholder="+7 900 000-00-00 или @username" required maxlength="160"></label>
+<label>Тип проекта *<select name="type" required><option value="">Выберите тип</option><option>Лендинг</option><option>Корпоративный сайт</option><option>Интернет-магазин</option><option>Веб-приложение</option><option>CRM-система</option><option>Внутренняя платформа</option><option>Редизайн</option><option>Telegram-бот</option><option>ИИ-ассистент</option><option>Автоматизация</option><option>Техническая поддержка</option><option>Домены и хостинг</option><option>Интеграции</option><option>Нужна консультация</option></select></label>
+<label>Бюджет<input name="budget" maxlength="80" placeholder="Например, до 80 000 ₽"></label>
+<label>Желаемые сроки<input name="deadline" maxlength="80"></label>
+<label>Текущий сайт<input name="site" type="url" pattern="https?://.+" maxlength="500" placeholder="https://"></label>
+<label class="wide">Описание задачи *<textarea name="task" required minlength="10" maxlength="3000" rows="4" placeholder="Что вы предлагаете и что должен сделать посетитель?"></textarea></label>
+<label class="wide">Дополнительные пожелания<textarea name="notes" rows="2" maxlength="1200"></textarea></label></div>
+<label hidden>Оставьте пустым<input name="fax" autocomplete="off" tabindex="-1"></label>
+<div id="attachment" hidden><p></p><a class="link" href="#price" id="amend">Изменить расчёт</a> <button class="link" type="button">Убрать расчёт</button></div>
+<label class="check"><input type="checkbox" name="consent" required><span>Даю <a href="privacy.html#consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a> для ответа на заявку *</span></label>
+<p class="fine" id="availability">Для отправки через сайт нужен JavaScript и подключённый сервер. Также можно написать в Telegram.</p>
+<div class="actions"><button type="submit" disabled>Отправить заявку ↗</button><button class="secondary" id="copy" type="button">Скопировать заявку</button></div>
+<p role="status" id="feedback"></p><textarea aria-label="Текст для ручного копирования" hidden readonly id="manual"></textarea></form></section><dialog id="archive" aria-labelledby="archive-title">
+<div class="viewer-head"><div class="kicker"><svg viewBox="0 0 32 25" width="26" height="21" aria-hidden="true"><path d="M1 22V3q0-2 2-2h10l4 4h12q2 0 2 2v15q0 2-2 2H3q-2 0-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 23 1 11q0-1 1-1h28q1 0 1 1l-1 12z" fill="none" stroke="currentColor" stroke-width="2"/></svg> Портфолио <span id="position"></span></div><button aria-label="Закрыть папку" class="dismiss">×</button></div>
+<div id="slide" aria-live="polite"></div>
+<div class="viewer-controls"><button data-shift="-1" aria-label="Предыдущий проект">←</button><div class="thumbs"><button data-thumb="0" aria-label="Lash Мастерская"><img width="720" height="480" loading="lazy" src="assets/lash-preview.webp" alt=""></button><button data-thumb="1" aria-label="АТЛАС"><img width="720" height="480" loading="lazy" src="assets/atlas-preview.webp" alt=""></button><button data-thumb="2" aria-label="Sera"><img width="720" height="480" loading="lazy" src="assets/sera-preview.webp" alt=""></button><button data-thumb="3" aria-label="Смена"><img width="720" height="480" loading="lazy" src="assets/smena-preview.webp" alt=""></button><button data-thumb="4" aria-label="Берег"><img width="720" height="480" loading="lazy" src="assets/bereg-preview.webp" alt=""></button><button data-thumb="5" aria-label="Легче"><img width="720" height="480" loading="lazy" src="assets/legche-preview.webp" alt=""></button></div><button data-shift="1" aria-label="Следующий проект">→</button></div>
+</dialog><dialog class="directory" id="capabilities" aria-labelledby="capabilities-heading">
+<div class="viewer-head"><h2 id="capabilities-heading"><svg viewBox="0 0 32 25" width="26" height="21" aria-hidden="true"><path d="M1 22V3q0-2 2-2h10l4 4h12q2 0 2 2v15q0 2-2 2H3q-2 0-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 23 1 11q0-1 1-1h28q1 0 1 1l-1 12z" fill="none" stroke="currentColor" stroke-width="2"/></svg> Услуги</h2><button class="dismiss" aria-label="Закрыть папку">×</button></div>
+<a href="#service-0" data-jump="0"><span>Сайты под ключ<small>Представить услугу и получать заявки</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#service-1" data-jump="1"><span>Интернет-магазины<small>Дать покупателю пройти от каталога до заказа</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#service-2" data-jump="2"><span>Веб-приложения<small>Запустить личный кабинет или онлайн-сервис</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#service-3" data-jump="3"><span>Автоматизация<small>Сократить ручную работу с заказами</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#service-4" data-jump="4"><span>ИИ-ассистенты<small>Отвечать на вопросы по базе знаний</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#service-5" data-jump="5"><span>CRM и внутренние системы<small>Собрать клиентов и задачи в одном месте</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#service-6" data-jump="6"><span>Редизайн и поддержка<small>Упростить путь к покупке и обновить сайт</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#spheres">Подобрать по отрасли ↓</a></dialog><dialog class="directory" id="people" aria-labelledby="people-heading">
+<div class="viewer-head"><h2 id="people-heading"><svg viewBox="0 0 32 25" width="26" height="21" aria-hidden="true"><path d="M1 22V3q0-2 2-2h10l4 4h12q2 0 2 2v15q0 2-2 2H3q-2 0-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 23 1 11q0-1 1-1h28q1 0 1 1l-1 12z" fill="none" stroke="currentColor" stroke-width="2"/></svg> Студия</h2><button class="dismiss" aria-label="Закрыть папку">×</button></div>
+<a href="#about"><span>Команда<small>Кто отвечает за ваш проект</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#workspace"><span>Workspace<small>Как мы организуем работу</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#process"><span>Этапы<small>От первого разговора до поддержки</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#faq"><span>Вопросы<small>Стоимость, сроки и условия</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#order-section"><span>Обсудить проект<small>Оставить заявку или написать напрямую</small></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></dialog></main>
+<footer class="footer" id="contacts"><div class="container">      <div class="footer__cta">
         <h2 class="footer__title reveal">Обсудим <span class="serif">ваш</span> сайт?</h2>
         <div class="socials">
-          <a class="social reveal" style="--i:0" data-link="telegram" target="_blank" rel="noopener">
+          <a class="social reveal" data-i="0" href="https://t.me/obscurantizm1" target="_blank" rel="noopener">
             <span class="social__left">
               <span class="social__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.3L18.3 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.5 13 2 11.6c-1-.3-1-1 .2-1.5L20 3.2c.8-.3 1.6.2 1.4 1.1z"/></svg></span>
               <span><span class="social__name">Telegram</span><br /><span class="social__handle">@obscurantizm1</span></span>
             </span>
             <svg class="social__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
           </a>
-          <a class="social reveal" style="--i:1" data-link="whatsapp" target="_blank" rel="noopener">
+          <a class="social reveal" data-i="1" href="https://wa.me/79207619963?text=Здравствуйте!%20Хочу%20обсудить%20сайт." target="_blank" rel="noopener">
             <span class="social__left">
               <span class="social__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg></span>
               <span><span class="social__name">WhatsApp</span><br /><span class="social__handle">+7 920 761-99-63</span></span>
             </span>
             <svg class="social__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
           </a>
-          <a class="social reveal" style="--i:2" data-link="vk" target="_blank" rel="noopener">
+          <a class="social reveal" data-i="2" href="https://t.me/kodbilalweb" target="_blank" rel="noopener">
             <span class="social__left">
-              <span class="social__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.8 17.5c-5.5 0-8.6-3.8-8.8-10h2.8c.1 4.6 2.1 6.5 3.7 6.9V7.5h2.6v4c1.6-.2 3.3-2 3.8-4h2.6a7.8 7.8 0 01-3.5 5.1 8 8 0 014.1 4.9h-2.9a5 5 0 00-4.1-3.6v3.6h-.3z"/></svg></span>
-              <span><span class="social__name">ВКонтакте</span><br /><span class="social__handle">Страница KodBilalWeb</span></span>
+              <span class="social__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.3L18.3 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.5 13 2 11.6c-1-.3-1-1 .2-1.5L20 3.2c.8-.3 1.6.2 1.4 1.1z"/></svg></span>
+              <span><span class="social__name">Канал студии</span><br /><span class="social__handle">@kodbilalweb</span></span>
             </span>
             <svg class="social__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
           </a>
         </div>
       </div>
-
-      <div class="footer__bottom">
-        <a href="#top" class="logo">Kod<span class="serif">Bilal</span>Web</a>
-        <p>© 2026 KodBilalWeb. Сайты, которые продают</p>
-        <p class="kb-legal"><a href="privacy.html">Политика конфиденциальности</a><a href="privacy.html#cookies">Cookie</a></p>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    /* =========================================================
-       НАСТРОЙКИ — все контакты и работы меняются только здесь
-       ========================================================= */
-    const CONTACTS = {
-      telegram: "https://t.me/obscurantizm1",
-      whatsapp: "https://wa.me/79207619963?text=" + encodeURIComponent("Здравствуйте! Хочу обсудить сайт."),
-      vk: "https://vk.com/", // ← вставьте ссылку на свою страницу ВКонтакте
-    };
-
-    const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
-
-    // size: "xl" | "l" | "" — размер карточки в сетке на десктопе
-    const WORKS = [
-      {
-        title: "Игровая платформа",
-        meta: "Веб-приложение",
-        badge: "Сложный проект",
-        desc: "Платформа с мини-играми: аккаунты игроков, сохранение прогресса онлайн и общий рейтинг лидеров.",
-        chips: ["Дизайн", "Логика игр", "Аккаунты", "База данных"],
-        img: "game.jpg",
-        url: "https://polite-semolina-ab3936.netlify.app",
-        size: "xl",
-        accent: true,
-      },
-      {
-        title: "Салон «ШармТайм»",
-        meta: "Салон красоты · Новокосино",
-        desc: "Премиальный тёмно-золотой стиль, прайс на услуги и запись в WhatsApp с первого экрана.",
-        chips: ["Дизайн", "Вёрстка", "Запись в WhatsApp"],
-        img: "sharmtaim.jpg",
-        url: "https://bilallol5698-collab.github.io/Sharmtaim/",
-        size: "l",
-      },
-      {
-        title: "Детейлинг «Blackline»",
-        meta: "Автодетейлинг",
-        desc: "Дерзкий тёмный дизайн, услуги, этапы работы и звонок в один клик.",
-        chips: ["Дизайн", "Вёрстка", "Кнопки связи"],
-        img: "blackline.jpg",
-        url: "https://bilallol5698-collab.github.io/BlacKline/",
-        size: "l",
-      },
-      {
-        title: "Студия «Айбашева»",
-        meta: "Студия красоты",
-        desc: "Светлая эстетика, каталог услуг и онлайн-запись — сайт, которому доверяют с первого взгляда.",
-        chips: ["Дизайн", "Вёрстка", "Онлайн-запись"],
-        img: "aibasheva.jpg",
-        url: "https://bilallol5698-collab.github.io/Aibasheva/",
-        size: "xl",
-      },
-      {
-        title: "Кофейня «Колокольня»",
-        meta: "Кофейня и ресторан · Реутов",
-        desc: "Уютный сайт с меню, атмосферой, отзывами и звонком для брони.",
-        chips: ["Дизайн", "Меню", "Кнопки связи"],
-        img: "kolokolnya.jpg",
-        url: "https://bilallol5698-collab.github.io/Sait/",
-      },
-      {
-        title: "Barbie shop",
-        meta: "Салон красоты · Новокосино",
-        desc: "Нежный розовый стиль под характер бренда и запись в пару касаний.",
-        chips: ["Дизайн", "Вёрстка", "Запись"],
-        img: "barbie.jpg",
-        url: "https://barbie-salon-novokisino.netlify.app",
-      },
-      {
-        title: "Веломастерская №1",
-        meta: "Ремонт велосипедов и самокатов",
-        desc: "Яркий спортивный дизайн, услуги ремонта и запись на обслуживание.",
-        chips: ["Дизайн", "Вёрстка", "Кнопка записи"],
-        img: "velo.jpg",
-        url: "https://velomasterskaya.netlify.app",
-      },
-    ];
-
-    /* ---------- Контактные ссылки ---------- */
-    document.querySelectorAll("[data-link]").forEach((el) => {
-      const href = CONTACTS[el.dataset.link];
-      if (href) el.href = href;
-    });
-
-    /* ---------- Карточки портфолио ---------- */
-    const grid = document.getElementById("works-grid");
-    grid.innerHTML = WORKS.map((w, i) => `
-      <article class="work reveal ${w.size ? "work--" + w.size : ""}" style="--i:${i % 3}">
-        <a class="work__cover" href="${w.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <img src="${w.img}" alt="" width="1440" height="960" loading="lazy" decoding="async" />
-          ${w.badge ? `<span class="work__tag-top ${w.accent ? "work__tag-top--accent" : ""}">${w.badge}</span>` : ""}
-        </a>
-        <div class="work__body">
-          <span class="work__meta">${w.meta}</span>
-          <h3 class="work__title">${w.title}</h3>
-          <p class="work__desc">${w.desc}</p>
-          <ul class="chips">${w.chips.map((c) => `<li>${c}</li>`).join("")}</ul>
-          <div class="work__foot">
-            <a class="link-btn" href="${w.url}" target="_blank" rel="noopener" aria-label="Посмотреть сайт: ${w.title}">Посмотреть сайт ${ARROW}</a>
-          </div>
-        </div>
-      </article>`).join("");
-
-    /* ---------- Шапка при скролле ---------- */
-    const header = document.getElementById("header");
-    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 20);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    /* ---------- Мобильное меню ---------- */
-    const burger = document.getElementById("burger");
-    const setMenu = (open) => {
-      document.body.classList.toggle("menu-open", open);
-      burger.setAttribute("aria-expanded", String(open));
-      burger.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
-    };
-    burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
-    document.querySelectorAll("#mobile-menu a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
-
-    /* ---------- Появление при прокрутке ---------- */
-    const revealEls = document.querySelectorAll(".reveal");
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-      revealEls.forEach((el) => io.observe(el));
-    } else {
-      revealEls.forEach((el) => el.classList.add("is-in"));
-    }
-
-    /* ---------- FAQ-аккордеон ---------- */
-    document.querySelectorAll(".faq__q").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const item = btn.closest(".faq__item");
-        const isOpen = item.classList.contains("is-open");
-        document.querySelectorAll(".faq__item.is-open").forEach((other) => {
-          other.classList.remove("is-open");
-          other.querySelector(".faq__q").setAttribute("aria-expanded", "false");
-        });
-        if (!isOpen) {
-          item.classList.add("is-open");
-          btn.setAttribute("aria-expanded", "true");
-        }
-      });
-    });
-  </script>
-  <script>
-
-(function(){
-  var K='kbw_cookie';
-  try{if(localStorage.getItem(K))return}catch(e){}
-  var b=document.createElement('div');
-  b.className='kb-cookie';b.setAttribute('role','dialog');b.setAttribute('aria-label','Использование cookie');
-  b.innerHTML='<p>Мы используем cookie, чтобы сайт работал корректно и запоминал ваш выбор. Продолжая пользоваться сайтом, вы соглашаетесь с <a href="privacy.html#cookies">Политикой конфиденциальности</a>.</p><div class="kb-cb"><button class="kb-btn" type="button" data-v="all">Принять</button><button class="kb-btn kb-btn--ghost" type="button" data-v="ess">Только необходимые</button></div>';
-  document.body.appendChild(b);
-  setTimeout(function(){b.classList.add('on')},700);
-  b.addEventListener('click',function(e){var v=e.target.getAttribute('data-v');if(!v)return;try{localStorage.setItem(K,v)}catch(err){}b.classList.remove('on');setTimeout(function(){b.remove()},800)});
-})();
-
-(function(){
-  var K=typeof CONTACTS!=='undefined'?CONTACTS:{telegram:'https://t.me/obscurantizm1',whatsapp:'https://wa.me/79207619963'};
-  var C=[['Telegram',K.telegram],['WhatsApp',K.whatsapp]];
-  var Q=[
-   {q:'Сколько стоит сайт?',a:'Сайт-визитка стоит от 3000 ₽. Итоговая цена зависит от объёма, и я называю её до начала работ, без доплат по ходу дела.'},
-   {q:'Сколько занимает разработка?',a:'Обычно от 2 до 5 дней, в зависимости от сложности проекта.'},
-   {q:'Как вы работаете?',a:'Пять шагов: знакомство, договор, дизайн (макет показываю до оплаты), разработка и запуск. Подключаю домен, передаю все доступы и остаюсь на связи.'},
-   {q:'Когда нужно платить?',a:'Макет я показываю до оплаты, вы видите результат заранее. Цену и срок мы фиксируем в договоре.'},
-   {q:'Кому принадлежит домен?',a:'Вам. Домен и хостинг оформляются на ваше имя, после сдачи я передаю все доступы.'},
-   {q:'Вы работаете по договору?',a:'Да, фиксируем все условия: цену, сроки и состав работ.'},
-   {q:'Для какого бизнеса?',a:'Делаю сайты для кофеен, салонов красоты, автосервисов, частных мастеров, брендов и интернет-магазинов. Подскажу структуру под вашу нишу.'},
-   {q:'Покажите примеры работ',a:'Реальные проекты собраны в разделе «Работы», любой из них можно открыть.',l:[['Смотреть работы','#works']]},
-   {q:'Как с вами связаться?',a:'Напишите в мессенджер, я отвечу и подскажу, с чего начать.',l:C}
-  ];
-  var fab=document.createElement('button');
-  fab.className='kb-fab';fab.type='button';fab.setAttribute('aria-expanded','false');
-  fab.innerHTML='<i>?</i>Задать вопрос';
-  var box=document.createElement('div');
-  box.className='kb-chat';box.setAttribute('role','dialog');box.setAttribute('aria-label','Консультант');
-  box.innerHTML='<div class="kb-h"><span class="av">K</span><span><b>Консультант</b><small>Автоматический помощник</small></span><button type="button" aria-label="Закрыть">×</button></div><div class="kb-ms" aria-live="polite"></div><div class="kb-q"></div>';
-  document.body.appendChild(fab);document.body.appendChild(box);
-  var ms=box.querySelector('.kb-ms'),qs=box.querySelector('.kb-q'),started=false;
-  function add(c,h){var d=document.createElement('div');d.className='kb-m '+c;d.innerHTML=h;ms.appendChild(d);ms.scrollTop=ms.scrollHeight;return d}
-  function links(l){return l?'<br>'+l.map(function(x){return '<a href="'+x[1]+'"'+(x[1].indexOf('http')==0?' target="_blank" rel="noopener"':'')+'>'+x[0]+'</a>'}).join(''):''}
-  function ask(i){
-    add('me',Q[i].q);
-    var t=add('bot','<span class="kb-dots"><i></i><i></i><i></i></span>');
-    setTimeout(function(){t.innerHTML=Q[i].a+links(Q[i].l);ms.scrollTop=ms.scrollHeight},650)
-  }
-  Q.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x.q;b.onclick=function(){ask(i)};qs.appendChild(b)});
-  function open(v){
-    box.classList.toggle('on',v);fab.setAttribute('aria-expanded',v);
-    if(v&&!started){started=true;add('bot','Здравствуйте! Я автоматический помощник KodBilalWeb. Выберите вопрос ниже, и я отвечу.')}
-  }
-  fab.onclick=function(){open(!box.classList.contains('on'))};
-  box.querySelector('.kb-h button').onclick=function(){open(false)};
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false)});
-})();
-  </script>
-</body>
-</html>
+<div class="footer__bottom"><a class="logo" href="/" aria-label="KodBilalWeb — главная"><svg viewBox="0 0 70 66" aria-hidden="true" fill="currentColor"><path d="M1 2H18V64H1ZM22 28 45 2H67L39 32 68 64H45L22 38Z"/></svg>KodBilalWeb</a><a href="#top">Наверх ↑</a><p class="kb-legal"><a href="privacy.html">Политика конфиденциальности</a><a href="privacy.html#cookies">Cookie</a><a href="https://workspace.kodbilalweb.ru">Workspace ↗</a></p></div></div></footer>
+<button class="kb-fab" type="button" aria-expanded="false" aria-controls="helper" aria-label="Задать вопрос"><i aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a9 9 0 0 1-12.8 8.2L3 21l1.5-5A9 9 0 1 1 21 11.5Z"/><path d="M7.5 11.5h1.7m2 0h1.7m2 0h1.7"/></svg></i><span>Задать вопрос</span></button>
+<aside id="helper" class="kb-chat" role="dialog" aria-label="Консультант" inert>
+<div class="kb-h"><span class="av">K</span><span><b>Консультант</b><small>Справка по частым вопросам</small></span><button aria-label="Закрыть справку">×</button></div>
+<div class="kb-ms" role="log"><div class="kb-m bot">Здравствуйте! Выберите вопрос о работе студии или откройте ИИ-консультанта.</div></div>
+<div class="kb-q"><button data-chat>ИИ-консультант ↗</button></div></aside>
+<dialog id="assistant" aria-labelledby="consultant"><button class="close" aria-label="Закрыть">×</button><h2 id="consultant">ИИ-консультант</h2>
+<p class="fine">Сообщения обрабатывает OpenAI. Не вводите личные данные и закрытую информацию. Проверяйте ответы с командой.</p>
+<div id="messages" role="log"></div><p role="status" id="chatStatus"></p>
+<form id="chat"><label>Вопрос о проекте<textarea maxlength="900" required rows="3" placeholder="Например, как принимать заказы из каталога?"></textarea></label>
+<div class="actions"><button disabled>Спросить</button><button type="button" class="secondary" id="transfer" hidden>В заявку</button></div></form><a class="link" href="/#order-section">Связаться с командой ↗</a></dialog>
+</body></html>

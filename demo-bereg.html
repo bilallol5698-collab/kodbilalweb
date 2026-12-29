@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Берег — Агентство недвижимости | Демо KodBilalWeb</title><meta name="robots" content="noindex,follow">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="assets/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="assets/demos.css"><script type="module" src="assets/demos.js"></script>
+</head><body class="bereg" id="top"><div class="notice" role="banner"><a href="bereg.html">← KodBilalWeb</a><span>Демо · без отправки данных</span></div>
+<main><header><a class="brand" href="#top"><span>◒</span> Берег</a><nav><a href="#flats">Квартиры</a><a href="#view">3D-обзор</a><a href="#rates">Услуги</a><a href="#finance">Ипотека</a></nav><button data-action="compare">Сравнение · <span>0</span></button></header>
+<section class="estate"><div><small>Агентство недвижимости &nbsp; / &nbsp; Москва</small><h1>Жить <i>ближе</i><br>к воде</h1><p>От компактной студии у парка до пентхауса с террасой. Подберите квартиру рядом с набережной.</p><a href="#flats" class="button">Выбрать квартиру ↓</a></div><div class="photo p0" role="img" aria-label="Жилой дом с панорамными окнами"></div></section>
+<section class="block" id="flats"><h2>Квартиры в продаже</h2><div class="search"><label>Комнаты<select id="rooms"><option value="">Все варианты</option><option>Студия</option><option>1</option><option>2</option><option>3</option></select></label>
+<label>Бюджет до <output id="ceiling">45 млн ₽</output><input type="range" min="10" max="45" value="45" id="budget"></label>
+<label>Сортировка<select id="sort"><option>Сначала дешевле</option><option>Сначала дороже</option><option>По площади</option></select></label><button data-action="reset">Сбросить</button></div><div class="apartments" id="items"></div></section>
+<section class="block viewer" id="view">
+<div class="studio"><canvas id="scene" tabindex="0" aria-label="Объёмный эскиз. Вращайте пальцем, мышью или стрелками влево и вправо."></canvas>
+<div class="turns"><button data-turn="-1" aria-label="Повернуть влево">←</button><span>3D / 360°</span><button data-turn="1" aria-label="Повернуть вправо">→</button></div></div>
+<div class="options"><small>Объёмный эскиз</small><h2>Внутри квартиры</h2><p>Посмотрите варианты расстановки мебели. Макет условный, площадь и этаж указаны для выбранной квартиры.</p>
+<div id="choices"></div>
+<p role="status" id="selection"></p><button class="primary" data-action="tour">Записаться на показ ↗</button></div></section>
+<section class="block" id="rates"><h2>Услуги агентства</h2><div class="rate-list"><button data-agency="0"><strong>Просмотр квартиры</strong><span>В доме или по видеосвязи · 40 минут</span><b>Бесплатно ↗</b></button><button data-agency="1"><strong>Подбор объектов</strong><span>Индивидуальная подборка по бюджету</span><b>12 000 ₽ ↗</b></button><button data-agency="2"><strong>Сопровождение сделки</strong><span>Документы и план расчётов</span><b>45 000 ₽ ↗</b></button></div><p>Выберите услугу, чтобы договориться о встрече. Показы ежедневно с 10 до 19.</p></section>
+<section class="block" id="finance"><h2>План покупки</h2><div class="loan"><div><label>Квартира<select id="flat"></select></label><label>Первый взнос, %<input id="down" type="number" value="25" min="0" max="99"></label><label>Ставка в год, %<input id="rate" type="number" min="0" max="50" step=".1" value="12"></label><label>Срок, лет<input id="years" type="number" value="20" min="1" max="40"></label></div><div><small>Ежемесячный платёж</small><output id="payment"></output><p>Пример расчёта равными платежами без страховки и комиссий. Условия банка могут отличаться.</p></div></div></section></main>
+<footer><span>Берег · Демонстрационный проект<br>Все цены, имена и предложения условны.</span><a href="portfolio.html">Ещё работы студии ↗</a></footer>
+<dialog aria-labelledby="modal-heading"><button aria-label="Закрыть" class="close">×</button><div id="panel"></div></dialog>
+</body></html>

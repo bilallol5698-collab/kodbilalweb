@@ -1,85 +1,735 @@
-document.documentElement.classList.add('js');
-
-// Появление блоков при прокрутке
-(function(){
-  var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-})();
-
-// Баннер cookie: показывается при первом заходе
-(function(){
-  var K='kbw_cookie';
-  try{if(localStorage.getItem(K))return}catch(e){}
-  var b=document.createElement('div');
-  b.className='cookie';b.setAttribute('role','dialog');b.setAttribute('aria-label','Использование cookie');
-  b.innerHTML='<p>Мы используем cookie, чтобы сайт работал корректно и запоминал ваш выбор. Продолжая пользоваться сайтом, вы соглашаетесь с <a href="privacy.html#cookies">Политикой конфиденциальности</a>.</p><div class="cb"><button class="btn btn-sm" type="button" data-v="all">Принять</button><button class="btn btn-sm btn-ghost" type="button" data-v="ess">Только необходимые</button></div>';
-  document.body.appendChild(b);
-  setTimeout(function(){b.classList.add('on')},700);
-  b.addEventListener('click',function(e){
-    var v=e.target.getAttribute('data-v');if(!v)return;
-    try{localStorage.setItem(K,v)}catch(err){}
-    b.classList.remove('on');setTimeout(function(){b.remove()},800)
-  });
-})();
-
-// Форма заявки: собирает сообщение и открывает мессенджер
-(function(){
-  var f=document.getElementById('req');if(!f)return;
-  var $=function(id){return document.getElementById(id)},st=$('status'),svc='';
-  f.querySelectorAll('.opt').forEach(function(o){o.addEventListener('click',function(){
-    f.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed',x===o)});svc=o.textContent
-  })});
-  function build(){
-    var n=$('f-name').value.trim(),c=$('f-contact').value.trim(),t=$('f-task').value.trim();
-    if(!n||!c){st.className='status err';st.textContent='Укажите имя и телефон или ссылку на соцсети.';$(n?'f-contact':'f-name').focus();return null}
-    if(!$('f-ok').checked){st.className='status err';st.textContent='Нужно согласие на обработку персональных данных.';return null}
-    st.className='status';st.textContent='';
-    return 'Здравствуйте! Меня зовут '+n+'. Хочу заказать сайт.'+(svc?' Формат: '+svc+'.':'')+(t?' О задаче: '+t+'.':'')+' Мои контакты: '+c
+import { priceLines, estimate, range, breakdown, validContact } from './pricing.js'
+/** @returns {any} */
+const $ = (selector) => document.querySelector(selector)
+const all = (selector) => Array.from(document.querySelectorAll(selector))
+const burger = $('#burger'),
+  nav = $('#mobile-menu')
+function setMenu(open) {
+  document.body.classList.toggle('menu-open', open)
+  burger.setAttribute('aria-expanded', String(open))
+  burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню')
+  nav.inert = !open
+  for (const el of all('main,footer,.kb-fab')) el.inert = open
+  if (open) {
+    closeHelp()
+    nav.scrollTop = 0
+    nav.querySelector('a').focus({ preventScroll: true })
   }
-  $('send-wa').addEventListener('click',function(){var t=build();if(t)window.open('https://wa.me/79207619963?text='+encodeURIComponent(t),'_blank','noopener')});
-  $('send-tg').addEventListener('click',function(){
-    var t=build();if(!t)return;
-    var done=function(){st.textContent='Текст скопирован. Вставьте его в чат Telegram и отправьте.';window.open('https://t.me/obscurantizm1','_blank','noopener')};
-    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,done)}
-    else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}
-  });
-})();
+}
+burger.onclick = () => setMenu(nav.inert)
+nav.onclick = (e) => {
+  const a = e.target.closest('a')
+  if (!a) return
+  setMenu(false)
+  if (a.hash && document.getElementById(a.hash.slice(1))) {
+    const target = document.getElementById(a.hash.slice(1))
+    target.setAttribute('tabindex', '-1')
+    target.focus({ preventScroll: true })
+  }
+}
+matchMedia('(min-width:900px)').onchange = () => setMenu(false)
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (!nav.inert) {
+      setMenu(false)
+      burger.focus()
+    } else if ($('.kb-chat.on')) closeHelp(true)
+  }
+})
+const header = $('#header')
+function onScroll() {
+  header.classList.toggle('is-scrolled', window.scrollY > 20)
+}
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) onScroll()
+})
+window.addEventListener('scroll', onScroll, { passive: true })
 
-// Консультант: клиент сам выбирает вопрос, помощник отвечает готовым текстом
-(function(){
-  var C=[['Позвонить','tel:+79207619963'],['WhatsApp','https://wa.me/79207619963'],['Telegram','https://t.me/obscurantizm1'],['Оставить заявку','index.html#contacts']];
-  var Q=[
-   {q:'Сколько стоит сайт?',a:'Сайт-визитка — от 3000 руб, лендинг — от 5000 руб, индивидуальные проекты — по запросу. В цену входят адаптивная вёрстка, кнопки связи, форма заявки, размещение в интернете и правки после запуска. Свой домен оплачивается отдельно.'},
-   {q:'Как проходит работа?',a:'Четыре шага: 1) вы рассказываете о бизнесе и задаче; 2) я показываю первый вариант за 1–2 дня; 3) мы вносим правки; 4) после вашего согласия договариваемся об оплате и запускаем сайт.'},
-   {q:'Сколько ждать первый вариант?',a:'Первый вариант я показываю уже через 1–2 дня после обсуждения задачи.'},
-   {q:'Когда нужно платить?',a:'Сначала вы смотрите готовый первый вариант и только потом, если он вам подходит, мы договариваемся об оплате.'},
-   {q:'Что нужно от меня?',a:'Расскажите о бизнесе и о том, что хотите показать. Если есть логотип, фото, цены и контакты, пришлите их. Если чего-то нет, я предложу структуру и помогу с текстами.'},
-   {q:'Нужен ли свой домен?',a:'Сайт можно разместить по обычной ссылке, но собственный адрес вида «ваш-бизнес.ru» выглядит солиднее. Домен покупается отдельно, а подключить его к сайту я помогу.'},
-   {q:'Будет ли сайт на телефоне?',a:'Да, вёрстка адаптивная: сайт одинаково удобно открывается на телефоне, планшете и компьютере.'},
-   {q:'Покажите примеры работ',a:'Все мои работы собраны в портфолио: салоны красоты, магазин одежды и детейлинг-центр.',l:[['Открыть портфолио','portfolio.html']]},
-   {q:'Как с вами связаться?',a:'Позвоните, напишите в мессенджер или оставьте заявку, я отвечу в течение дня.',l:C}
-  ];
-  var fab=document.createElement('button');
-  fab.className='chat-fab';fab.type='button';fab.setAttribute('aria-expanded','false');
-  fab.innerHTML='<span class="ci">?</span>Задать вопрос';
-  var box=document.createElement('div');
-  box.className='chat';box.setAttribute('role','dialog');box.setAttribute('aria-label','Консультант');
-  box.innerHTML='<div class="ch"><span class="ava">K</span><span><b>Консультант</b><small>Автоматический помощник</small></span><button type="button" aria-label="Закрыть">×</button></div><div class="cm" aria-live="polite"></div><div class="cq"></div>';
-  document.body.appendChild(fab);document.body.appendChild(box);
-  var cm=box.querySelector('.cm'),cq=box.querySelector('.cq'),started=false;
-  function add(cls,html){var d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;cm.appendChild(d);cm.scrollTop=cm.scrollHeight;return d}
-  function links(l){return l?'<br>'+l.map(function(x){return '<a href="'+x[1]+'"'+(x[1].indexOf('http')==0?' target="_blank" rel="noopener"':'')+'>'+x[0]+'</a>'}).join(''):''}
-  function ask(i){
-    add('me',Q[i].q);
-    var t=add('bot','<span class="dots"><i></i><i></i><i></i></span>');
-    setTimeout(function(){t.innerHTML=Q[i].a+links(Q[i].l);cm.scrollTop=cm.scrollHeight},650)
+// Track navigation only. Scrolling never repaints the page with a different theme.
+function followChapters() {
+  const sections = all('main > section, #contacts')
+  const desktop = all('.nav a')
+  const mobile = all('#mobile-menu a')
+  const groups = {
+    spheres: 'services',
+    workspace: 'about',
+    'order-section': 'contacts',
   }
-  Q.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x.q;b.onclick=function(){ask(i)};cq.appendChild(b)});
-  function open(v){
-    box.classList.toggle('on',v);fab.setAttribute('aria-expanded',v);
-    if(v&&!started){started=true;add('bot','Здравствуйте! Я автоматический помощник KodBilalWeb. Выберите вопрос ниже, и я отвечу.')}
+  function mark(links, id) {
+    for (const link of links) {
+      if (link.hash === '#' + id) link.setAttribute('aria-current', 'location')
+      else link.removeAttribute('aria-current')
+    }
   }
-  fab.onclick=function(){open(!box.classList.contains('on'))};
-  box.querySelector('.ch button').onclick=function(){open(false)};
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false)});
-})();
+  function activate(section) {
+    const id = section.id || 'home'
+    if (document.body.dataset.chapter === id) return
+    document.body.dataset.chapter = id
+    mark(desktop, groups[id] || id)
+    mark(mobile, id)
+  }
+  let observer
+  let height = 0
+  function observe() {
+    if (height === innerHeight && observer) return
+    observer?.disconnect()
+    height = innerHeight
+    // Pixel margins also work on landscape and very tall screens.
+    const line = Math.min(440, Math.round(height * 0.5))
+    observer = new IntersectionObserver(
+      (entries, source) => {
+        if (observer !== source) return
+        for (const entry of entries) if (entry.isIntersecting) activate(entry.target)
+      },
+      { rootMargin: `-${line}px 0px -${height - line - 1}px 0px` },
+    )
+    sections.forEach((section) => observer.observe(section))
+  }
+  observe()
+  window.addEventListener('resize', observe)
+  window.addEventListener('pagehide', () => {
+    observer?.disconnect()
+    observer = null
+  })
+  window.addEventListener('pageshow', observe)
+}
+if ($('.workbench') && 'IntersectionObserver' in window) followChapters()
+
+const revealEls = all('.reveal')
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries)
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in')
+          io.unobserve(entry.target)
+        }
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+  )
+  revealEls.forEach((el) => io.observe(el))
+} else revealEls.forEach((el) => el.classList.add('is-in'))
+for (const btn of all('.faq__q')) {
+  const item = btn.closest('.faq__item')
+  item.querySelector('.faq__a').inert = true
+  btn.onclick = () => {
+    const wasOpen = item.classList.contains('is-open')
+    for (const entry of item.parentElement.children) {
+      const open = entry === item && !wasOpen
+      entry.classList.toggle('is-open', open)
+      entry.querySelector('.faq__q').setAttribute('aria-expanded', String(open))
+      entry.querySelector('.faq__a').inert = !open
+    }
+  }
+}
+const fab = $('.kb-fab'),
+  helper = $('#helper')
+function closeHelp(focus = false) {
+  if (!helper) return
+  helper.classList.remove('on')
+  helper.inert = true
+  fab.setAttribute('aria-expanded', 'false')
+  if (focus) fab.focus({ preventScroll: true })
+}
+if (helper) {
+  // Keep the floating help control clear of the active form and its buttons.
+  if ('IntersectionObserver' in window) {
+    const visibleForms = new Set()
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visibleForms.add(entry.target)
+        else visibleForms.delete(entry.target)
+      }
+      fab.classList.toggle('over-form', visibleForms.size > 0)
+    })
+    for (const form of all('#calc,#order')) observer.observe(form)
+  }
+  const log = $('.kb-ms')
+  const quick = [
+    [
+      'Сколько стоит сайт?',
+      'Разработка сайта — от 10 000 ₽. Выберите страницы, дизайн и функции, чтобы оценить бюджет.',
+      'Рассчитать стоимость',
+      '#price',
+    ],
+    [
+      'Сколько занимает разработка?',
+      'Срок зависит от объёма, материалов и интеграций. Укажите желаемую дату, и мы обсудим этапы.',
+      'Оставить заявку',
+      '#order-section',
+    ],
+    [
+      'Как вы работаете?',
+      'Начинаем с задачи и аудитории, согласуем концепцию, разрабатываем и тестируем сайт. После вашего одобрения запускаем и передаём доступы.',
+      'Этапы работы',
+      '#process',
+    ],
+    ['Когда нужно платить?', 'Макет показываем до оплаты. Порядок оплаты согласуем в договоре.'],
+    ['Кому принадлежит домен?', 'Вам. Оформляем домен и хостинг на ваше имя и передаём доступы.'],
+    ['Вы работаете по договору?', 'Да, фиксируем стоимость, сроки и состав работ.'],
+    [
+      'Для какого бизнеса?',
+      'Среди примеров есть ресторан, салон красоты, архитектурное бюро, магазин, клиника и агентство недвижимости.',
+      'Примеры по сферам',
+      '#spheres',
+    ],
+    [
+      'Покажите примеры работ',
+      'Сравните компьютерную и мобильную версии в портфолио.',
+      'Смотреть работы',
+      'portfolio.html',
+    ],
+    [
+      'Как с вами связаться?',
+      'Напишите в Telegram или WhatsApp либо оставьте заявку.',
+      'Контакты',
+      '#contacts',
+    ],
+  ]
+  function bubble(kind, text) {
+    const el = document.createElement('div')
+    el.className = 'kb-m ' + kind
+    el.textContent = text
+    log.append(el)
+    log.scrollTop = log.scrollHeight
+    return el
+  }
+  for (const [question, answer, label, href] of quick) {
+    const btn = document.createElement('button')
+    btn.textContent = question
+    $('.kb-q').append(btn)
+    btn.onclick = () => {
+      bubble('me', question)
+      const reply = bubble('bot', '')
+      const dots = document.createElement('span')
+      dots.className = 'kb-dots'
+      dots.setAttribute('aria-label', 'Загрузка ответа')
+      for (let i = 0; i < 3; i++) dots.append(document.createElement('i'))
+      reply.append(dots)
+      log.scrollTop = log.scrollHeight
+      setTimeout(
+        () => {
+          reply.textContent = answer
+          if (href) {
+            const link = document.createElement('a')
+            link.href = href
+            link.textContent = label
+            link.onclick = () => closeHelp()
+            reply.append(document.createElement('br'), link)
+          }
+          log.scrollTop = log.scrollHeight
+        },
+        matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650,
+      )
+    }
+  }
+  fab.onclick = () => {
+    if (!helper.inert) return closeHelp(true)
+    helper.inert = false
+    helper.classList.add('on')
+    fab.setAttribute('aria-expanded', 'true')
+    $('.kb-h button').focus({ preventScroll: true })
+  }
+  $('.kb-h button').onclick = () => closeHelp(true)
+  document.addEventListener('pointerdown', (e) => {
+    if (!helper.contains(e.target) && !fab.contains(e.target)) closeHelp()
+  })
+  document.addEventListener('focusin', (e) => {
+    if (!helper.contains(e.target) && !fab.contains(e.target)) closeHelp()
+  })
+}
+const filters = all('.filters button')
+function filterPortfolio(type, id = '') {
+  for (const a of all('[data-category]'))
+    a.hidden = id ? a.dataset.case !== id : type !== 'Все' && type !== a.dataset.category
+  for (const item of filters) item.setAttribute('aria-pressed', String(item.textContent === type))
+}
+for (const btn of filters)
+  btn.onclick = () => {
+    $('#industry').value = ''
+    filterPortfolio(btn.textContent)
+  }
+if (filters.length) $('#industry').onchange = (e) => filterPortfolio('Все', e.target.value)
+// The same anchors remain usable without dialogs or JavaScript.
+function studioDesk() {
+  const shelf = $('.shelf'),
+    files = all('.dossier'),
+    choices = all('[data-file]')
+  const small = matchMedia('(max-width:760px)')
+  let position = 1
+  function select(index) {
+    position = Math.max(0, Math.min(index, files.length - 1))
+    shelf.dataset.active = choices[position].dataset.file
+    choices.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === position))
+      files[i].classList.toggle('selected', i === position)
+      files[i].tabIndex = small.matches && i !== position ? -1 : 0
+    })
+  }
+  choices.forEach((btn, i) => (btn.onclick = () => select(i)))
+  small.onchange = () => select(position)
+  select(1)
+  let origin = null
+  shelf.addEventListener(
+    'touchstart',
+    (e) => {
+      origin = e.touches.length === 1 ? e.touches[0] : null
+    },
+    { passive: true },
+  )
+  shelf.addEventListener(
+    'touchend',
+    (e) => {
+      if (!origin || !small.matches) return
+      const finger = e.changedTouches[0],
+        dx = finger.clientX - origin.clientX
+      if (Math.abs(dx) > 40 && Math.abs(dx) > 1.4 * Math.abs(finger.clientY - origin.clientY))
+        select(position + (dx < 0 ? 1 : -1))
+      origin = null
+    },
+    { passive: true },
+  )
+  shelf.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const at = files.indexOf(e.target)
+      select((at + (e.key === 'ArrowRight' ? 1 : -1) + files.length) % files.length)
+      files[position].focus({ preventScroll: true })
+      e.preventDefault()
+    }
+  })
+  // Tapping an exposed side brings that file to the front.
+  shelf.addEventListener(
+    'click',
+    (e) => {
+      const i = files.indexOf(e.target.closest('.dossier'))
+      if (small.matches && i >= 0 && i !== position) {
+        e.preventDefault()
+        e.stopPropagation()
+        select(i)
+        files[i].focus({ preventScroll: true })
+      }
+    },
+    true,
+  )
+  for (const opener of all('[data-drawer]')) {
+    const drawer = $('#' + opener.dataset.drawer)
+    opener.onclick = (e) => {
+      if (!drawer.showModal || e.ctrlKey || e.shiftKey || e.metaKey) return
+      e.preventDefault()
+      drawer.showModal()
+      drawer.scrollTop = 0
+      drawer.querySelector('button').focus({ preventScroll: true })
+    }
+    drawer.onclick = (e) => {
+      const link = e.target.closest('a')
+      if (link) {
+        drawer.close()
+        if (link.hasAttribute('data-jump')) {
+          e.preventDefault()
+          const button = $('[aria-controls="service-' + link.dataset.jump + '"]')
+          if (button.getAttribute('aria-expanded') !== 'true') button.click()
+          button.focus({ preventScroll: true })
+          button.scrollIntoView({ block: 'center' })
+        }
+      } else if (e.target.closest('.dismiss')) drawer.close()
+      else if (e.target === drawer) {
+        const { left, right, top, bottom } = drawer.getBoundingClientRect()
+        if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom)
+          drawer.close()
+      }
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    const visibility = new IntersectionObserver((entries) => {
+      for (const entry of entries) entry.target.classList.toggle('offstage', !entry.isIntersecting)
+    })
+    for (const element of all('.workbench .bars, .workbench .shot__bar')) visibility.observe(element)
+  }
+}
+if ($('.shelf')) studioDesk()
+for (const button of all('[data-view]')) {
+  button.onclick = () => {
+    for (const choice of all('[data-view]'))
+      choice.setAttribute('aria-pressed', String(choice === button))
+    $('#case-art').dataset.mode = button.dataset.view
+  }
+}
+
+function portfolios() {
+  const viewer = $('#archive'),
+    slide = $('#slide')
+  const panels = all('.exhibit'),
+    rows = all('[data-project]'),
+    thumbs = all('[data-thumb]')
+  let current = 0
+  function choose(i, focus = false) {
+    current = (i + panels.length) % panels.length
+    panels.forEach((p, k) => {
+      p.hidden = current !== k
+      rows[k].setAttribute('aria-pressed', String(current === k))
+      thumbs[k].setAttribute('aria-pressed', String(current === k))
+    })
+    const active = panels[current]
+    if (viewer.open) {
+      const copy = active.cloneNode(true)
+      copy.removeAttribute('id')
+      copy.querySelector('h3').id = 'archive-title'
+      slide.replaceChildren(copy)
+      $('#position').textContent = '0' + (current + 1) + ' / 06'
+      viewer.scrollTop = 0
+    } else if (focus && matchMedia('(max-width:760px)').matches)
+      active.scrollIntoView({ block: 'start' })
+  }
+  rows.forEach((r, i) => {
+    r.onclick = () => choose(i, true)
+  })
+  thumbs.forEach((r, i) => {
+    r.onclick = () => choose(i)
+  })
+  for (const a of all('[data-archive]'))
+    a.onclick = (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || !viewer.showModal) return
+      e.preventDefault()
+      viewer.showModal()
+      choose(current)
+      viewer.querySelector('.dismiss').focus({ preventScroll: true })
+    }
+  viewer.querySelector('.dismiss').onclick = () => viewer.close()
+  viewer.onclick = (e) => {
+    if (e.target === viewer) {
+      const r = viewer.getBoundingClientRect()
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+        viewer.close()
+    }
+  }
+  for (const key of all('[data-shift]')) key.onclick = () => choose(current + Number(key.dataset.shift))
+  viewer.onkeydown = (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault()
+      choose(current + (e.key === 'ArrowRight' ? 1 : -1))
+    }
+  }
+  let startX = 0,
+    startY = 0
+  slide.ontouchstart = (e) => {
+    startX = e.touches[0].clientX
+    startY = e.touches[0].clientY
+  }
+  slide.ontouchend = (e) => {
+    const dx = e.changedTouches[0].clientX - startX,
+      dy = e.changedTouches[0].clientY - startY
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) choose(current + (dx < 0 ? 1 : -1))
+  }
+  const niches = all('[data-sector]')
+  niches.forEach((el, i) => {
+    el.onclick = () => {
+      niches.forEach((button, k) => {
+        button.setAttribute('aria-pressed', String(i === k))
+        $('#sector-' + k).hidden = i !== k
+      })
+    }
+  })
+}
+if ($('#archive')) portfolios()
+const order = $('#order'),
+  calc = $('#calc')
+let attachment = null
+function calculator() {
+  let step = 0
+  const steps = all('fieldset')
+  const selection = () => {
+    const data = new FormData(calc)
+    return {
+      type: data.get('type'),
+      pages: Number(data.get('pages')),
+      design: data.get('design'),
+      features: data.getAll('features'),
+      deadline: data.get('deadline'),
+    }
+  }
+  function render() {
+    steps.forEach((el, i) => (el.hidden = i !== step))
+    $('#progress').textContent = 'Шаг ' + (step + 1) + ' из 3'
+    $('#steps').value = step + 1
+    $('#back').hidden = !step
+    $('#next').textContent = step === 2 ? 'В заявку ↓' : 'Далее →'
+    const valid = calc.checkValidity()
+    const value = selection()
+    $('#calc output').textContent = valid ? range(estimate(value)) : 'От 1 до 100 страниц'
+    $('#composition').textContent = valid
+      ? [value.type, value.pages + ' стр.', value.design + ' дизайн', ...value.features].join(' · ')
+      : 'Укажите целое число страниц'
+    $('#recap').textContent =
+      step === 2 && valid
+        ? 'Срок укажем в заявке. Если нужно успеть к определённой дате, добавьте её в пожелания.'
+        : ''
+    $('.bill').hidden = !valid
+    $('#bill').replaceChildren()
+    if (valid) {
+      for (const [title, price] of priceLines(value)) {
+        const key = document.createElement('dt'),
+          cost = document.createElement('dd')
+        key.textContent = title
+        cost.textContent = Number(price).toLocaleString('ru-RU') + ' ₽'
+        $('#bill').append(key, cost)
+      }
+    }
+    if (attachment && JSON.stringify(attachment) !== JSON.stringify(value)) detach()
+  }
+  function move(n) {
+    step += n
+    render()
+    steps[step].querySelector('select').focus()
+  }
+  calc.oninput = render
+  for (const a of all('[data-count]'))
+    a.onclick = () => {
+      const pages = calc.elements.pages
+      if (Number(a.dataset.count) > 0) pages.stepUp()
+      else pages.stepDown()
+      render()
+    }
+  function reset() {
+    calc.reset()
+    step = 0
+    $('#preset').hidden = true
+    detach()
+    render()
+  }
+  $('#clearCalc').onclick = reset
+  for (const a of all('[data-preset]'))
+    a.onclick = () => {
+      reset()
+      calc.elements.type.value = a.dataset.preset
+      calc.elements.pages.value = a.dataset.pages
+      for (const input of all('[name=features]'))
+        input.checked = a.dataset.features.split('|').includes(input.value)
+      $('#preset').textContent = 'Подборка «' + a.dataset.name + '». Настройки можно изменить.'
+      $('#preset').hidden = false
+      render()
+    }
+  for (const a of all('[data-inquiry]'))
+    a.onclick = () => {
+      detach()
+      order.elements.type.value = a.dataset.inquiry
+    }
+  $('#back').onclick = () => move(-1)
+  calc.onsubmit = (e) => {
+    e.preventDefault()
+    if (step < 2) return move(1)
+    attachment = selection()
+    order.elements.type.value = attachment.type
+    order.elements.deadline.value = attachment.deadline
+    $('#attachment').hidden = false
+    $('#attachment p').textContent = breakdown(attachment)
+    location.hash = 'order-section'
+    order.elements.name.focus()
+  }
+  $('#amend').onclick = () => {
+    step = 0
+    render()
+  }
+  $('#attachment button').onclick = detach
+  order.elements.type.onchange = detach
+  order.elements.deadline.oninput = detach
+  render()
+}
+function detach() {
+  attachment = null
+  $('#attachment').hidden = true
+}
+async function request(path, data) {
+  const r = await fetch('/api/' + path, {
+    ...(data
+      ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }
+      : {}),
+    signal: AbortSignal.timeout(26000),
+  })
+  if (!r.ok || !r.headers.get('content-type')?.includes('application/json'))
+    throw Error(
+      r.status === 429
+        ? 'Лимит запросов исчерпан. Попробуйте позже.'
+        : r.status === 400
+          ? 'Проверьте заполнение полей.'
+          : 'Сервис недоступен. Попробуйте позже.',
+    )
+  return r.json()
+}
+const status =
+  order && document.querySelector('meta[name=kbw-api]')
+    ? request('status', null).catch(() => ({}))
+    : Promise.resolve({})
+async function orders() {
+  const submit = $('#order [type=submit]'),
+    feedback = $('#feedback'),
+    manual = $('#manual')
+  const fields = order.elements
+  function data() {
+    const result = Object.fromEntries([...new FormData(order)].map(([k, v]) => [k, String(v).trim()]))
+    return { ...result, consent: fields.consent.checked, estimate: attachment }
+  }
+  function validate() {
+    fields.contact.setCustomValidity(
+      validContact(fields.contact.value.trim())
+        ? ''
+        : 'Укажите телефон с кодом страны, почту или @имя в Telegram',
+    )
+    for (const field of [fields.name, fields.task])
+      field.setCustomValidity(
+        field.value.trim().length < field.minLength
+          ? 'Минимум ' + field.minLength + ' символов без пробелов по краям'
+          : '',
+      )
+    const site = fields.site.value.trim()
+    const parsed = site && URL.canParse(site) ? new URL(site) : null
+    fields.site.setCustomValidity(
+      !site ||
+        (parsed && ['https:', 'http:'].includes(parsed.protocol) && !parsed.username && !parsed.password)
+        ? ''
+        : 'Укажите ссылку с https:// без логина и пароля.',
+    )
+    return order.reportValidity()
+  }
+  order.oninput = (e) => {
+    e.target.setCustomValidity('')
+    feedback.textContent = ''
+    manual.hidden = true
+  }
+  $('#copy').onclick = async () => {
+    if (!validate()) return
+    const values = data()
+    const message = [
+      'Заявка KodBilalWeb',
+      ...all('.fields label').map(
+        (label) =>
+          label.firstChild.textContent.replace(' *', '') + ': ' + (values[label.lastChild.name] || '—'),
+      ),
+      attachment ? breakdown(attachment) : '',
+    ].join('\n')
+    try {
+      await navigator.clipboard.writeText(message)
+      feedback.textContent = 'Скопировано. Вставьте текст в чат и отправьте. '
+      for (const link of all('.contact a').slice(1, 3)) {
+        const a = link.cloneNode(true)
+        a.className = 'link'
+        a.target = '_blank'
+        a.rel = 'noopener'
+        feedback.append(a, document.createTextNode(' '))
+      }
+    } catch {
+      manual.hidden = false
+      manual.value = message
+      manual.select()
+      feedback.textContent = 'Скопируйте текст вручную и отправьте в мессенджере.'
+    }
+  }
+  order.onsubmit = async (e) => {
+    e.preventDefault()
+    if (submit.disabled || !validate()) return
+    const payload = data()
+    for (const f of fields) f.disabled = true
+    feedback.textContent = 'Отправляем…'
+    try {
+      const result = await request('order', payload)
+      if (result.accepted !== true || !result.id) throw Error('Нет подтверждения от сервера.')
+      order.reset()
+      detach()
+      manual.hidden = true
+      feedback.textContent =
+        (preview
+          ? 'Тестовая заявка принята локально. В студию не отправлена. Номер — '
+          : 'Заявка принята. Номер — ') + result.id
+    } catch (err) {
+      feedback.textContent =
+        'Отправка не подтверждена. ' +
+        (err.name === 'TimeoutError' ? 'Время ожидания истекло.' : err.message)
+    } finally {
+      for (const f of fields) f.disabled = false
+    }
+  }
+  $('#availability').textContent = 'Проверяем подключение…'
+  const state = await status
+  const ready = state.orders === true
+  const preview = state.preview === true
+  if (preview) submit.textContent = 'Проверить отправку ↗'
+  submit.disabled = !ready
+  submit.hidden = !ready
+  if (!ready) $('#copy').classList.remove('secondary')
+  $('#availability').textContent = ready
+    ? preview
+      ? 'Тестовый режим. Используйте вымышленные данные. Заявка сохранится в памяти до перезапуска предпросмотра и не уйдёт в Workspace.'
+      : '* Обязательные поля.'
+    : 'Онлайн-приём не подключён или временно недоступен. Скопируйте заявку и отправьте её в Telegram или WhatsApp.'
+}
+function assistantChat() {
+  const dialog = $('#assistant'),
+    chat = $('#chat'),
+    input = $('#chat textarea'),
+    send = $('#chat button'),
+    transfer = $('#transfer'),
+    log = $('#messages'),
+    info = $('#chatStatus')
+  const history = []
+  $('.close').onclick = () => dialog.close()
+  $('#assistant a').onclick = () => dialog.close()
+  for (const btn of all('[data-chat]'))
+    btn.onclick = async () => {
+      closeHelp()
+      dialog.showModal()
+      info.textContent = 'Проверяем подключение…'
+      const ready = (await status).ai === true
+      info.textContent = ready ? '' : 'ИИ сейчас недоступен. Можно заполнить заявку самостоятельно.'
+      chat.hidden = !ready
+      send.disabled = !ready || history.length % 2 === 1
+    }
+  function add(role, content) {
+    history.push({ role, content })
+    const p = document.createElement('p')
+    p.textContent = (role === 'user' ? 'Вы · ' : 'ИИ · ') + content
+    log.append(p)
+    log.scrollTop = log.scrollHeight
+  }
+  chat.onsubmit = async (e) => {
+    e.preventDefault()
+    const prompt = input.value.trim()
+    if (!prompt || send.disabled) return
+    send.disabled = true
+    input.disabled = true
+    transfer.hidden = true
+    add('user', prompt)
+    info.textContent = 'Ждём ответ…'
+    try {
+      const result = await request('chat', { messages: history.slice(-9) })
+      if (!result.answer) throw Error('Не удалось получить ответ.')
+      add('assistant', result.answer)
+      input.value = ''
+      info.textContent = 'Проверьте ответ. Последний текст можно добавить в описание задачи.'
+      transfer.hidden = false
+    } catch (err) {
+      info.textContent = 'Ответ не получен. ' + err.message
+      history.pop()
+      log.lastChild.remove()
+    } finally {
+      input.disabled = false
+      send.disabled = false
+      input.focus()
+    }
+  }
+  transfer.onclick = () => {
+    const task = order.elements.task
+    const value = (task.value + '\n' + history.at(-1).content).trim()
+    if (value.length > task.maxLength) {
+      info.textContent = 'Текст длиннее 3000 символов. Попросите сократить задание.'
+      return
+    }
+    task.value = value
+    task.setCustomValidity('')
+    dialog.close()
+    task.focus()
+  }
+}
+if (order) {
+  calculator()
+  orders()
+  assistantChat()
+}

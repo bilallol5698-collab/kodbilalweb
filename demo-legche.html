@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Легче — Стоматологическая клиника | Демо KodBilalWeb</title><meta name="robots" content="noindex,follow">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="assets/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="assets/demos.css"><script type="module" src="assets/demos.js"></script>
+</head><body class="legche" id="top"><div class="notice" role="banner"><a href="legche.html">← KodBilalWeb</a><span>Демо · без отправки данных</span></div>
+<main><header><a class="brand" href="#top"><span>◡</span> легче</a><nav><a href="#services">Услуги и цены</a><a href="#team">Врачи</a><a href="#view">Коронка в 3D</a><a href="#office">Клиника</a></nav><button data-action="appointment">Записаться ↗</button></header>
+<section class="smile"><div><small>Стоматология для взрослых</small><h1>Улыбаться<br>станет <i>легче</i></h1><p>На первой встрече выслушаем, расскажем о вариантах лечения и вместе составим план.</p><button data-action="appointment">Выбрать время ↗</button><a href="#services">Смотреть цены ↓</a></div><div class="photo p0" role="img" aria-label="Портрет улыбающейся девушки"></div></section>
+<section class="block" id="services"><h2>Услуги <i>и цены</i></h2><div id="items"></div></section>
+<section class="block viewer" id="view">
+<div class="studio"><canvas id="scene" tabindex="0" aria-label="Ортопедия. Вращайте пальцем, мышью или стрелками влево и вправо."></canvas>
+<div class="turns"><button data-turn="-1" aria-label="Повернуть влево">←</button><span>3D / 360°</span><button data-turn="1" aria-label="Повернуть вправо">→</button></div></div>
+<div class="options"><small>Ортопедия</small><h2>Как устроена <i>коронка</i></h2><p>На учебной модели видны коронка, соединительная деталь и имплантат. Варианты восстановления обсуждают с врачом на консультации.</p>
+<div id="choices"><button data-variant="0" aria-pressed="true">В сборе</button><button data-variant="1" aria-pressed="false">По частям</button></div>
+<p role="status" id="selection"></p><button class="primary" data-action="crown">Выбрать время ↗</button></div></section>
+<section class="block" id="team"><h2>Знакомьтесь, <i>врачи</i></h2><div class="team"><article><div class="photo p1" role="img" aria-label="Демонстрационный портрет специалиста"></div><div><h3>Анна Ветрова</h3><p>Стоматолог-терапевт</p><button data-doctor="0">На приём ↗</button></div></article><article><div class="photo p2" role="img" aria-label="Демонстрационный портрет специалиста"></div><div><h3>Михаил Лесин</h3><p>Стоматолог-ортопед</p><button data-doctor="1">На приём ↗</button></div></article></div></section>
+<section id="office" class="office"><div class="photo p3" role="img" aria-label="Кабинет стоматолога"></div><div><h2>Первый визит</h2><p>Ежедневно с 9 до 19. Заложите полчаса на знакомство с врачом. Если у вас есть снимки и прошлый план лечения, возьмите их с собой.</p><button data-action="appointment">Записаться ↗</button></div></section></main>
+<footer><span>Легче · Демонстрационный проект<br>Все цены, имена и предложения условны.</span><a href="portfolio.html">Ещё работы студии ↗</a></footer>
+<dialog aria-labelledby="modal-heading"><button aria-label="Закрыть" class="close">×</button><div id="panel"></div></dialog>
+</body></html>
