@@ -3365,7 +3365,7 @@ a:focus-visible {
 .studio-home .footer {
   background: var(--bg);
 }
-.studio-home :where(.header, .mobile-menu, .footer, main > section:not(.workbench)) {
+.studio-home :where(.header, .mobile-menu, .headline, .footer, main > section:not(.workbench)) {
   --accent: #005940;
   --green: var(--accent);
   --rule: #122e2138;
