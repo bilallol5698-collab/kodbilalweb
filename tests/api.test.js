@@ -29,6 +29,7 @@ const config = {
   OPENAI_MODEL: 'test',
   AI_DAILY_REQUESTS: '1',
 }
+/** @param {Partial<typeof config> & { PREVIEW?: boolean, ORDER_MODE?: string }} [env] */
 async function run(t, transport, env = config) {
   const server = createApp(env, new DatabaseSync(':memory:'), transport)
   server.listen(0, '127.0.0.1')
@@ -180,6 +181,7 @@ test('icon formats and dimensions are publicly readable', async (t) => {
     ['assets/apple-touch-icon.png', 180],
     ['assets/favicon-32.png', 32],
     ['assets/favicon-48.png', 48],
+    ['assets/favicon-96.png', 96],
   ]) {
     assert.ok(html.includes('href="' + path + '"'))
     const res = await get('/' + path)
@@ -195,4 +197,35 @@ test('icon formats and dimensions are publicly readable', async (t) => {
   const svg = await get('/assets/icon.svg')
   assert.match(svg.headers.get('content-type'), /^image\/svg\+xml/)
   assert.match(await svg.text(), /<title>KodBilalWeb<\/title>/)
+})
+
+test('nested 404, favicon and indexing restrictions', async (t) => {
+  const get = await run(t, null)
+  for (const path of ['/wrong/path/here', '/missing.html']) {
+    const res = await get(path)
+    assert.equal(res.status, 404)
+    assert.equal(res.headers.get('x-robots-tag'), 'noindex')
+    assert.match(res.headers.get('content-security-policy'), /base-uri 'none'/)
+    const page = await res.text()
+    assert.match(page, /Папка не найдена/)
+    assert.match(page, /href="\/style.css"/)
+    assert.doesNotMatch(page, /<base /)
+  }
+  assert.match((await get('/favicon.svg')).headers.get('content-type'), /^image\/svg/)
+  assert.doesNotMatch(await (await get('/sitemap.xml')).text(), /404.html/)
+})
+
+test('isolated preview uses a local receipt and disallows indexing', async (t) => {
+  const get = await run(
+    t,
+    () => {
+      throw new Error('unexpected network')
+    },
+    { PREVIEW: true, ORDER_MODE: 'inbox', APP_ORIGIN: origin },
+  )
+  assert.equal((await get('/')).headers.get('x-robots-tag'), 'noindex, nofollow')
+  assert.deepEqual(await (await get('/api/status')).json(), { orders: true, ai: false, preview: true })
+  const first = await (await get('/api/order', sample)).json()
+  assert.equal(first.accepted, true)
+  assert.deepEqual(await (await get('/api/order', sample)).json(), first)
 })

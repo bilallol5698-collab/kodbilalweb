@@ -3,7 +3,8 @@ export const origin = 'https://kodbilalweb.ru'
 export const icons = `<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="assets/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">`
 export function structured(file, title, description, projects) {
   const home = file === 'index.html',
@@ -80,7 +81,7 @@ export function structured(file, title, description, projects) {
       genre: work.kind,
       url,
       mainEntityOfPage: url,
-      ...(work.id === 'workspace' ? {} : { image: origin + '/assets/' + work.id + '.webp' }),
+      image: origin + '/assets/' + work.id + '.webp',
     })
   if (!home) {
     const crumbs = [

@@ -113,6 +113,7 @@ export function createApp(env, db, transport = fetch) {
   const server = createServer({ requestTimeout: 30000, headersTimeout: 12000 }, async (req, res) => {
     const path = req.url.split('?')[0],
       requestId = randomUUID()
+    if (env.PREVIEW === true) res.setHeader('X-Robots-Tag', 'noindex, nofollow')
     res.setHeader('X-Content-Type-Options', 'nosniff')
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
     res.setHeader(
@@ -123,8 +124,8 @@ export function createApp(env, db, transport = fetch) {
     if (!path.startsWith('/api/')) {
       const item = cache.get(path === '/' ? '/index.html' : path)
       if (!item || !['GET', 'HEAD'].includes(req.method)) {
-        res.writeHead(404)
-        res.end()
+        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' })
+        res.end(cache.get('/404.html').bytes)
         return
       }
       res.setHeader('Content-Type', item.mime)
@@ -156,7 +157,11 @@ export function createApp(env, db, transport = fetch) {
     }
     try {
       if (path === '/api/status' && req.method === 'GET')
-        return reply(200, { orders: inbox || api.orders, ai: api.ai })
+        return reply(200, {
+          orders: inbox || api.orders,
+          ai: api.ai,
+          ...(env.PREVIEW === true ? { preview: true } : {}),
+        })
       check(req.method === 'POST' && ['/api/order', '/api/chat'].includes(path), 404)
       check(env.APP_ORIGIN && req.headers.origin === env.APP_ORIGIN, 403)
       const ip = env.TRUST_PROXY === '1' ? req.headers['x-real-ip'] : req.socket.remoteAddress

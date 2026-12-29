@@ -48,11 +48,21 @@ export function estimate({ type, pages, design, features, deadline }) {
     typeof design !== 'string'
   )
     throw new Error('Проверьте параметры расчёта')
-  const units =
-    (rules.types[type] + (pages - 1) * rules.extraPage) * rules.design[design] +
-    features.reduce((n, k) => n + rules.features[k], 0)
-  const low = Math.max(10000, Math.round((units * rules.minimum) / 500) * 500)
+  const sum = priceLines({ type, pages, design, features }).reduce((n, [, cost]) => n + Number(cost), 0)
+  const low = Math.max(rules.minimum, Math.round(sum / 500) * 500)
   return { low, high: Math.ceil((low * (1 + rules.spread)) / 500) * 500 }
+}
+// Shared with the itemised preview. Only estimate() accepts untrusted input.
+export function priceLines({ type, pages, design, features }) {
+  const base = rules.minimum * rules.types[type],
+    extra = (pages - 1) * rules.extraPage * rules.minimum
+  const lines = [[type, base]]
+  if (extra) lines.push(['Дополнительные страницы', extra])
+  if (rules.design[design] > 1)
+    lines.push([design + ' дизайн', Math.round((base + extra) * (rules.design[design] - 1))])
+  for (const feature of features)
+    lines.push([feature, Math.round(rules.features[feature] * rules.minimum)])
+  return lines
 }
 export const range = ({ low, high }) =>
   [low, high].map((v) => v.toLocaleString('ru-RU')).join(' – ') + ' ₽'

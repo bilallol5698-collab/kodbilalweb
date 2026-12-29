@@ -38,6 +38,7 @@ try {
   const demos = ['atlas', 'bereg', 'legche', 'sera', 'smena']
   const expected = [
     'index',
+    '404',
     'portfolio',
     'privacy',
     'lash',
@@ -66,7 +67,7 @@ try {
     for (const href of links.links)
       if (href.startsWith(locationOrigin()))
         targets.add(href.slice(locationOrigin().length).replace(/^\/(?=#|$)/, '/index.html'))
-    for (const width of [320, 360, 390, 430, 768, 1024, 1440, 1920]) {
+    for (const width of [320, 360, 375, 390, 430, 768, 1024, 1440, 1920]) {
       await p.setViewportSize({ width, height: width <= 430 ? 844 : 960 })
       await p.evaluate(
         () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
@@ -81,7 +82,7 @@ try {
     return env.APP_ORIGIN
   }
   for (const target of targets) assert.ok(ids.has(target), 'missing ' + target)
-  console.log(files.length + ' pages × 8 widths; ' + targets.size + ' link targets')
+  console.log(files.length + ' pages × 9 widths; ' + targets.size + ' link targets')
   await p.setViewportSize({ width: 360, height: 800 })
   await p.goto(env.APP_ORIGIN + '/')
   assert.equal(
@@ -91,6 +92,17 @@ try {
       .evaluate((e) => getComputedStyle(e).animationName),
     'none',
   )
+  await p.click('[data-file="offers"]')
+  await p.click('.offers')
+  assert.ok(await p.isVisible('#capabilities'))
+  await p.click('#capabilities [data-jump="3"]')
+  assert.ok(await p.isVisible('#service-3 [data-inquiry]'))
+  await p.click('[data-file="team"]')
+  await p.click('.dossier.team')
+  assert.ok(await p.isVisible('#people'))
+  await p.click('#people a[href="#workspace"]')
+  assert.equal(new URL(p.url()).hash, '#workspace')
+  await p.click('[data-file="work"]')
   await p.click('.folder')
   assert.equal(await p.locator('#archive-title').innerText(), 'Lash Мастерская')
   await shot('folder')
@@ -144,6 +156,9 @@ try {
   await p.click('#order [type=submit]')
   assert.equal(received.lead.estimate.pages, 0)
   await p.fill('[name=pages]', '4')
+  await p.click('.bill summary')
+  assert.match(await p.innerText('#bill'), /Дополнительные страницы/)
+  await p.click('.bill summary')
   await p.click('#next')
   await p.check('[name=features]')
   await p.click('#next')
@@ -168,6 +183,10 @@ try {
   assert.equal(await p.locator('.gallery a').count(), 7)
   await p.click('.gallery a[href="atlas.html"]')
   assert.equal(await p.getAttribute('.case-top a.btn', 'href'), 'demo-atlas.html')
+  for (const mode of [1, 2, 0]) {
+    await p.click('[data-view="' + mode + '"]')
+    assert.equal(await p.getAttribute('#case-art', 'data-mode'), String(mode))
+  }
   await p.click('.case-top a.link')
   await p.waitForSelector('.gallery a')
   const [firstLeft, secondLeft] = await p

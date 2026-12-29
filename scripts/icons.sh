@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
-for size in 16 32 48 180; do
+cp favicon.svg assets/icon.svg
+for size in 16 32 48 96 180; do
   case "$size" in
     180) target=apple-touch-icon.png ;;
     *) target="favicon-$size.png" ;;

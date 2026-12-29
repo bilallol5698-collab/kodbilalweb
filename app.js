@@ -1,4 +1,4 @@
-import { estimate, range, breakdown, validContact } from './pricing.js'
+import { priceLines, estimate, range, breakdown, validContact } from './pricing.js'
 /** @returns {any} */
 const $ = (selector) => document.querySelector(selector)
 const all = (selector) => Array.from(document.querySelectorAll(selector))
@@ -113,7 +113,7 @@ if (helper) {
       'Этапы работы',
       '#process',
     ],
-    ['Когда нужно платить?', 'Макет показываю до оплаты. Порядок оплаты согласуем в договоре.'],
+    ['Когда нужно платить?', 'Макет показываем до оплаты. Порядок оплаты согласуем в договоре.'],
     ['Кому принадлежит домен?', 'Вам. Оформляем домен и хостинг на ваше имя и передаём доступы.'],
     ['Вы работаете по договору?', 'Да, фиксируем стоимость, сроки и состав работ.'],
     [
@@ -199,6 +199,111 @@ for (const btn of filters)
     filterPortfolio(btn.textContent)
   }
 if (filters.length) $('#industry').onchange = (e) => filterPortfolio('Все', e.target.value)
+// The same anchors remain usable without dialogs or JavaScript.
+function studioDesk() {
+  const shelf = $('.shelf'),
+    files = all('.dossier'),
+    choices = all('[data-file]')
+  const small = matchMedia('(max-width:760px)')
+  let position = 1
+  function select(index) {
+    position = Math.max(0, Math.min(index, files.length - 1))
+    shelf.dataset.active = choices[position].dataset.file
+    choices.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === position))
+      files[i].classList.toggle('selected', i === position)
+      files[i].tabIndex = small.matches && i !== position ? -1 : 0
+    })
+  }
+  choices.forEach((btn, i) => (btn.onclick = () => select(i)))
+  small.onchange = () => select(position)
+  select(1)
+  let origin = null
+  shelf.addEventListener(
+    'touchstart',
+    (e) => {
+      origin = e.touches.length === 1 ? e.touches[0] : null
+    },
+    { passive: true },
+  )
+  shelf.addEventListener(
+    'touchend',
+    (e) => {
+      if (!origin || !small.matches) return
+      const finger = e.changedTouches[0],
+        dx = finger.clientX - origin.clientX
+      if (Math.abs(dx) > 40 && Math.abs(dx) > 1.4 * Math.abs(finger.clientY - origin.clientY))
+        select(position + (dx < 0 ? 1 : -1))
+      origin = null
+    },
+    { passive: true },
+  )
+  shelf.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const at = files.indexOf(e.target)
+      select((at + (e.key === 'ArrowRight' ? 1 : -1) + files.length) % files.length)
+      files[position].focus({ preventScroll: true })
+      e.preventDefault()
+    }
+  })
+  // Tapping an exposed side brings that file to the front.
+  shelf.addEventListener(
+    'click',
+    (e) => {
+      const i = files.indexOf(e.target.closest('.dossier'))
+      if (small.matches && i >= 0 && i !== position) {
+        e.preventDefault()
+        e.stopPropagation()
+        select(i)
+        files[i].focus({ preventScroll: true })
+      }
+    },
+    true,
+  )
+  for (const opener of all('[data-drawer]')) {
+    const drawer = $('#' + opener.dataset.drawer)
+    opener.onclick = (e) => {
+      if (!drawer.showModal || e.ctrlKey || e.shiftKey || e.metaKey) return
+      e.preventDefault()
+      drawer.showModal()
+      drawer.scrollTop = 0
+      drawer.querySelector('button').focus({ preventScroll: true })
+    }
+    drawer.onclick = (e) => {
+      const link = e.target.closest('a')
+      if (link) {
+        drawer.close()
+        if (link.hasAttribute('data-jump')) {
+          e.preventDefault()
+          const button = $('[aria-controls="service-' + link.dataset.jump + '"]')
+          if (button.getAttribute('aria-expanded') !== 'true') button.click()
+          button.focus({ preventScroll: true })
+          button.scrollIntoView({ block: 'center' })
+        }
+      } else if (e.target.closest('.dismiss')) drawer.close()
+      else if (e.target === drawer) {
+        const { left, right, top, bottom } = drawer.getBoundingClientRect()
+        if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom)
+          drawer.close()
+      }
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    const visibility = new IntersectionObserver(([entry]) =>
+      shelf.closest('.workbench').classList.toggle('offstage', !entry.isIntersecting),
+    )
+    visibility.observe(shelf.closest('.workbench'))
+  }
+}
+if ($('.shelf')) studioDesk()
+for (const button of all('[data-view]')) {
+  button.onclick = () => {
+    for (const choice of all('[data-view]'))
+      choice.setAttribute('aria-pressed', String(choice === button))
+    $('#case-art').dataset.mode = button.dataset.view
+  }
+}
+
 function portfolios() {
   const viewer = $('#archive'),
     slide = $('#slide')
@@ -303,7 +408,21 @@ function calculator() {
     $('#composition').textContent = valid
       ? [value.type, value.pages + ' стр.', value.design + ' дизайн', ...value.features].join(' · ')
       : 'Укажите целое число страниц'
-    $('#recap').textContent = step === 2 && valid ? breakdown(value) : ''
+    $('#recap').textContent =
+      step === 2 && valid
+        ? 'Срок укажем в заявке. Если нужно успеть к определённой дате, добавьте её в пожелания.'
+        : ''
+    $('.bill').hidden = !valid
+    $('#bill').replaceChildren()
+    if (valid) {
+      for (const [title, price] of priceLines(value)) {
+        const key = document.createElement('dt'),
+          cost = document.createElement('dd')
+        key.textContent = title
+        cost.textContent = Number(price).toLocaleString('ru-RU') + ' ₽'
+        $('#bill').append(key, cost)
+      }
+    }
     if (attachment && JSON.stringify(attachment) !== JSON.stringify(value)) detach()
   }
   function move(n) {
@@ -354,6 +473,10 @@ function calculator() {
     $('#attachment p').textContent = breakdown(attachment)
     location.hash = 'order-section'
     order.elements.name.focus()
+  }
+  $('#amend').onclick = () => {
+    step = 0
+    render()
   }
   $('#attachment button').onclick = detach
   order.elements.type.onchange = detach
@@ -406,6 +529,14 @@ async function orders() {
           ? 'Минимум ' + field.minLength + ' символов без пробелов по краям'
           : '',
       )
+    const site = fields.site.value.trim()
+    const parsed = site && URL.canParse(site) ? new URL(site) : null
+    fields.site.setCustomValidity(
+      !site ||
+        (parsed && ['https:', 'http:'].includes(parsed.protocol) && !parsed.username && !parsed.password)
+        ? ''
+        : 'Укажите ссылку с https:// без логина и пароля.',
+    )
     return order.reportValidity()
   }
   order.oninput = (e) => {
@@ -453,7 +584,10 @@ async function orders() {
       order.reset()
       detach()
       manual.hidden = true
-      feedback.textContent = 'Заявка принята. Номер — ' + result.id
+      feedback.textContent =
+        (preview
+          ? 'Тестовая заявка принята локально. В студию не отправлена. Номер — '
+          : 'Заявка принята. Номер — ') + result.id
     } catch (err) {
       feedback.textContent =
         'Отправка не подтверждена. ' +
@@ -463,12 +597,17 @@ async function orders() {
     }
   }
   $('#availability').textContent = 'Проверяем подключение…'
-  const ready = (await status).orders === true
+  const state = await status
+  const ready = state.orders === true
+  const preview = state.preview === true
+  if (preview) submit.textContent = 'Проверить отправку ↗'
   submit.disabled = !ready
   submit.hidden = !ready
   if (!ready) $('#copy').classList.remove('secondary')
   $('#availability').textContent = ready
-    ? '* Обязательные поля.'
+    ? preview
+      ? 'Тестовый режим. Используйте вымышленные данные. Заявка сохранится в памяти до перезапуска предпросмотра и не уйдёт в Workspace.'
+      : '* Обязательные поля.'
     : 'Онлайн-приём не подключён или временно недоступен. Скопируйте заявку и отправьте её в Telegram или WhatsApp.'
 }
 function assistantChat() {

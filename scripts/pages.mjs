@@ -7,11 +7,12 @@ if (!existsSync(salon + '/index.html'))
   throw Error('Build the static salon first with scripts/salon.mjs')
 rmSync(root, { recursive: true, force: true })
 mkdirSync(root, { recursive: true })
-for (const file of ['assets', 'favicon.ico', 'app.js', 'style.css', 'pricing.js'])
+for (const file of ['assets', 'favicon.ico', 'favicon.svg', 'app.js', 'style.css', 'pricing.js'])
   cpSync('dist/' + file, root + file, { recursive: true })
 for (const file of readdirSync('dist').filter((f) => f.endsWith('.html'))) {
   const html = readFileSync('dist/' + file, 'utf8')
-    .replaceAll('href="/', 'href="index.html')
+    .replace(/href="\/(?=#|")/g, 'href="index.html')
+    .replace(/(href|src)="\//g, '$1="')
     .replaceAll('https://lash-masterskaya-v6.adaptableartichoke128.chatgpt.site/', 'salon/index.html')
     .replace(
       '<link rel="canonical"',

@@ -6,7 +6,7 @@ import { projects, workspace } from './content.js'
 import { icons, origin, structured } from './metadata.js'
 import { preview, arrow } from './folders.js'
 const logo =
-  '<a class="logo" href="/" aria-label="KodBilalWeb — главная"><img src="assets/icon.svg" width="36" height="36" alt="">Kod<span class="serif">Bilal</span>Web</a>'
+  '<a class="logo" href="/" aria-label="KodBilalWeb — главная"><svg viewBox="0 0 70 66" aria-hidden="true" fill="currentColor"><path d="M1 2H18V64H1ZM22 28 45 2H67L39 32 68 64H45L22 38Z"/></svg>KodBilalWeb</a>'
 const nav = [
   ['works', 'Портфолио'],
   ['services', 'Услуги'],
@@ -21,6 +21,7 @@ const links = (mobile) =>
         ['spheres', 'Решения по отраслям'],
         nav[2],
         ['process', 'Этапы'],
+        ['workspace', 'Workspace'],
         nav[3],
         ['faq', 'Вопросы'],
         nav[4],
@@ -36,27 +37,29 @@ const urls = []
 function page(file, title, description, html) {
   const home = file === 'index.html'
   const url = origin + '/' + (home ? '' : file)
-  urls.push(url)
-  write(
-    file,
-    `<!doctype html>
+  const missing = file === '404.html'
+  if (!missing) urls.push(url)
+  const markup = `<!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title><meta name="description" content="${description}">
-<link rel="canonical" href="${url}"><meta name="theme-color" content="#f8f8f3">
+${missing ? '<meta name="robots" content="noindex,follow">' : `<link rel="canonical" href="${url}">`}<meta name="theme-color" content="#f7f7f2">
 ${icons}
 <meta property="og:url" content="${url}"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="KodBilalWeb"><meta property="og:type" content="website">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
 <meta property="og:image" content="${origin}/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="KodBilalWeb — сайты и приложения для бизнеса">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${origin}/assets/share.jpg"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}">
 <link rel="preload" href="assets/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-${home ? '<link rel="preload" href="assets/grain.webp" as="image" fetchpriority="high">' : ''}
+<link rel="preload" href="assets/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+${home ? `<link rel="preload" href="assets/cormorant-garamond-cyrillic-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/cormorant-garamond-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>` : ''}
+<link rel="modulepreload" href="pricing.js">
 <link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
-<script type="application/ld+json">${structured(file, title, description, projects)}</script>
+${missing ? '' : `<script type="application/ld+json">${structured(file, title, description, projects)}</script>`}
 </head><body id="top"><a href="#main" class="skip">К содержанию</a>
 <header class="header" id="header"><div class="container header__inner">${logo}
 <nav class="nav" aria-label="Основная навигация">${links(false)}</nav>
-<a class="btn btn--primary btn--sm header__cta" href="/#order-section">Обсудить проект ${arrow}</a>
+<a class="btn btn--primary btn--sm header__cta" href="https://t.me/obscurantizm1" target="_blank" rel="noopener">Написать в Telegram ${arrow}</a>
 <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><span></span></button></div></header>
 <nav class="mobile-menu" aria-label="Мобильное меню" id="mobile-menu" inert>${links(true)}<a class="btn btn--primary" href="/#order-section">Оставить заявку ${arrow}</a><a class="btn btn--primary" href="https://t.me/obscurantizm1" target="_blank" rel="noopener">Написать в Telegram ↗</a></nav>
 <main id="main">${html}</main>
@@ -68,13 +71,14 @@ ${home ? help : ''}
 <div id="messages" role="log"></div><p role="status" id="chatStatus"></p>
 <form id="chat"><label>Вопрос о проекте<textarea maxlength="900" required rows="3" placeholder="Например, как принимать заказы из каталога?"></textarea></label>
 <div class="actions"><button disabled>Спросить</button><button type="button" class="secondary" id="transfer" hidden>В заявку</button></div></form><a class="link" href="/#order-section">Связаться с командой ↗</a></dialog>
-</body></html>\n`,
-  )
+</body></html>\n`
+  // 404 may be served for any nested URL. Root file references without a base element.
+  write(file, missing ? markup.replace(/(src|href)="(?![a-z]+:|#|\/)/g, '$1="/') : markup)
 }
-function cover(p) {
+function cover(p, eager = false) {
   return p.id === 'workspace'
-    ? '<div class="product"><div>Kod<span class="serif">Bilal</span>Web<br>Workspace</div></div>'
-    : preview(p)
+    ? `<div class="product"><img ${eager ? '' : 'loading="lazy"'} src="assets/workspace.webp" width="1280" height="840" alt="Публичный экран входа KodBilalWeb Workspace"></div>`
+    : preview(p, eager)
 }
 const tags = {
   lash: ['Каталог и прайс', 'Выбор мастера', 'Запись в YCLIENTS', 'Букет в 3D'],
@@ -83,7 +87,26 @@ const tags = {
   smena: ['Варианты цвета в 3D', 'Избранное', 'Корзина и доставка', 'Запись на примерку'],
   bereg: ['Подбор жилья', 'Сравнение квартир', '3D-планировки', 'Расчёт ипотеки'],
   legche: ['Прайс', 'Расписание', 'Профили врачей', 'Учебная модель в 3D'],
-  workspace: ['Проекты', 'Назначение ответственных', 'Уведомления', 'Роли сотрудников'],
+  workspace: ['Проекты и задачи', 'Работа с клиентами', 'Отчёты сотрудников', 'Роли сотрудников'],
+}
+const art = {
+  lash: 'Светлый интерьер и живые фотографии работ дополняет объёмный букет. На телефоне запись доступна с первого экрана.',
+  atlas:
+    'Проект дома можно рассмотреть по этажам. Спокойный фон оставляет в центре внимания архитектуру и пропорции здания.',
+  sera: 'Тёплый фон и крупные фотографии блюд задают тон меню. В модуле бронирования сервировка меняется вместе с числом гостей.',
+  smena:
+    'Сетка построена вокруг фотографий одежды. Цвета сумки можно примерить прямо на модели, не покидая страницу.',
+  bereg:
+    'Карточки квартир удобно сравнивать по площади и цене. Объёмная планировка помогает оценить, сколько места займёт мебель.',
+  legche:
+    'Информация о лечении и специалистах собрана рядом с записью. Объёмную модель можно повернуть пальцем на экране телефона.',
+  workspace:
+    'На публичном экране доступна только авторизация. Клиентские базы, задачи и отчёты видят сотрудники с соответствующими правами.',
+}
+function caseArt(p) {
+  if (p.id === 'workspace') return cover(p, true)
+  return `<div class="case-switch" role="group" aria-label="Вид проекта">${['Оба экрана', 'Компьютер', 'Телефон'].map((name, i) => `<button data-view="${i}" aria-pressed="${!i}" aria-controls="case-art">${name}</button>`).join('')}</div>
+  <div id="case-art" data-mode="0">${cover(p, true)}</div>`
 }
 const group = (p) => (p.id === 'lash' ? 'Клиентские' : p.id === 'workspace' ? 'Продукты' : 'Демо')
 function gallery() {
@@ -115,8 +138,8 @@ for (const p of projects)
 ${p.id === 'workspace' ? '' : `<a target="_blank" rel="noopener" class="btn btn--primary btn--sm" href="${p.url}">${p.id === 'lash' ? 'Открыть сайт' : 'Открыть демо'} ${arrow}</a>`}</div>
 <p class="kicker">${p.kind}</p><h1>${p.title}</h1>
 <p class="industry">${p.industry} · ${p.id === 'workspace' ? 'Node.js, Express, PostgreSQL' : p.id === 'lash' ? 'React, TypeScript, Three.js' : 'HTML, CSS, JavaScript, Canvas'}</p>
-${cover(p)}
-<div class="case-info"><div><h2>Задача</h2><p>${p.goal}</p></div><div><h2>Решение</h2><p>${p.result}</p></div></div>
+${caseArt(p)}
+<div class="case-info"><div><h2>Задача</h2><p>${p.goal}</p></div><div><h2>Решение</h2><p>${p.result}</p></div><div><h2>Интерфейс</h2><p>${art[p.id]}</p></div></div>
 <ul class="tags">${tags[p.id].map((t) => `<li>${t}</li>`).join('')}</ul>
 ${p.id === 'lash' ? '<p>Проект на согласовании. Внешняя запись через YCLIENTS настоящая. <a class="link" href="https://lash-masterskaya-v6.adaptableartichoke128.chatgpt.site/#reviews" target="_blank" rel="noopener">Отзывы на сайте салона ↗</a></p>' : ''}
 ${p.url.startsWith('demo-') ? `<p>Учебный пример. Данные не отправляются, оплата и запись не выполняются. <a class="link" href="${p.url}#${p.id === 'atlas' ? 'top' : 'view'}" target="_blank" rel="noopener">Посмотреть в 3D ↗</a></p>` : ''}
@@ -134,6 +157,12 @@ page(
 <h2>Внешние сервисы</h2><p>Копирование заявки не отправляет её студии. При самостоятельной отправке в мессенджер действуют правила выбранного сервиса. Вопросы в подключённом ИИ-чате передаются OpenAI для генерации ответа. Не указывайте там персональные или конфиденциальные сведения. История чата хранится в памяти вкладки. Поля заявки автоматически в чат не передаются.</p>
 <h2 id="cookies">Cookie и безопасность</h2><p>Сайт не устанавливает рекламные или аналитические cookie. Для защиты от повторов и перегрузки сервер временно хранит хеши сетевых адресов и заявок, счётчики и время запросов. Содержимое заявок в технические журналы не записывается.</p></article>`,
 )
+page(
+  '404.html',
+  'Страница не найдена | KodBilalWeb',
+  'Вернуться к проектам студии.',
+  `<section class="inner-page container missing"><p class="kicker">Ошибка 404</p><h1>Папка не найдена</h1><p>Возможно, страница переехала или в ссылке опечатка.</p><div class="actions"><a class="btn btn--primary" href="/">На главную</a><a href="/portfolio.html" class="line-link">Портфолио ${arrow}</a></div></section>`,
+)
 write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ' + origin + '/sitemap.xml\n')
 write(
   'sitemap.xml',
@@ -149,6 +178,8 @@ for (const file of [
   ...demos.map((p) => p.url),
   'CNAME',
   'favicon.ico',
+  'favicon.svg',
+  '404.html',
   'style.css',
   'app.js',
   'pricing.js',

@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
- <title>KodBilalWeb</title>
- <rect width="64" height="64" rx="14" fill="#006748"/>
- <path fill="#fffdf5" d="M9 13h8v15l12-15h10L24 31l15 20H28L17 35v16H9z"/>
- <path fill="#cefb65" d="M43 13c14 0 17 13 9 18 10 5 6 20-8 20h-1l-6-8h7c6 0 6-8 0-8h-9l-3-4 3-4h8c6 0 6-7 0-7h-5z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+<title>KodBilalWeb</title>
+<rect width="96" height="96" rx="20" fill="#007854"/>
+<path fill="#fffdf3" d="M17 17H34V79H17ZM38 43 61 17H83L55 47 84 79H61L38 53Z"/>
 </svg>
