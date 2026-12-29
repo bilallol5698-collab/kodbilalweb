@@ -2105,20 +2105,78 @@ progress {
   width: 1.28em;
   height: 1.28em;
 }
+/* The top edge of the drafting sheet extends under the navigation. */
+@media (scripting: enabled) {
+  body:not(.menu-open):has(.workbench) .header:not(.is-scrolled) {
+    background-color: transparent;
+  }
+}
 .workbench {
+  --edge: clamp(11px, 1.45vw, 26px);
+  --cell: 22px;
+  --light: url(assets/daylight.webp);
+  --grid: #1558410d;
   position: relative;
   isolation: isolate;
   overflow: clip;
   display: flow-root;
+  margin-top: calc(-1 * var(--head));
+  padding-top: var(--head);
+  background:
+    linear-gradient(#d5ffdc30 1px, transparent 1px) center / 28px 28px,
+    linear-gradient(90deg, #d5ffdc30 1px, transparent 1px) center / 28px 28px,
+    #074b39;
 }
-.workbench::before {
+.workbench::before,
+.workbench::after,
+.workbench > .container::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: calc(var(--edge) * 0.36) var(--edge) var(--edge);
   pointer-events: none;
   z-index: -1;
-  background: url(assets/grain.webp);
-  opacity: 0.019;
+}
+.workbench::before,
+.workbench::after {
+  box-shadow: 1px 3px 7px #031f1670;
+}
+.workbench::before {
+  z-index: -3;
+  transform: translate(0.34%, 0.62%) rotate(0.52deg);
+  background: #d8d1b3;
+}
+.workbench::after {
+  z-index: -2;
+  background:
+    radial-gradient(#16492b2b 0.75px, transparent 1.23px) center / var(--cell) var(--cell),
+    linear-gradient(var(--grid) 1px, transparent 1px) center / calc(4 * var(--cell))
+      calc(4 * var(--cell)),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) center / calc(4 * var(--cell))
+      calc(4 * var(--cell)),
+    url(assets/grain.webp),
+    var(--sheet, #fff8e9);
+  background-blend-mode: normal, normal, normal, soft-light;
+  transition: background-color var(--wash);
+}
+.workbench > .container::before {
+  background: var(--light) center / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workbench > .container::before {
+    animation: daylight 4.8s ease-in-out;
+  }
+  @keyframes daylight {
+    0% {
+      transform: scale(1.055) rotate(0.65deg);
+    }
+    52% {
+      transform: scale(1.014) rotate(-0.2deg);
+    }
+    72% {
+      transform: scale(1.024);
+    }
+  }
 }
 .opening {
   display: grid;
@@ -3224,8 +3282,10 @@ a:focus-visible {
   .shelf-nav {
     padding-inline: 6px;
   }
-  .workbench:before {
-    display: none;
+  .workbench {
+    --edge: clamp(5px, 1.55vw, 10px);
+    --cell: 18px;
+    --light: url(assets/daylight-portrait.webp);
   }
   .studio-info .member {
     grid-template-columns: 30% auto;
@@ -3310,6 +3370,9 @@ body[data-chapter] {
   --wash: 540ms cubic-bezier(0.35, 0, 0.18, 1);
   background-color: var(--chrome);
 }
+body[data-chapter='home'] {
+  --sheet: #fff8e9;
+}
 body[data-chapter='works'] {
   --sheet: #bdebd4;
 }
@@ -3340,9 +3403,17 @@ body[data-chapter] :is(main, .footer, .header) {
 }
 body[data-chapter] :is(#services, #workspace) {
   background-color: transparent;
+  background-image: radial-gradient(#15443221 0.85px, transparent 1.2px);
+  background-size: 21px 21px;
+  background-position: center;
 }
 body[data-chapter] :is(#price, #process) {
   background-color: var(--night);
+  background-image:
+    linear-gradient(#d5ffdc0a 1px, transparent 1px),
+    linear-gradient(90deg, #d5ffdc0a 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: center top;
   color: #fffef7;
   border-color: #ffffff3d;
 }
