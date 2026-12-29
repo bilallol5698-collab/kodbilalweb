@@ -45,7 +45,7 @@ window.addEventListener('pageshow', (e) => {
 })
 window.addEventListener('scroll', onScroll, { passive: true })
 
-// Follow the section at the reading line, even after anchor jumps and reflow.
+// Track navigation only. Scrolling never repaints the page with a different theme.
 function followChapters() {
   const sections = all('main > section, #contacts')
   const desktop = all('.nav a')
@@ -55,7 +55,6 @@ function followChapters() {
     workspace: 'about',
     'order-section': 'contacts',
   }
-  const theme = $('meta[name="theme-color"]')
   function mark(links, id) {
     for (const link of links) {
       if (link.hash === '#' + id) link.setAttribute('aria-current', 'location')
@@ -68,8 +67,6 @@ function followChapters() {
     document.body.dataset.chapter = id
     mark(desktop, groups[id] || id)
     mark(mobile, id)
-    const color = getComputedStyle(header).getPropertyValue('--chrome').trim()
-    if (theme && color) theme.content = color
   }
   let observer
   let height = 0

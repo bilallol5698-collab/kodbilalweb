@@ -1,7 +1,7 @@
 import { rules, types, deadlines } from '../pricing.js'
 const options = (list) => list.map((x) => '<option>' + x + '</option>').join('')
 export const calculator = `
-<section id="price" class="band green"><div class="wrap split">
+<section id="price" class="band"><div class="wrap split">
 <div class="intro reveal"><div class="section-head"><span class="section-head__label">Стоимость</span><h2>Сколько стоит <em>проект?</em></h2></div>
 <p>Разработка сайта от 10 000 ₽. Калькулятор даёт ориентир для планирования бюджета. Финальную смету согласуем после обсуждения.</p>
 <p class="fine">Оценка предварительная. Желаемый срок не меняет диапазон. Домен, хостинг, регулярное сопровождение и внешние подписки обсуждаются отдельно.</p></div>

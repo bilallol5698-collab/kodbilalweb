@@ -43,7 +43,7 @@ function page(file, title, description, html) {
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title><meta name="description" content="${description}">
-${missing ? '<meta name="robots" content="noindex,follow">' : `<link rel="canonical" href="${url}">`}<meta name="theme-color" content="#f7f7f2">
+${missing ? '<meta name="robots" content="noindex,follow">' : `<link rel="canonical" href="${url}">`}<meta name="theme-color" content="${home ? '#fbf7ed' : '#f7f7f2'}">
 ${icons}
 <meta property="og:url" content="${url}"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="KodBilalWeb"><meta property="og:type" content="website">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
@@ -56,7 +56,7 @@ ${home ? `<link rel="preload" href="assets/cormorant-garamond-cyrillic-wght-ital
 <link rel="modulepreload" href="pricing.js">
 <link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
 ${missing ? '' : `<script type="application/ld+json">${structured(file, title, description, projects)}</script>`}
-</head><body id="top"><a href="#main" class="skip">К содержанию</a>
+</head><body id="top"${home ? ' class="studio-home"' : ''}><a href="#main" class="skip">К содержанию</a>
 <header class="header" id="header"><div class="container header__inner">${logo}
 <nav class="nav" aria-label="Основная навигация">${links(false)}</nav>
 <a class="btn btn--primary btn--sm header__cta" href="https://t.me/obscurantizm1" target="_blank" rel="noopener">Написать в Telegram ${arrow}</a>

@@ -582,15 +582,7 @@ ol {
 [hidden] {
   display: none !important;
 }
-.green {
-  background: #064334;
-  color: white;
-}
-.green small,
-.green p {
-  color: #dbebe1;
-}
-.green .fine {
+#price .fine {
   max-width: 48ch;
 }
 .surface {
@@ -1314,7 +1306,6 @@ dialog {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-.service-room,
 .footer {
   background: #f0f0ea;
 }
@@ -1449,14 +1440,6 @@ dialog {
 .footer__cta {
   grid-template-columns: 0.86fr 1.14fr;
   gap: clamp(35px, 6vw, 92px);
-}
-.green .intro p,
-.green .section-head__label {
-  color: #ebf3ee;
-}
-.green h2 em,
-.green .section-head__label b {
-  color: var(--lime);
 }
 .intro .fine,
 .fine,
@@ -2107,7 +2090,7 @@ progress {
 }
 /* The top edge of the drafting sheet extends under the navigation. */
 @media (scripting: enabled) {
-  body:not(.menu-open):has(.workbench) .header:not(.is-scrolled) {
+  .studio-home:not(.menu-open) .header:not(.is-scrolled) {
     background-color: transparent;
   }
 }
@@ -2154,9 +2137,8 @@ progress {
     linear-gradient(90deg, var(--grid) 1px, transparent 1px) center / calc(4 * var(--cell))
       calc(4 * var(--cell)),
     url(assets/grain.webp),
-    var(--sheet, #fff8e9);
+    #fff8e9;
   background-blend-mode: normal, normal, normal, soft-light;
-  transition: background-color var(--wash);
 }
 .workbench > .container::before {
   background: var(--light) center / 100% 100% no-repeat;
@@ -2844,9 +2826,6 @@ progress {
 :is(.bars, .shot__bar).offstage i {
   animation-play-state: paused;
 }
-.studio-system {
-  background: #e5eee7;
-}
 .studio-system > .container {
   display: grid;
   grid-template-columns: 1fr 1.28fr;
@@ -3042,10 +3021,24 @@ progress {
   border-color: var(--accent);
 }
 #price .surface {
-  border-radius: 8px;
+  position: relative;
+  border-top: 7px solid var(--accent);
+  border-radius: 0 9px 9px 9px;
   box-shadow:
-    0 7px 0 -2px #e4e6d9,
-    0 13px 0 -5px #bfc6b7;
+    0 6px 0 -2px #f4f0e2,
+    0 13px 0 -4px var(--accent),
+    0 20px 25px -16px #132f2352;
+}
+#price .surface::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 30%;
+  height: 22px;
+  border-radius: 8px 0 0;
+  clip-path: polygon(0 0, calc(100% - 17px) 0, 100% 100%, 0 100%);
+  background: var(--accent);
 }
 .studio-info .member {
   display: grid;
@@ -3238,9 +3231,6 @@ progress {
 #works .section-top a {
   min-height: 44px;
 }
-#services {
-  background: #f4f1e7;
-}
 #services .is-open .faq__q {
   color: var(--ink);
 }
@@ -3258,10 +3248,9 @@ a:focus-visible {
   outline: 3px solid #006647;
   outline-offset: 3px;
 }
-.green .surface :focus-visible {
+#price .surface :focus-visible {
   outline-offset: 2px;
 }
-.green .intro :focus-visible,
 .directory .dismiss:focus-visible {
   outline-offset: 0;
 }
@@ -3361,102 +3350,66 @@ a:focus-visible {
   }
 }
 
-/* The desk changes colour with the file being read. The dark spread has its
-   own surface so that text never crosses a mid-grey background. */
-body[data-chapter] {
-  --sheet: var(--bg);
-  --night: #064334;
-  --chrome: var(--sheet);
-  --wash: 540ms cubic-bezier(0.35, 0, 0.18, 1);
-  background-color: var(--chrome);
+/* Share a warm paper base across the page, the sticky header and the menu.
+   Tints are printed on the sections. Both ends meet their neighbours at the
+   same colour, even when content expands or navigation skips a section. */
+.studio-home {
+  --bg: #fbf7ed;
+  --sage: #e1ebe0;
 }
-body[data-chapter='home'] {
-  --sheet: #fff8e9;
-}
-body[data-chapter='works'] {
-  --sheet: #bdebd4;
-}
-body[data-chapter='services'] {
-  --sheet: #ffe599;
-}
-body:is([data-chapter='spheres'], [data-chapter='price']) {
-  --sheet: #ffdec6;
-}
-body:is([data-chapter='process'], [data-chapter='about']) {
-  --sheet: #c5dcfa;
-  --night: #192323;
-}
-body[data-chapter='workspace'] {
-  --sheet: #b8e4de;
-}
-body[data-chapter='faq'] {
-  --sheet: #f9edd8;
-}
-body:is([data-chapter='order-section'], [data-chapter='contacts']) {
-  --sheet: #c9efbc;
-}
-body:is([data-chapter='price'], [data-chapter='process']) {
-  --chrome: var(--night);
-}
-body[data-chapter] :is(main, .footer, .header) {
-  background-color: var(--sheet);
-}
-body[data-chapter] :is(#services, #workspace) {
-  background-color: transparent;
-  background-image: radial-gradient(#15443221 0.85px, transparent 1.2px);
-  background-size: 21px 21px;
-  background-position: center;
-}
-body[data-chapter] :is(#price, #process) {
-  background-color: var(--night);
-  background-image:
-    linear-gradient(#d5ffdc0a 1px, transparent 1px),
-    linear-gradient(90deg, #d5ffdc0a 1px, transparent 1px);
-  background-size: 44px 44px;
-  background-position: center top;
-  color: #fffef7;
-  border-color: #ffffff3d;
-}
-body[data-chapter] #process {
-  --accent: #ffdc84;
-  --ink-2: #d7e6df;
-  --rule: #ffffff47;
-}
-body[data-chapter] .step__note {
-  color: #192323;
-}
-body[data-chapter] :is(main, .footer, #price, #process) {
-  transition: background-color var(--wash);
-}
-body[data-chapter] .header {
+.studio-home .header {
   transition:
-    background-color var(--wash),
+    background-color 240ms ease-out,
     box-shadow 0.3s;
 }
-body[data-chapter] .mobile-menu {
-  background-color: var(--chrome);
+.studio-home .footer {
+  background: var(--bg);
 }
-body[data-chapter]
-  :where(.header, .mobile-menu, .footer, main > section:not(.green, #process, .workbench)) {
+.studio-home :where(.header, .mobile-menu, .footer, main > section:not(.workbench)) {
   --accent: #005940;
   --green: var(--accent);
-  --rule: #122e2145;
+  --rule: #122e2138;
   --ink-3: #344b40;
 }
-body[data-chapter] .archive-list button[aria-pressed='true'] svg {
-  background: #005940;
+#services,
+#workspace {
+  background:
+    radial-gradient(#15443215 0.8px, transparent 1.2px) center / 21px 21px,
+    linear-gradient(var(--bg), var(--tint) 35% 65%, var(--bg));
+}
+#services {
+  --tint: #f6edd9;
+}
+#workspace {
+  --tint: var(--sage);
+}
+#price,
+#process {
+  --grid: #12583e0a;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--direction), var(--bg), var(--sage) 70%);
+  background-size:
+    44px 44px,
+    44px 44px,
+    100% 100%;
+}
+#price {
+  --direction: to bottom;
+  background-position: center bottom;
+}
+#process {
+  --direction: to top;
+  background-position: center top;
+}
+.studio-home .archive-list button[aria-pressed='true'] svg {
+  background: var(--accent);
   color: #fff;
-  box-shadow: 0 0 0 6px #005940;
+  box-shadow: 0 0 0 6px var(--accent);
 }
-body[data-chapter] #services .kicker {
-  --tab: #ffc43c;
-}
-body[data-chapter] #about .section-head__label {
-  --tab: #16477b;
-  color: white;
-}
-body[data-chapter] #order :is(select, input, textarea) {
-  border-color: #526a57;
+.studio-home :is(#order, #calc) :is(select, input, textarea) {
+  border-color: #6b796e;
 }
 .nav a[aria-current],
 .mobile-menu a[aria-current]:not(.btn) {
@@ -3464,39 +3417,4 @@ body[data-chapter] #order :is(select, input, textarea) {
 }
 .nav a[aria-current]:after {
   transform: scaleX(1);
-}
-body:is([data-chapter='price'], [data-chapter='process']) :is(.header, .mobile-menu) {
-  --accent: #ffdc84;
-  --ink: #fffef7;
-  --line: #ffffff47;
-  color: var(--ink);
-}
-body[data-chapter] .header::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--night);
-  transition: background-color var(--wash);
-  visibility: hidden;
-}
-body:is([data-chapter='price'], [data-chapter='process']) .header::before {
-  visibility: visible;
-}
-body[data-chapter] :is(.header, .mobile-menu) .btn {
-  transition-property: transform, box-shadow;
-}
-body:is([data-chapter='price'], [data-chapter='process']) .burger {
-  background-color: transparent;
-}
-body:is([data-chapter='price'], [data-chapter='process']) :is(.header, .mobile-menu) .btn {
-  background: var(--accent);
-  color: #14251f;
-}
-body:is([data-chapter='price'], [data-chapter='process']) :is(.header, .mobile-menu) :focus-visible {
-  outline-color: var(--accent);
-}
-body:is([data-chapter='price'], [data-chapter='process']) .kb-fab {
-  background: #ffdc84;
-  color: #14251f;
 }

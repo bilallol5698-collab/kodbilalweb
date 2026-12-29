@@ -92,19 +92,40 @@ try {
       .evaluate((e) => getComputedStyle(e).animationName),
     'none',
   )
-  const theme = () => p.getAttribute('meta[name=theme-color]', 'content')
-  const paper = await theme()
-  const palette = new Set([paper])
-  for (const id of ['works', 'services', 'price', 'process', 'about', 'workspace', 'order-section']) {
+  // The navigation marker follows the section. Surface and browser colours stay stable.
+  const surfaces = () =>
+    p.evaluate(() => ({
+      theme: document.querySelector('meta[name=theme-color]').getAttribute('content'),
+      paper: getComputedStyle(document.body).backgroundColor,
+      menu: getComputedStyle(document.getElementById('mobile-menu')).backgroundColor,
+      ink: getComputedStyle(document.getElementById('header')).color,
+    }))
+  const paper = await surfaces()
+  for (const id of [
+    'works',
+    'services',
+    'spheres',
+    'price',
+    'process',
+    'about',
+    'workspace',
+    'faq',
+    'order-section',
+    'process',
+    'services',
+  ]) {
     await p.locator('#' + id).evaluate((section) => section.scrollIntoView())
     await p.waitForSelector('body[data-chapter="' + id + '"]')
-    palette.add(await theme())
+    assert.deepEqual(await surfaces(), paper)
+    assert.equal(
+      await p.locator('header').evaluate((el) => getComputedStyle(el).backgroundColor),
+      paper.paper,
+    )
   }
-  assert.equal(palette.size, 8)
   assert.equal(await p.locator('main').evaluate((el) => getComputedStyle(el).transitionDuration), '0s')
   await p.evaluate(() => window.scrollTo(0, 0))
   await p.waitForSelector('body[data-chapter="home"]')
-  assert.equal(await theme(), paper)
+  assert.deepEqual(await surfaces(), paper)
   await p.click('[data-file="offers"]')
   await p.click('.offers')
   assert.ok(await p.isVisible('#capabilities'))
