@@ -691,9 +691,10 @@ async function orders() {
       order.reset()
       detach()
       manual.hidden = true
+      const number = /^[1-9]\d*$/.test(result.id) ? ' №' + result.id : ''
       feedback.textContent =
         orderOrigin || state.telegram
-          ? 'Заявка отправлена Билалу. Он свяжется с вами по указанному контакту. Номер — ' + result.id
+          ? 'Заявка' + number + ' отправлена Билалу. Он свяжется с вами по указанному контакту.'
           : (preview
               ? 'Тестовая заявка принята локально. В студию не отправлена. Номер — '
               : 'Заявка принята. Номер — ') + result.id
