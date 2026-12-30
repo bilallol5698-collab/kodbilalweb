@@ -539,7 +539,11 @@ function detach() {
   $('#attachment').hidden = true
 }
 const localApi = document.querySelector('meta[name=kbw-api]')
-const orderOrigin = localApi ? '' : $('meta[name=kbw-order-origin]')?.content || ''
+// Never forward data from local previews or mirrors to the production bot.
+const orderOrigin =
+  localApi || location.origin !== 'https://kodbilalweb.ru'
+    ? ''
+    : $('meta[name=kbw-order-origin]')?.content || ''
 async function request(path, data) {
   const r = await fetch(orderOrigin + '/api/' + path, {
     redirect: 'error',
@@ -648,17 +652,16 @@ async function orders() {
             : 'Заявка принята. Номер — ') + result.id
     } catch (err) {
       feedback.textContent =
-        'Отправка не подтверждена. ' +
+        'Отправка не подтверждена. Данные остались в форме. ' +
         (err.name === 'TimeoutError' ? 'Время ожидания истекло.' : err.message)
     } finally {
       for (const f of fields) f.disabled = false
     }
   }
-  $('#availability').textContent = 'Проверяем подключение…'
+  $('#availability').textContent = 'Проверяем подключение… Пока можно скопировать заявку.'
   const state = await status
-  const ready = state.orders === true
+  const ready = state.orders === true && (!orderOrigin || state.telegram === true)
   const preview = state.preview === true
-  if (state.telegram) submit.textContent = 'Отправить заявку ↗'
   if (preview) submit.textContent = 'Проверить отправку ↗'
   submit.disabled = !ready
   submit.hidden = !ready

@@ -6,7 +6,7 @@ import { projects, workspace } from './content.js'
 import { icons, origin, structured } from './metadata.js'
 import { preview, arrow } from './folders.js'
 // Optional public HTTPS origin of a separate order server for GitHub Pages.
-const apiOrigin = process.env.PUBLIC_ORDER_ORIGIN || ''
+const apiOrigin = process.env.PUBLIC_ORDER_ORIGIN ?? 'https://kodbilalweb-orders.onrender.com'
 if (apiOrigin && (!apiOrigin.startsWith('https://') || new URL(apiOrigin).origin !== apiOrigin))
   throw Error('Expected an HTTPS origin without a trailing slash')
 const logo =
