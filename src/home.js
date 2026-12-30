@@ -50,7 +50,7 @@ export const homePage =
   directories
 export const socials = partial('socials')
 export const help = `<button class="kb-fab" type="button" aria-expanded="false" aria-controls="helper" aria-label="Задать вопрос"><i aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a9 9 0 0 1-12.8 8.2L3 21l1.5-5A9 9 0 1 1 21 11.5Z"/><path d="M7.5 11.5h1.7m2 0h1.7m2 0h1.7"/></svg></i><span>Задать вопрос</span></button>
-<aside id="helper" class="kb-chat" role="dialog" aria-label="Консультант" inert>
+<aside id="helper" class="kb-chat ym-hide-content ym-disable-keys" role="dialog" aria-label="Консультант" inert>
 <div class="kb-h"><span class="av">K</span><span><b>Консультант</b><small>Справка по частым вопросам</small></span><button aria-label="Закрыть справку">×</button></div>
 <div class="kb-ms" role="log"><div class="kb-m bot">Здравствуйте! Выберите вопрос о работе студии или откройте ИИ-консультанта.</div></div>
 <div class="kb-q"><button data-chat>ИИ-консультант ↗</button></div></aside>`

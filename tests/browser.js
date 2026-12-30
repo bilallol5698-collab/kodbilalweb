@@ -1,3 +1,4 @@
+import { testMetrika } from './metrika.js'
 import { testDemos } from './demos.js'
 import { chromium } from 'playwright'
 import { DatabaseSync } from 'node:sqlite'
@@ -276,6 +277,8 @@ try {
   await shot('helper')
   await p.emulateMedia({ reducedMotion: 'reduce' })
   await testDemos(p, env.APP_ORIGIN)
+  await testMetrika(b)
+  console.log("OK: Metrika consent, masking, reload and withdrawal")
   assert.deepEqual(errors, [])
   console.log(
     'OK: menu, FAQ, folder, sectors, filters, calculator, chat transfer, validation and receipt, no console errors',
