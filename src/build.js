@@ -41,6 +41,11 @@ const urls = []
 function page(file, title, description, html) {
   const home = file === 'index.html'
   const url = origin + '/' + (home ? '' : file)
+  const cardTitle = home ? 'KodBilalWeb — разработка сайтов для бизнеса' : title
+  const cardDescription = home
+    ? 'Современные сайты под ключ, Telegram-боты и цифровые решения для бизнеса. Разработка от 10 000 ₽.'
+    : description
+  const cardImage = origin + (home ? '/assets/kodbilalweb-og-v4.jpg' : '/assets/share.jpg')
   const missing = file === '404.html'
   if (!missing) urls.push(url)
   const markup = `<!doctype html>
@@ -50,9 +55,9 @@ function page(file, title, description, html) {
 ${missing ? '<meta name="robots" content="noindex,follow">' : `<link rel="canonical" href="${url}">`}<meta name="theme-color" content="${home ? '#fbf7ed' : '#f7f7f2'}">
 ${icons}
 <meta property="og:url" content="${url}"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="KodBilalWeb"><meta property="og:type" content="website">
-<meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
-<meta property="og:image" content="${origin}/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="KodBilalWeb — сайты и приложения для бизнеса">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${origin}/assets/share.jpg"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}">
+<meta property="og:title" content="${cardTitle}"><meta property="og:description" content="${cardDescription}">
+<meta property="og:image" content="${cardImage}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${home ? cardTitle : 'KodBilalWeb — сайты и приложения для бизнеса'}">${home ? '<meta property="og:image:type" content="image/jpeg">' : ''}
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${cardImage}"><meta name="twitter:title" content="${cardTitle}"><meta name="twitter:description" content="${cardDescription}">
 <link rel="preload" href="assets/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 ${

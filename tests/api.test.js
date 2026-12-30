@@ -157,7 +157,32 @@ test('indexed pages have matching canonical, social image, schema and sitemap', 
     assert.equal(res.status, 200)
     const html = await res.text()
     assert.ok(html.includes('rel="canonical" href="' + url + '"'))
-    assert.ok(html.includes('property="og:image" content="' + site + '/assets/share.jpg"'))
+    const imagePath = url === site + '/' ? '/assets/kodbilalweb-og-v4.jpg' : '/assets/share.jpg'
+    assert.ok(html.includes('property="og:image" content="' + site + imagePath + '"'))
+    if (url === site + '/') {
+      const expected = {
+        title: 'KodBilalWeb — разработка сайтов для бизнеса',
+        description:
+          'Современные сайты под ключ, Telegram-боты и цифровые решения для бизнеса. Разработка от 10 000 ₽.',
+        image: site + imagePath,
+      }
+      for (const [key, value] of Object.entries(expected)) {
+        for (const prefix of ['og', 'twitter']) {
+          const values = Array.from(
+            html.matchAll(new RegExp(`"${prefix}:${key}" content="([^"]*)"`, 'g')),
+            (m) => m[1],
+          )
+          assert.deepEqual(values, [value])
+        }
+      }
+      assert.ok(html.includes('property="og:url" content="' + url + '"'))
+      assert.match(html, /property="og:image:width" content="1200"/)
+      assert.match(html, /property="og:image:height" content="630"/)
+      const image = await get(imagePath)
+      assert.equal(image.status, 200)
+      assert.equal(image.headers.get('content-type'), 'image/jpeg')
+      assert.equal(Buffer.from(await image.arrayBuffer()).readUInt16BE(), 0xffd8)
+    }
     assert.match(html, /<meta name="description" content="[^"]+"/)
     assert.doesNotMatch(html, /noindex/)
     titles.add(html.match(/<title>(.+?)<\/title>/)[1])
