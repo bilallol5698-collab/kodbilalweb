@@ -183,6 +183,7 @@ rmSync(new URL('../dist/', import.meta.url), { recursive: true, force: true })
 mkdirSync('dist', { recursive: true })
 for (const file of [
   'assets',
+  'salon',
   ...demos.map((p) => p.url),
   'CNAME',
   'favicon.ico',
