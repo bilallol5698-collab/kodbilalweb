@@ -1,0 +1,32 @@
+<section id="reviews" class="container section split" aria-labelledby="reviews-title">
+  <div class="section-head">
+    <span class="section-head__label">Обратная связь</span>
+    <h2 id="reviews-title">Отзывы <em>клиентов</em></h2>
+    <button class="btn btn--primary" id="write-review" type="button" aria-haspopup="dialog">Оставить отзыв ↗</button>
+  </div>
+  <div class="review-paper">
+    <div id="review-print" aria-live="polite" aria-atomic="true">
+      <p>Работали с нами? Поделитесь впечатлениями от проекта.</p>
+    </div>
+    <div class="review-pages" hidden>
+      <button type="button" aria-label="Предыдущий отзыв">←</button>
+      <span></span>
+      <button type="button" aria-label="Следующий отзыв">→</button>
+    </div>
+    <p id="review-network" class="fine" role="status"></p>
+  </div>
+  <dialog id="review-dialog" class="ym-hide-content ym-disable-keys" aria-labelledby="review-title">
+    <button type="button" class="review-dismiss" aria-label="Закрыть окно отзыва">×</button>
+    <h2 id="review-title">Оставить отзыв</h2>
+    <form id="review-form" class="ym-disable-submit" method="dialog">
+      <label>Имя или псевдоним<input name="author" required minlength="2" maxlength="50" autocomplete="nickname" placeholder="Как вас подписать?"></label>
+      <div role="group" aria-labelledby="review-rating"><span id="review-rating">Ваша оценка</span><div class="review-stars"></div></div>
+      <label>Отзыв<textarea name="reviewBody" rows="4" required minlength="15" maxlength="1000" placeholder="Что мы делали для вас? Что вам запомнилось?"></textarea></label>
+      <p class="fine">От 15 до 1 000 символов. Без ссылок и контактных данных.</p>
+      <label hidden>Не заполняйте<input name="reviewFax" tabindex="-1" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" name="reviewConsent" required><span>Разрешаю <a href="privacy.html#reviews-policy" target="_blank" rel="noopener">обработку и публикацию</a> имени, оценки и текста на сайте.</span></label>
+      <button type="submit" class="btn btn--primary">Отправить на проверку</button>
+    </form>
+    <p id="review-message" role="status"></p>
+  </dialog>
+</section>

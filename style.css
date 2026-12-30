@@ -3517,3 +3517,74 @@ a:focus-visible {
     padding-inline: 6px;
   }
 }
+
+/* Reviews — a sheet from the studio's project folder. */
+#reviews {
+  align-items: center;
+  scroll-margin-top: var(--head);
+}
+#reviews h2 {max-width: 10ch}
+#write-review { margin-top: 26px }
+.review-paper {
+  position:relative;
+  margin: 12px 5px;
+  padding: clamp(24px, 4vw, 56px);
+  background: var(--surface);
+  border:1px solid #dcd7cb;
+  box-shadow:0 12px 24px -16px #473c2940;
+  isolation:isolate;
+}
+.review-paper::before{
+  content:'';
+  position:absolute;
+  inset:5px -5px -7px 4px;
+  transform:rotate(1deg);
+  border-bottom: 5px solid #e6dcbf;
+  border-right: 4px solid #e6dcbf;
+  pointer-events:none;
+}
+.review-paper::after{
+  content:'';
+  position:absolute;
+  top:-15px;right:9%;
+  width:21px;height:53px;
+  border-radius:15px;
+  transform: rotate(12deg);
+  border:3px solid var(--accent);
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 49%,40% 49%,40% 25%,0 25%);
+}
+#review-print {overflow-wrap:anywhere;line-height:1.55}
+#review-print h3 {font-size:clamp(23px,2.4vw,36px);letter-spacing:-.04em;line-height:1.2}
+#review-print p {margin:14px 0 0;color:var(--ink-2);max-width:42ch}
+#review-print > span {color:var(--green);font:26px/1 system-ui;letter-spacing:3px}
+#review-print blockquote {margin:20px 0;white-space:pre-line;font-size:clamp(18px,1.56vw,24px);letter-spacing:-.015em}
+#review-print footer {display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--rule);padding-top:16px}
+#review-print time {font-size:14px;color:var(--ink-2)}
+.review-pages {display:flex;gap:16px;align-items:center;margin-top:22px;font-variant-numeric:tabular-nums}
+.review-pages button,.review-dismiss {width:46px;height:46px;border:1px solid var(--rule);border-radius:50%;font:24px/1 var(--sans);color:var(--accent)}
+.review-pages button:hover,.review-dismiss:hover {background:var(--accent-tint)}
+#review-network:empty,#review-message:empty {display:none}
+#review-dialog {padding:clamp(18px,4vw,36px);background:var(--bg);color:var(--ink)}
+#review-dialog h2 {font-size:clamp(24px,4vw,36px);margin:0 42px 25px 0}
+.review-dismiss {position:absolute;top:12px;right:12px}
+#review-dialog .fine {margin-top:5px}
+#review-dialog .check {font-size:14px;line-height:1.5;margin:10px 0 18px}
+#review-dialog [role=group] {min-width:0;padding:0;margin:16px 0}
+#review-rating {font:650 15px/1.5 var(--sans);margin-bottom:3px;letter-spacing:normal}
+#review-dialog :is(input[type=text],input:not([type]),textarea) {border-color:#6b796e}
+#review-dialog button[type=submit] {width:100%;padding-inline:10px}
+.review-stars {display:flex;width:fit-content;gap:3px}
+.review-stars label {position:relative;margin:0;cursor:pointer}
+.review-stars input {position:absolute;inset:0;height:100%;width:100%;margin:0;opacity:0;min-height:0;cursor:pointer}
+.review-stars span {display:grid;place-items:center;width:clamp(44px,12vw,50px);height:46px;font:32px/1 system-ui;color:#726f66}
+.review-stars input:focus-visible+span {outline:2px solid var(--accent);outline-offset:1px}
+.review-stars label:has(input:checked) span,.review-stars label:has(~ label input:checked) span {color:var(--accent);background:#d7e8dc}
+#review-message {margin-top:16px;font-weight:650;color:var(--green)}
+@media(max-width:899px){
+  #reviews h2 {max-width:none}
+  #reviews {gap:24px}
+}
+@media(min-width:900px) and (max-width:1130px){
+  .nav {gap:14px}
+  .header__cta {font-size:13px;padding-inline:14px}
+}

@@ -436,7 +436,7 @@ const order = $('#order'),
 let attachment = null
 function calculator() {
   let step = 0
-  const steps = all('fieldset')
+  const steps = all('#calc fieldset')
   const selection = () => {
     const data = new FormData(calc)
     return {
