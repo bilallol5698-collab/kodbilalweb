@@ -73,7 +73,18 @@ async function refresh() {
     if (!loaded || JSON.stringify(items) !== JSON.stringify(result.items)) {
       items = result.items
       index = 0
+      // A late review response can shift a section already reached from the mobile menu.
+      const target = document.activeElement
+      const aligned =
+        target?.id &&
+        location.hash === '#' + target.id &&
+        Boolean(section.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+        Math.abs(
+          target.getBoundingClientRect().top -
+            document.getElementById('header').getBoundingClientRect().bottom,
+        ) <= 2
       show()
+      if (aligned) target.scrollIntoView({ block: 'start', behavior: 'instant' })
       loaded = true
     }
   } catch {

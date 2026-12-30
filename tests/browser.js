@@ -1,3 +1,4 @@
+import { testMobileMenu } from './mobile-menu.js'
 import { testOrderRecovery } from './orders.js'
 import { testMetrika } from './metrika.js'
 import { testDemos } from './demos.js'
@@ -278,6 +279,7 @@ try {
   await shot('helper')
   await p.emulateMedia({ reducedMotion: 'reduce' })
   await testDemos(p, env.APP_ORIGIN)
+  await testMobileMenu(b, env.APP_ORIGIN)
   await testOrderRecovery(b)
   console.log("OK: mobile Telegram form, reconnect, failure and retry")
   await testMetrika(b)

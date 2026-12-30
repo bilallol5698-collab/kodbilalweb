@@ -2041,35 +2041,23 @@ progress {
   backdrop-filter: blur(4px);
 }
 
-/* Defer long sections beyond the first two screens. Retain their measured size on return. */
-#works.section,
-#workspace,
-#services,
-#spheres,
-#price,
-#process,
-#about,
-#faq,
-#order-section {
-  content-visibility: auto;
-  contain-intrinsic-block-size: auto 780px;
-}
-#about,
-#faq {
-  contain-intrinsic-block-size: auto 540px;
-}
-@media (max-width: 760px) {
+/* Mobile anchor positions need the real height of every preceding section. */
+@media (min-width: 900px) {
+  #works.section,
+  #workspace,
   #services,
-  #price {
-    contain-intrinsic-block-size: auto 960px;
-  }
+  #spheres,
+  #price,
   #process,
+  #about,
+  #faq,
   #order-section {
-    contain-intrinsic-block-size: auto 1460px;
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 780px;
   }
   #about,
   #faq {
-    contain-intrinsic-block-size: auto 700px;
+    contain-intrinsic-block-size: auto 540px;
   }
 }
 
@@ -3521,7 +3509,6 @@ a:focus-visible {
 /* Reviews — a sheet from the studio's project folder. */
 #reviews {
   align-items: center;
-  scroll-margin-top: var(--head);
 }
 #reviews h2 {max-width: 10ch}
 #write-review { margin-top: 26px }
