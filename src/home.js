@@ -10,7 +10,9 @@ const processSection = `<section class="section" id="process"><div class="contai
 const about = `<section class="container faq-wrap studio-info" id="about">
 <div class="faq-aside reveal"><div class="section-head"><span class="section-head__label">О студии</span><h2>Команда <span class="serif">KodBilalWeb</span></h2>
 <p>Над проектом вместе работают разработчики и дизайнер. Мы обсуждаем задачу напрямую, показываем прототип и остаёмся на связи после запуска.</p></div>
-<a class="link" href="#workspace">Наш продукт Workspace ↓</a></div>
+<a class="link" href="#workspace">Наш продукт Workspace ↓</a>
+<div class="founder-note"><h3>Обо мне</h3><p>Я Билал Гаджалиев. Основал KodBilalWeb, руковожу командой и сам разрабатываю сайты. Если у вас пока только идея, расскажите, как устроена ваша работа. Вместе определим, что стоит запустить первым.</p>
+<a class="link" href="https://t.me/obscurantizm1" target="_blank" rel="noopener">Написать мне в Telegram ↗</a></div></div>
 <div id="team">${[
   ['Билал', 'Основатель и руководитель KodBilalWeb, веб-разработчик'],
   ['Сеня', 'Веб-разработка и дизайн'],

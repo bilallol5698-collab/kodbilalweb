@@ -229,3 +229,64 @@ test('isolated preview uses a local receipt and disallows indexing', async (t) =
   assert.equal(first.accepted, true)
   assert.deepEqual(await (await get('/api/order', sample)).json(), first)
 })
+
+const bot = {
+  APP_ORIGIN: origin,
+  ORDER_MODE: 'telegram',
+  TELEGRAM_CHAT_ID: '123456',
+  TELEGRAM_BOT_TOKEN: '123456:' + 'x'.repeat(35),
+}
+test('Telegram confirms private delivery, deduplicates and preserves long briefs', async (t) => {
+  const calls = []
+  const req = await run(
+    t,
+    async (url, options) => {
+      calls.push({ url, body: options.body })
+      return Response.json({ ok: true, result: { message_id: 123, chat: { id: 123456 } } })
+    },
+    bot,
+  )
+  const status = await (await req('/api/status')).json()
+  assert.equal(status.telegram, true)
+  assert.ok(!JSON.stringify(status).includes(bot.TELEGRAM_BOT_TOKEN))
+  for (let i = 0; i < 2; i++) assert.equal((await req('/api/order', sample)).status, 200)
+  assert.equal(calls.length, 1)
+  assert.match(calls[0].url, /sendMessage$/)
+  assert.equal(calls[0].body.get('chat_id'), bot.TELEGRAM_CHAT_ID)
+  assert.match(calls[0].body.get('text'), /Тест/)
+  assert.match(calls[0].body.get('text'), /Страниц/)
+  const long = { ...sample, task: 'я'.repeat(3000), notes: 'б'.repeat(1200) }
+  assert.equal((await req('/api/order', long)).status, 200)
+  assert.match(calls[1].url, /sendDocument$/)
+  assert.ok((await calls[1].body.get('document').text()).includes(long.notes))
+})
+test('Telegram fails closed on missing configuration, rejection and wrong recipient', async (t) => {
+  const disabled = await run(t, () => assert.fail(), { APP_ORIGIN: origin, ORDER_MODE: 'telegram' })
+  assert.equal((await disabled('/api/order', sample)).status, 503)
+  for (const data of [
+    { ok: false },
+    { ok: true, result: { message_id: 123, chat: { id: 887 } } },
+    { ok: true },
+  ]) {
+    const req = await run(t, async () => Response.json(data), bot)
+    const result = await req('/api/order', sample)
+    assert.equal(result.status, 502)
+    assert.equal((await result.json()).accepted, undefined)
+  }
+})
+test('separate Telegram API permits only the studio web origin', async (t) => {
+  const server = createApp(bot, new DatabaseSync(':memory:'), () => assert.fail())
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  t.after(() => server.close())
+  const address = server.address()
+  if (typeof address === 'string') throw Error()
+  for (const source of [origin, 'https://unrelated.test']) {
+    const response = await fetch('http://127.0.0.1:' + address.port + '/api/order', {
+      method: 'OPTIONS',
+      headers: { Origin: source, 'Access-Control-Request-Method': 'POST' },
+    })
+    assert.equal(response.headers.get('access-control-allow-origin'), source === origin ? origin : null)
+    if (source === origin) assert.equal(response.status, 204)
+  }
+})

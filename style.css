@@ -3418,3 +3418,39 @@ a:focus-visible {
 .nav a[aria-current]:after {
   transform: scaleX(1);
 }
+
+.founder-note {
+  max-width: 46ch;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+.founder-note h3 {
+  font: italic 500 2rem/1.1 var(--serif);
+  color: var(--accent);
+}
+.founder-note p {
+  margin: 12px 0;
+  line-height: 1.5;
+}
+.studio-hours {
+  border-block: 1px solid var(--rule);
+  padding-block: 16px;
+  margin: 24px 0;
+}
+.studio-hours div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--accent);
+  font-weight: 700;
+}
+.studio-hours time {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.studio-hours p {
+  margin: 6px 0 0;
+}

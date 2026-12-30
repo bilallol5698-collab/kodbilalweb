@@ -1,3 +1,4 @@
+import { telegramDelivery } from './telegram.js'
 import { services, stages } from './content.js'
 import { estimate, validContact, types } from '../pricing.js'
 export function check(ok, status = 400) {
@@ -75,7 +76,9 @@ export function integrations(env, transport = fetch) {
         !new URL(url).username &&
         !new URL(url).password,
     )
-  const orders = Boolean(url && env.WORKSPACE_TOKEN)
+  const telegram = env.ORDER_MODE === 'telegram'
+  const deliver = telegram ? telegramDelivery(env, transport) : null
+  const orders = telegram ? Boolean(deliver) : Boolean(url && env.WORKSPACE_TOKEN)
   const ai = Boolean(
     env.OPENAI_API_KEY &&
     env.OPENAI_MODEL &&
@@ -86,6 +89,10 @@ export function integrations(env, transport = fetch) {
     orders,
     ai,
     async send(id, lead) {
+      if (telegram) {
+        check(deliver, 503)
+        return deliver(id, lead)
+      }
       const response = await post(
         transport,
         url,
