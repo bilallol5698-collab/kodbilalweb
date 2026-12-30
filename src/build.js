@@ -46,6 +46,7 @@ function page(file, title, description, html) {
     ? 'Современные сайты под ключ, Telegram-боты и цифровые решения для бизнеса. Разработка от 10 000 ₽.'
     : description
   const cardImage = origin + (home ? '/assets/kodbilalweb-og-v4.jpg' : '/assets/share.jpg')
+  const consent = home || file === 'privacy.html'
   const missing = file === '404.html'
   if (!missing) urls.push(url)
   const markup = `<!doctype html>
@@ -67,19 +68,21 @@ ${
     : ''
 }
 ${home && apiOrigin ? `<meta name="kbw-order-origin" content="${apiOrigin}">` : ''}<link rel="modulepreload" href="pricing.js">
-<link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+${consent ? '<link rel="preload" as="script" href="assets/metrika.js">' : ''}<link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
 ${missing ? '' : `<script type="application/ld+json">${structured(file, title, description, projects)}</script>`}
 </head><body id="top"${home ? ' class="studio-home"' : ''}><a href="#main" class="skip">К содержанию</a>
-<header class="header" id="header"><div class="container header__inner">${logo}
+${consent ? `<aside hidden id="analytics-choice" aria-label="Настройки аналитики">
+<div class="analytics-content"><p>Разрешить Яндекс Метрике использовать cookie и записывать действия на главной странице через Вебвизор? <a href="privacy.html#cookies">Подробнее</a></p>
+<div><button type="button" data-choice="no">Отказаться</button><button type="button" data-choice="yes">Разрешить</button></div></div></aside><script src="assets/metrika.js"></script>` : ''}<header class="header" id="header"><div class="container header__inner">${logo}
 <nav class="nav" aria-label="Основная навигация">${links(false)}</nav>
 <a class="btn btn--primary btn--sm header__cta" href="https://t.me/obscurantizm1" target="_blank" rel="noopener">Написать в Telegram ${arrow}</a>
 <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><span></span></button></div></header>
 <nav class="mobile-menu" aria-label="Мобильное меню" id="mobile-menu" inert>${links(true)}<a class="btn btn--primary" href="/#order-section">Оставить заявку ${arrow}</a><a class="btn btn--primary" href="https://t.me/obscurantizm1" target="_blank" rel="noopener">Написать в Telegram ↗</a></nav>
 <main id="main">${html}</main>
 <footer class="footer" id="contacts"><div class="container">${home ? socials : ''}
-<div class="footer__bottom">${logo}<a href="#top">Наверх ↑</a><p class="kb-legal"><a href="privacy.html">Политика конфиденциальности</a><a href="privacy.html#cookies">Cookie</a><a href="${workspace}">Workspace ↗</a></p></div></div></footer>
+${consent ? '<button hidden id="analytics-settings" aria-controls="analytics-choice" type="button">Настроить cookie</button>' : ''}<div class="footer__bottom">${logo}<a href="#top">Наверх ↑</a><p class="kb-legal"><a href="privacy.html">Политика конфиденциальности</a><a href="privacy.html#cookies">Cookie</a><a href="${workspace}">Workspace ↗</a></p></div></div></footer>
 ${home ? help : ''}
-<dialog id="assistant" aria-labelledby="consultant"><button class="close" aria-label="Закрыть">×</button><h2 id="consultant">ИИ-консультант</h2>
+<dialog ${home ? 'class="ym-hide-content ym-disable-keys" ' : ''}id="assistant" aria-labelledby="consultant"><button class="close" aria-label="Закрыть">×</button><h2 id="consultant">ИИ-консультант</h2>
 <p class="fine">Сообщения обрабатывает OpenAI. Не вводите личные данные и закрытую информацию. Проверяйте ответы с командой.</p>
 <div id="messages" role="log"></div><p role="status" id="chatStatus"></p>
 <form id="chat"><label>Вопрос о проекте<textarea maxlength="900" required rows="3" placeholder="Например, как принимать заказы из каталога?"></textarea></label>
@@ -168,7 +171,8 @@ page(
 <p>Отмечая поле согласия и отправляя заявку, я разрешаю оператору собирать, записывать, хранить, уточнять, использовать и удалять мои имя, контакт, сведения о бизнесе, сайте, бюджете, сроках, задаче, пожеланиях и приложенном расчёте для связи со мной и подготовки предложения.</p>
 <p>Обработка производится с применением средств автоматизации и без них, в том числе на сервере сайта и в закрытой системе студии уполномоченными участниками команды. Согласие действует до достижения указанной цели или отзыва по контактам выше. Затем данные удаляются, если закон не требует дальнейшего хранения.</p>
 <h2>Внешние сервисы</h2><p>Если форма сообщает об отправке в Telegram, сервер передаёт поля заявки и расчёт через бота в личный чат руководителя студии. Копирование заявки не отправляет её студии. При самостоятельной отправке в мессенджер действуют правила выбранного сервиса. Вопросы в подключённом ИИ-чате передаются OpenAI для генерации ответа. Не указывайте там персональные или конфиденциальные сведения. История чата хранится в памяти вкладки. Поля заявки автоматически в чат не передаются.</p>
-<h2 id="cookies">Cookie и безопасность</h2><p>Сайт не устанавливает рекламные или аналитические cookie. Для защиты от повторов и перегрузки сервер временно хранит хеши сетевых адресов и заявок, счётчики и время запросов. Содержимое заявок в технические журналы не записывается.</p></article>`,
+<h2 id="cookies">Cookie и безопасность</h2><p>На главной странице с вашего разрешения работает Яндекс Метрика (счётчик № 114915410). Cookie помогают оценить посещаемость, а Вебвизор записывает действия на странице, включая клики и прокрутку. Мы используем эти данные, чтобы улучшать сайт. Яндекс получает сведения о посещении, браузере и устройстве. Для форм и чатов включено скрытие содержимого. <a href="https://yandex.ru/legal/confidential/" rel="noopener" target="_blank">Политика Яндекса</a>.</p>
+<p>Выбор хранится в этом браузере до его изменения или очистки данных сайта. Отказ не мешает пользоваться сайтом и отправлять заявки. Изменить решение можно внизу этой страницы или главной в настройках cookie. Отзыв согласия останавливает дальнейший сбор данных.</p><p> Для защиты от повторов и перегрузки сервер временно хранит хеши сетевых адресов и заявок, счётчики и время запросов. Содержимое заявок в технические журналы не записывается.</p></article>`,
 )
 page(
   '404.html',

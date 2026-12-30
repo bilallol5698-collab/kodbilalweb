@@ -6,7 +6,7 @@ export const calculator = `
 <div class="intro reveal"><div class="section-head"><span class="section-head__label">Стоимость</span><h2>Сколько стоит <em>проект?</em></h2></div>
 <p>Разработка сайта от 10 000 ₽. Калькулятор даёт ориентир для планирования бюджета. Финальную смету согласуем после обсуждения.</p>
 <p class="fine">Оценка предварительная. Желаемый срок не меняет диапазон. Домен, хостинг, регулярное сопровождение и внешние подписки обсуждаются отдельно.</p></div>
-<form id="calc" class="surface reveal"><div class="calc-top"><b id="progress">Шаг 1 из 3</b><button type="button" class="link" id="clearCalc">Сбросить</button></div><progress id="steps" max="3" value="1" aria-label="Этап расчёта"></progress><p id="preset" hidden></p>
+<form id="calc" class="surface reveal ym-hide-content ym-disable-keys ym-disable-submit"><div class="calc-top"><b id="progress">Шаг 1 из 3</b><button type="button" class="link" id="clearCalc">Сбросить</button></div><progress id="steps" max="3" value="1" aria-label="Этап расчёта"></progress><p id="preset" hidden></p>
 <fieldset><legend>Что разрабатываем?</legend><label>Тип проекта<select name="type">${options(Object.keys(rules.types))}</select></label>
 <label for="pages">Количество страниц или экранов</label><span class="counter"><button type="button" aria-label="Уменьшить число страниц" data-count="-1">−</button><input id="pages" type="number" min="1" max="100" required value="1" name="pages"><button type="button" aria-label="Увеличить число страниц" data-count="1">+</button></span></fieldset>
 <fieldset hidden><legend>Дизайн и возможности</legend><label>Сложность дизайна<select name="design">${options(Object.keys(rules.design))}</select></label>
@@ -23,7 +23,7 @@ export const contacts = `<section class="band wrap split" id="order-section">
 ${studioHours()}
 <div class="contact"><a href="tel:+79207619963">+7 (920) 761-99-63</a><a href="https://t.me/obscurantizm1">Написать в Telegram ↗</a><a href="https://wa.me/79207619963">WhatsApp ↗</a></div>
 <button class="btn btn--ghost" data-chat>ИИ-консультант ↗</button></div>
-<form id="order" method="post" action="/api/order">
+<form id="order" class="ym-hide-content ym-disable-keys ym-disable-submit" method="post" action="/api/order">
 <div class="fields">
 <label>Имя *<input name="name" autocomplete="given-name" required minlength="2" maxlength="70"></label>
 <label>Название бизнеса<input name="business" autocomplete="organization" maxlength="120"></label>

@@ -3454,3 +3454,66 @@ a:focus-visible {
 .studio-hours p {
   margin: 6px 0 0;
 }
+
+/* In normal flow so the notice cannot cover navigation or a form. */
+#analytics-choice {
+  background: #f5f0e2;
+  color: #141615;
+  border-bottom: 1px solid #163b2a36;
+}
+.analytics-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  max-width: var(--container);
+  margin: auto;
+  padding: 14px var(--pad);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.analytics-content p {
+  flex: 1 1 440px;
+}
+.analytics-content > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.analytics-content button {
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1px solid #005940;
+  color: #005940;
+  border-radius: 6px;
+  font-weight: 700;
+}
+.analytics-content button:is(:hover, :focus-visible) {
+  background: #005940;
+  color: white;
+}
+.analytics-content a,
+#analytics-settings {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#analytics-settings {
+  min-height: 44px;
+  font-size: 15px;
+}
+.footer #analytics-choice {
+  margin-bottom: 20px;
+}
+@media (max-width: 760px) {
+  .analytics-content {
+    font-size: 14px;
+  }
+  .analytics-content > div {
+    width: 100%;
+  }
+  .analytics-content button {
+    flex: 1;
+    padding-inline: 6px;
+  }
+}
