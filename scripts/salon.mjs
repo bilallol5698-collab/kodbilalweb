@@ -44,11 +44,8 @@ for (const name of ['masters', 'gallery'])
   edit('src/config/' + name + '.json', (s) => s.replaceAll('"/salon/', '"./salon/'))
 edit('index.html', (s) =>
   s
-    .replace('content="/share.jpg"', 'content="./share.jpg"')
-    .replace(
-      '<body>',
-      '<body><style>.hero#home,main .hero{padding-top:0}</style><aside style="margin-top:var(--bar);background:#5b1830;color:#fff;text-align:center;padding:9px 14px;font:14px/1.45 Arial,sans-serif"><a style="color:inherit;text-decoration:underline" href="../lash.html">← KodBilalWeb</a> · Проект в разработке. Запись через YCLIENTS настоящая.</aside>',
-    ),
+    .replace('content="/share.jpg"', 'content="https://kodbilalweb.ru/salon/share.jpg"')
+    .replace('<!--metadata-->', '<link rel="canonical" href="https://kodbilalweb.ru/salon/"/>'),
 )
 // Build the static React app in isolation with the original lockfile's Vite.
 const vite = await import('file://' + join(root, 'node_modules/vite/dist/node/index.js'))
