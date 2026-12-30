@@ -1,3 +1,4 @@
+import { testOrderRecovery } from './orders.js'
 import { testMetrika } from './metrika.js'
 import { testDemos } from './demos.js'
 import { chromium } from 'playwright'
@@ -277,6 +278,8 @@ try {
   await shot('helper')
   await p.emulateMedia({ reducedMotion: 'reduce' })
   await testDemos(p, env.APP_ORIGIN)
+  await testOrderRecovery(b)
+  console.log("OK: mobile Telegram form, reconnect, failure and retry")
   await testMetrika(b)
   console.log("OK: Metrika consent, masking, reload and withdrawal")
   assert.deepEqual(errors, [])
