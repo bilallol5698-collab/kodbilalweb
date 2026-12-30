@@ -256,12 +256,10 @@ try {
     'rise-shot',
   )
   await p.click('.burger')
-  await p.waitForTimeout(450)
-  assert.equal(
-    await p
-      .locator('.burger span')
-      .evaluate((el) => getComputedStyle(el, '::before').transform.startsWith('matrix(0.707')),
-    true,
+  await p.waitForFunction(() =>
+    getComputedStyle(document.querySelector('.burger span'), '::before').transform.startsWith(
+      'matrix(0.707',
+    ),
   )
   await p.keyboard.press('Escape')
   await p.click('.kb-fab')

@@ -538,12 +538,20 @@ function detach() {
   attachment = null
   $('#attachment').hidden = true
 }
+const localApi = document.querySelector('meta[name=kbw-api]')
+// Never forward data from local previews or mirrors to the production bot.
+const orderOrigin =
+  localApi || location.origin !== 'https://kodbilalweb.ru'
+    ? ''
+    : $('meta[name=kbw-order-origin]')?.content || ''
 async function request(path, data) {
-  const r = await fetch('/api/' + path, {
+  const r = await fetch(orderOrigin + '/api/' + path, {
+    redirect: 'error',
+    credentials: 'omit',
     ...(data
       ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }
       : {}),
-    signal: AbortSignal.timeout(26000),
+    signal: AbortSignal.timeout(orderOrigin && path === 'status' ? 85000 : 26000),
   })
   if (!r.ok || !r.headers.get('content-type')?.includes('application/json'))
     throw Error(
@@ -556,8 +564,10 @@ async function request(path, data) {
   return r.json()
 }
 const status =
-  order && document.querySelector('meta[name=kbw-api]')
-    ? request('status', null).catch(() => ({}))
+  order && (localApi || orderOrigin)
+    ? request('status', null)
+        .then((result) => (orderOrigin ? { ...result, ai: false } : result))
+        .catch(() => ({}))
     : Promise.resolve({})
 async function orders() {
   const submit = $('#order [type=submit]'),
@@ -635,21 +645,22 @@ async function orders() {
       order.reset()
       detach()
       manual.hidden = true
-      feedback.textContent =
-        (preview
-          ? 'Тестовая заявка принята локально. В студию не отправлена. Номер — '
-          : 'Заявка принята. Номер — ') + result.id
+      feedback.textContent = state.telegram
+        ? 'Заявка отправлена Билалу. Он свяжется с вами по указанному контакту. Номер — ' + result.id
+        : (preview
+            ? 'Тестовая заявка принята локально. В студию не отправлена. Номер — '
+            : 'Заявка принята. Номер — ') + result.id
     } catch (err) {
       feedback.textContent =
-        'Отправка не подтверждена. ' +
+        'Отправка не подтверждена. Данные остались в форме. ' +
         (err.name === 'TimeoutError' ? 'Время ожидания истекло.' : err.message)
     } finally {
       for (const f of fields) f.disabled = false
     }
   }
-  $('#availability').textContent = 'Проверяем подключение…'
+  $('#availability').textContent = 'Проверяем подключение… Пока можно скопировать заявку.'
   const state = await status
-  const ready = state.orders === true
+  const ready = state.orders === true && (!orderOrigin || state.telegram === true)
   const preview = state.preview === true
   if (preview) submit.textContent = 'Проверить отправку ↗'
   submit.disabled = !ready
@@ -658,7 +669,9 @@ async function orders() {
   $('#availability').textContent = ready
     ? preview
       ? 'Тестовый режим. Используйте вымышленные данные. Заявка сохранится в памяти до перезапуска предпросмотра и не уйдёт в Workspace.'
-      : '* Обязательные поля.'
+      : state.telegram
+        ? 'Заявка поступит Билалу в Telegram. Вы останетесь на сайте.'
+        : '* Обязательные поля.'
     : 'Онлайн-приём не подключён или временно недоступен. Скопируйте заявку и отправьте её в Telegram или WhatsApp.'
 }
 function assistantChat() {
@@ -732,4 +745,27 @@ if (order) {
   calculator()
   orders()
   assistantChat()
+}
+
+const studioClock = $('time[data-zone]')
+if (studioClock) {
+  const format = new Intl.DateTimeFormat('ru-RU', {
+    timeZone: studioClock.dataset.zone,
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+  let timer
+  function tick() {
+    clearTimeout(timer)
+    if (document.hidden) return
+    const now = new Date()
+    studioClock.dateTime = now.toISOString()
+    studioClock.textContent = format.format(now)
+    studioClock.hidden = false
+    timer = setTimeout(tick, 60000 - (Date.now() % 60000))
+  }
+  document.addEventListener('visibilitychange', tick)
+  window.addEventListener('pageshow', tick)
+  window.addEventListener('pagehide', () => clearTimeout(timer))
+  tick()
 }

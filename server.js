@@ -58,7 +58,7 @@ export function createApp(env, db, transport = fetch) {
   const cache = files(),
     api = integrations(env, transport)
   const inbox = env.ORDER_MODE === 'inbox'
-  check(!env.ORDER_MODE || inbox || env.ORDER_MODE === 'workspace')
+  check(!env.ORDER_MODE || inbox || env.ORDER_MODE === 'workspace' || env.ORDER_MODE === 'telegram')
   check(!inbox || !api.orders)
   if (inbox)
     db.exec('CREATE TABLE IF NOT EXISTS inbox (id TEXT PRIMARY KEY, created TEXT, payload TEXT)')
@@ -113,7 +113,12 @@ export function createApp(env, db, transport = fetch) {
   const server = createServer({ requestTimeout: 30000, headersTimeout: 12000 }, async (req, res) => {
     const path = req.url.split('?')[0],
       requestId = randomUUID()
-    if (env.PREVIEW === true) res.setHeader('X-Robots-Tag', 'noindex, nofollow')
+    if (env.API_ONLY === '1' && !['/api/status', '/api/order'].includes(path)) {
+      res.writeHead(404, { 'X-Robots-Tag': 'noindex' })
+      res.end()
+      return
+    }
+    if (env.PREVIEW === true || env.API_ONLY === '1') res.setHeader('X-Robots-Tag', 'noindex, nofollow')
     res.setHeader('X-Content-Type-Options', 'nosniff')
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
     res.setHeader(
@@ -142,6 +147,23 @@ export function createApp(env, db, transport = fetch) {
       res.end(zip ? item.compressed : item.bytes)
       return
     }
+    if (
+      env.ORDER_MODE === 'telegram' &&
+      env.APP_ORIGIN &&
+      req.headers.origin === env.APP_ORIGIN &&
+      ['/api/status', '/api/order'].includes(path)
+    ) {
+      res.setHeader('Access-Control-Allow-Origin', env.APP_ORIGIN)
+      res.setHeader('Vary', 'Origin')
+      if (req.method === 'OPTIONS') {
+        res.writeHead(204, {
+          'Access-Control-Allow-Methods': 'GET, POST',
+          'Access-Control-Allow-Headers': 'Content-Type',
+        })
+        res.end()
+        return
+      }
+    }
     const reply = (status, data) => {
       res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
       res.end(JSON.stringify(data))
@@ -159,6 +181,7 @@ export function createApp(env, db, transport = fetch) {
       if (path === '/api/status' && req.method === 'GET')
         return reply(200, {
           orders: inbox || api.orders,
+          ...(env.ORDER_MODE === 'telegram' && api.orders ? { telegram: true } : {}),
           ai: api.ai,
           ...(env.PREVIEW === true ? { preview: true } : {}),
         })

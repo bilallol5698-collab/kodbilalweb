@@ -5,6 +5,10 @@ import { projects, workspace } from './content.js'
 
 import { icons, origin, structured } from './metadata.js'
 import { preview, arrow } from './folders.js'
+// Optional public HTTPS origin of a separate order server for GitHub Pages.
+const apiOrigin = process.env.PUBLIC_ORDER_ORIGIN ?? 'https://kodbilalweb-orders.onrender.com'
+if (apiOrigin && (!apiOrigin.startsWith('https://') || new URL(apiOrigin).origin !== apiOrigin))
+  throw Error('Expected an HTTPS origin without a trailing slash')
 const logo =
   '<a class="logo" href="/" aria-label="KodBilalWeb — главная"><svg viewBox="0 0 70 66" aria-hidden="true" fill="currentColor"><path d="M1 2H18V64H1ZM22 28 45 2H67L39 32 68 64H45L22 38Z"/></svg>KodBilalWeb</a>'
 const nav = [
@@ -51,9 +55,13 @@ ${icons}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${origin}/assets/share.jpg"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}">
 <link rel="preload" href="assets/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-${home ? `<link rel="preload" href="assets/cormorant-garamond-cyrillic-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/cormorant-garamond-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>` : ''}
-<link rel="modulepreload" href="pricing.js">
+${
+  home
+    ? `<link rel="preload" href="assets/cormorant-garamond-cyrillic-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/cormorant-garamond-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>`
+    : ''
+}
+${home && apiOrigin ? `<meta name="kbw-order-origin" content="${apiOrigin}">` : ''}<link rel="modulepreload" href="pricing.js">
 <link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
 ${missing ? '' : `<script type="application/ld+json">${structured(file, title, description, projects)}</script>`}
 </head><body id="top"${home ? ' class="studio-home"' : ''}><a href="#main" class="skip">К содержанию</a>
@@ -154,7 +162,7 @@ page(
 <h2 id="consent">Согласие на обработку данных</h2>
 <p>Отмечая поле согласия и отправляя заявку, я разрешаю оператору собирать, записывать, хранить, уточнять, использовать и удалять мои имя, контакт, сведения о бизнесе, сайте, бюджете, сроках, задаче, пожеланиях и приложенном расчёте для связи со мной и подготовки предложения.</p>
 <p>Обработка производится с применением средств автоматизации и без них, в том числе на сервере сайта и в закрытой системе студии уполномоченными участниками команды. Согласие действует до достижения указанной цели или отзыва по контактам выше. Затем данные удаляются, если закон не требует дальнейшего хранения.</p>
-<h2>Внешние сервисы</h2><p>Копирование заявки не отправляет её студии. При самостоятельной отправке в мессенджер действуют правила выбранного сервиса. Вопросы в подключённом ИИ-чате передаются OpenAI для генерации ответа. Не указывайте там персональные или конфиденциальные сведения. История чата хранится в памяти вкладки. Поля заявки автоматически в чат не передаются.</p>
+<h2>Внешние сервисы</h2><p>Если форма сообщает об отправке в Telegram, сервер передаёт поля заявки и расчёт через бота в личный чат руководителя студии. Копирование заявки не отправляет её студии. При самостоятельной отправке в мессенджер действуют правила выбранного сервиса. Вопросы в подключённом ИИ-чате передаются OpenAI для генерации ответа. Не указывайте там персональные или конфиденциальные сведения. История чата хранится в памяти вкладки. Поля заявки автоматически в чат не передаются.</p>
 <h2 id="cookies">Cookie и безопасность</h2><p>Сайт не устанавливает рекламные или аналитические cookie. Для защиты от повторов и перегрузки сервер временно хранит хеши сетевых адресов и заявок, счётчики и время запросов. Содержимое заявок в технические журналы не записывается.</p></article>`,
 )
 page(

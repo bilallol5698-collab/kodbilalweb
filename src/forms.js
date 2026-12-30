@@ -1,3 +1,4 @@
+import { studioHours } from './studio.js'
 import { rules, types, deadlines } from '../pricing.js'
 const options = (list) => list.map((x) => '<option>' + x + '</option>').join('')
 export const calculator = `
@@ -19,6 +20,7 @@ export const calculator = `
 export const contacts = `<section class="band wrap split" id="order-section">
 <div class="intro reveal"><div class="section-head"><span class="section-head__label">Заявка</span><h2>Расскажите<br> <span class="serif">о задаче</span></h2></div>
 <p>Заполните форму или свяжитесь с нами напрямую. Если уже есть сайт, пришлите ссылку — посмотрим, что можно сохранить.</p>
+${studioHours()}
 <div class="contact"><a href="tel:+79207619963">+7 (920) 761-99-63</a><a href="https://t.me/obscurantizm1">Написать в Telegram ↗</a><a href="https://wa.me/79207619963">WhatsApp ↗</a></div>
 <button class="btn btn--ghost" data-chat>ИИ-консультант ↗</button></div>
 <form id="order" method="post" action="/api/order">
