@@ -13,7 +13,7 @@ for (const file of readdirSync('dist').filter((f) => f.endsWith('.html'))) {
   const html = readFileSync('dist/' + file, 'utf8')
     .replace(/href="\/(?=#|")/g, 'href="index.html')
     .replace(/(href|src)="\//g, '$1="')
-    .replaceAll('https://lash-masterskaya-v6.adaptableartichoke128.chatgpt.site/', 'salon/index.html')
+    .replaceAll('https://kodbilalweb.ru/salon/', 'salon/index.html')
     .replace(
       '<link rel="canonical"',
       '<meta name="robots" content="noindex,nofollow"><link rel="canonical"',
