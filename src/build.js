@@ -149,7 +149,7 @@ ${p.id === 'workspace' ? '' : `<a target="_blank" rel="noopener" class="btn btn-
 ${caseArt(p)}
 <div class="case-info"><div><h2>Задача</h2><p>${p.goal}</p></div><div><h2>Решение</h2><p>${p.result}</p></div><div><h2>Интерфейс</h2><p>${art[p.id]}</p></div></div>
 <ul class="tags">${tags[p.id].map((t) => `<li>${t}</li>`).join('')}</ul>
-${p.id === 'lash' ? '<p>Проект на согласовании. Внешняя запись через YCLIENTS настоящая. <a class="link" href="https://lash-masterskaya-v6.adaptableartichoke128.chatgpt.site/#reviews" target="_blank" rel="noopener">Отзывы на сайте салона ↗</a></p>' : ''}
+${p.id === 'lash' ? `<p>Проект на согласовании. Внешняя запись через YCLIENTS настоящая. <a class="link" href="${p.url}#reviews" target="_blank" rel="noopener">Отзывы на сайте салона ↗</a></p>` : ''}
 ${p.url.startsWith('demo-') ? `<p>Учебный пример. Данные не отправляются, оплата и запись не выполняются. <a class="link" href="${p.url}#${p.id === 'atlas' ? 'top' : 'view'}" target="_blank" rel="noopener">Посмотреть в 3D ↗</a></p>` : ''}
 <div class="actions"><a class="btn btn--ghost" href="${p.url}" target="_blank" rel="noopener">${p.id === 'workspace' ? 'Вход для команды' : p.id === 'lash' ? 'Открыть сайт' : 'Открыть демо'} ${arrow}</a>${quote}</div>
 <a class="next-case" href="${projects[(projects.indexOf(p) + 1) % projects.length].id}.html"><small>Следующий проект</small> ${projects[(projects.indexOf(p) + 1) % projects.length].title} →</a></article>`,
