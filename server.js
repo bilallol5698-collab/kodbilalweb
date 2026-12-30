@@ -1,3 +1,4 @@
+import { reviewService } from './src/reviews.js'
 import { nextOrderNumber } from './src/order-number.js'
 import { createServer } from 'node:http'
 import { createHash, randomUUID } from 'node:crypto'
@@ -58,6 +59,9 @@ async function body(req) {
 export function createApp(env, db, transport = fetch) {
   const cache = files(),
     api = integrations(env, transport)
+  const reviews = env.ORDER_MODE === 'telegram' && api.orders ? reviewService(env, transport) : null
+  const routes = ['/api/status', '/api/order']
+  if (reviews) routes.push('/api/reviews', '/api/review-stream')
   const inbox = env.ORDER_MODE === 'inbox'
   check(!env.ORDER_MODE || inbox || env.ORDER_MODE === 'workspace' || env.ORDER_MODE === 'telegram')
   check(!inbox || !api.orders)
@@ -122,7 +126,20 @@ export function createApp(env, db, transport = fetch) {
   const server = createServer({ requestTimeout: 30000, headersTimeout: 12000 }, async (req, res) => {
     const path = req.url.split('?')[0],
       requestId = randomUUID()
-    if (env.API_ONLY === '1' && !['/api/status', '/api/order'].includes(path)) {
+    const admin = path === '/api/review-decision' && reviews
+    if (reviews && req.method === 'GET' && ['/review-admin', '/review-admin.js'].includes(path)) {
+      const script = path.endsWith('.js')
+      res.writeHead(200, {
+        'X-Robots-Tag': 'noindex, nofollow',
+        'Referrer-Policy': 'no-referrer',
+        'Cache-Control': 'no-store',
+        'Content-Type': (script ? 'text/javascript' : 'text/html') + '; charset=utf-8',
+        'Content-Security-Policy':
+          "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+      })
+      return res.end(readFileSync(script ? 'src/review-admin.js' : 'src/review-admin.html'))
+    }
+    if (env.API_ONLY === '1' && !routes.includes(path) && !admin) {
       res.writeHead(404, { 'X-Robots-Tag': 'noindex' })
       res.end()
       return
@@ -160,7 +177,7 @@ export function createApp(env, db, transport = fetch) {
       env.ORDER_MODE === 'telegram' &&
       env.APP_ORIGIN &&
       req.headers.origin === env.APP_ORIGIN &&
-      ['/api/status', '/api/order'].includes(path)
+      routes.includes(path)
     ) {
       res.setHeader('Access-Control-Allow-Origin', env.APP_ORIGIN)
       res.setHeader('Vary', 'Origin')
@@ -181,7 +198,16 @@ export function createApp(env, db, transport = fetch) {
           JSON.stringify({
             requestId,
             time: new Date().toISOString(),
-            route: path === '/api/order' ? 'order' : path === '/api/chat' ? 'chat' : 'other',
+            route:
+              path === '/api/order'
+                ? 'order'
+                : path === '/api/chat'
+                  ? 'chat'
+                  : path === '/api/reviews'
+                    ? 'review'
+                    : admin
+                      ? 'moderation'
+                      : 'other',
             status,
           }),
         )
@@ -190,14 +216,39 @@ export function createApp(env, db, transport = fetch) {
       if (path === '/api/status' && req.method === 'GET')
         return reply(200, {
           orders: inbox || api.orders,
+          ...(reviews ? { reviews: true } : {}),
           ...(env.ORDER_MODE === 'telegram' && api.orders ? { telegram: true } : {}),
           ai: api.ai,
           ...(env.PREVIEW === true ? { preview: true } : {}),
         })
-      check(req.method === 'POST' && ['/api/order', '/api/chat'].includes(path), 404)
-      check(env.APP_ORIGIN && req.headers.origin === env.APP_ORIGIN, 403)
+      if (reviews && req.method === 'GET') {
+        if (path === '/api/reviews') return reply(200, { items: await reviews.list() })
+        if (path === '/api/review-stream') {
+          check(
+            req.headers.origin === env.APP_ORIGIN ||
+              (!req.headers.origin &&
+                req.headers['sec-fetch-site'] === 'same-origin' &&
+                env.API_ONLY !== '1'),
+            403,
+          )
+          return reviews.subscribe(res)
+        }
+      }
+      const reviewPost = reviews && path === '/api/reviews'
+      check(
+        req.method === 'POST' && (admin || reviewPost || ['/api/order', '/api/chat'].includes(path)),
+        404,
+      )
+      check(env.APP_ORIGIN && req.headers.origin === (admin ? reviews.origin : env.APP_ORIGIN), 403)
       const ip = env.TRUST_PROXY === '1' ? req.headers['x-real-ip'] : req.socket.remoteAddress
       check(typeof ip === 'string' && ip.length > 0 && ip.length <= 64, 403)
+      if (admin || reviewPost) {
+        limit(path + sha(ip), admin ? 60 : 5, 600000)
+        const data = await body(req)
+        if (admin) return reply(200, await reviews.decide(data))
+        await reviews.submit(data)
+        return reply(200, { pending: true })
+      }
       const chat = path === '/api/chat'
       limit(path + sha(ip), chat ? 12 : 6, 600000)
       const data = await body(req)
