@@ -6,7 +6,7 @@ export function telegramDelivery(env, transport) {
   // Only the owner's configured private conversation can receive requests.
   if (!/^\d+:[\w-]{25,}$/.test(token) || !/^[1-9]\d{0,15}$/.test(chat)) return null
   return async (id, lead) => {
-    const title = 'Заявка KodBilalWeb № ' + id
+    const title = /^[1-9]\d*$/.test(id) ? 'Заявка №' + id + ' · KodBilalWeb' : 'Заявка KodBilalWeb'
     const text = [
       title,
       lead.type,

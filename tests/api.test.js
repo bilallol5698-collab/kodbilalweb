@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
-import { once } from 'node:events'
+import { once, EventEmitter } from 'node:events'
 import { createApp } from '../server.js'
 import { estimate, validContact } from '../pricing.js'
 import { normalize, messages } from '../src/integrations.js'
@@ -289,4 +289,87 @@ test('separate Telegram API permits only the studio web origin', async (t) => {
     assert.equal(response.headers.get('access-control-allow-origin'), source === origin ? origin : null)
     if (source === origin) assert.equal(response.status, 204)
   }
+})
+const numberedBot = {
+  ...bot,
+  ORDER_COUNTER_PROJECT: 'a'.repeat(20),
+  ORDER_COUNTER_PUBLISHABLE_KEY: 'test-publishable',
+  ORDER_COUNTER_SECRET: 'test-counter-key',
+}
+const delivered = () => Response.json({ ok: true, result: { message_id: 123, chat: { id: 123456 } } })
+
+test('Telegram numbers agree with receipts after retries, duplicates and a Render restart', async (t) => {
+  let counter = 0
+  const titles = []
+  const transport = async (url, opts) => {
+    if (url.endsWith('/rpc/kbw_order_number')) {
+      assert.deepEqual(JSON.parse(opts.body), { p_key: 'test-counter-key', p_reserve: true })
+      assert.equal(opts.headers.apikey, 'test-publishable')
+      return Response.json(++counter)
+    }
+    const message = opts.body.get('text') || opts.body.get('caption')
+    titles.push(message.split('\n')[0])
+    if (titles.length === 1) return Response.json({ ok: false })
+    return delivered()
+  }
+  const req = await run(t, transport, numberedBot)
+  assert.equal((await req('/api/order', sample)).status, 502)
+  for (let i = 0; i < 2; i++)
+    assert.deepEqual(await (await req('/api/order', sample)).json(), { accepted: true, id: '1' })
+  const restart = await run(t, transport, numberedBot)
+  const long = { ...sample, task: 'я'.repeat(3000), notes: 'б'.repeat(1200) }
+  assert.deepEqual(await (await restart('/api/order', long)).json(), { accepted: true, id: '2' })
+  assert.equal(counter, 2)
+  assert.deepEqual(titles, [
+    'Заявка №1 · KodBilalWeb',
+    'Заявка №1 · KodBilalWeb',
+    'Заявка №2 · KodBilalWeb',
+  ])
+})
+
+test('Parallel Telegram orders reserve distinct numbers and suppress concurrent duplicates', async (t) => {
+  let counter = 0
+  const gate = new EventEmitter()
+  const started = once(gate, 'start')
+  const req = await run(
+    t,
+    async (url) => {
+      if (url.endsWith('/rpc/kbw_order_number')) {
+        const n = ++counter
+        if (n === 1) {
+          gate.emit('start')
+          await once(gate, 'release')
+        }
+        return Response.json(n)
+      }
+      return delivered()
+    },
+    numberedBot,
+  )
+  const first = req('/api/order', sample)
+  await started
+  try {
+    assert.equal((await req('/api/order', sample)).status, 409)
+    const second = await req('/api/order', { ...sample, name: 'Тест два' })
+    assert.equal((await second.json()).id, '2')
+  } finally {
+    gate.emit('release')
+  }
+  assert.equal((await (await first).json()).id, '1')
+  assert.equal(counter, 2)
+})
+
+test('Counter outage does not block Telegram delivery or expose UUID in the message', async (t) => {
+  let title
+  const req = await run(
+    t,
+    async (url, opts) => {
+      if (url.endsWith('/rpc/kbw_order_number')) throw Error('offline')
+      title = opts.body.get('text').split('\n')[0]
+      return delivered()
+    },
+    numberedBot,
+  )
+  assert.equal((await (await req('/api/order', sample)).json()).accepted, true)
+  assert.equal(title, 'Заявка KodBilalWeb')
 })

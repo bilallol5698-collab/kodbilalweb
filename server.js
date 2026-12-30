@@ -1,3 +1,4 @@
+import { nextOrderNumber } from './src/order-number.js'
 import { createServer } from 'node:http'
 import { createHash, randomUUID } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
@@ -87,13 +88,21 @@ export function createApp(env, db, transport = fetch) {
       .get(digest, Date.now())
     if (prior?.state === 'done') return prior.id
     check(prior?.state !== 'pending', 409)
-    const id = prior?.id || randomUUID()
+    let id = prior?.id || randomUUID()
     db.prepare("INSERT OR REPLACE INTO receipts VALUES (?,?,'pending',?)").run(
       digest,
       id,
       Date.now() + 86400000,
     )
     try {
+      // Claim the digest before the first await. Reuse an allocated number on retry.
+      if (env.ORDER_MODE === 'telegram' && !/^[1-9]\d*$/.test(id)) {
+        const number = await nextOrderNumber(env, transport)
+        if (number) {
+          id = number
+          db.prepare('UPDATE receipts SET id=? WHERE digest=?').run(id, digest)
+        }
+      }
       if (inbox) {
         db.prepare('INSERT OR IGNORE INTO inbox VALUES (?,?,?)').run(
           id,
