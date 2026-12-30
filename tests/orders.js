@@ -29,7 +29,7 @@ export async function testOrderRecovery(browser) {
       if (url.pathname === '/api/order' && req.method() === 'POST') {
         posts++
         if (posts === 1) return route.abort()
-        return route.fulfill({ headers, json: { accepted: true, id: 'test-receipt' } })
+        return route.fulfill({ headers, json: { accepted: true, id: '1' } })
       }
       return route.abort()
     })
@@ -59,7 +59,7 @@ export async function testOrderRecovery(browser) {
     assert.equal(await page.inputValue('#order [name=task]'), 'Проверка соединения')
     assert.ok(await page.isVisible('#copy'))
     await submit.tap()
-    await page.waitForSelector('#feedback:text("test-receipt")')
+    await page.waitForSelector('#feedback:text("Заявка №1 отправлена Билалу")')
     assert.equal(posts, 2)
     assert.equal(await page.inputValue('#order [name=task]'), '')
   } finally {
