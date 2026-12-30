@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict'
+
+// Production hostname, local files and simulated responses only. No Telegram traffic.
+export async function testOrderRecovery(browser) {
+  const site = 'https://kodbilalweb.ru'
+  const context = await browser.newContext({
+    viewport: { width: 384, height: 660 },
+    isMobile: true,
+    hasTouch: true,
+    reducedMotion: 'reduce',
+  })
+  let checks = 0
+  let posts = 0
+  let connected = false
+  try {
+    await context.route('**/*', (route) => {
+      const req = route.request()
+      const url = new URL(req.url())
+      if (url.origin === site && req.method() === 'GET')
+        return route.fulfill({ path: 'dist' + (url.pathname === '/' ? '/index.html' : url.pathname) })
+      if (url.origin !== 'https://kodbilalweb-orders.onrender.com') return route.abort()
+      const headers = { 'Access-Control-Allow-Origin': site }
+      if (url.pathname === '/api/status') {
+        checks++
+        if (checks === 1) return route.abort()
+        if (checks === 2) return route.fulfill({ headers, contentType: 'text/html', body: 'Starting' })
+        return route.fulfill({ headers, json: { orders: true, telegram: connected } })
+      }
+      if (url.pathname === '/api/order' && req.method() === 'POST') {
+        posts++
+        if (posts === 1) return route.abort()
+        return route.fulfill({ headers, json: { accepted: true, id: 'test-receipt' } })
+      }
+      return route.abort()
+    })
+    const page = await context.newPage()
+    page.setDefaultTimeout(7500)
+    await page.goto(site)
+    await page.click('[data-choice=no]')
+    const submit = page.locator('#order [type=submit]')
+    await page.waitForSelector('#availability:text("Нет связи")')
+    assert.equal(checks, 2)
+    assert.ok(await submit.isVisible())
+    await page.fill('#order [name=name]', 'Тест')
+    await page.fill('#order [name=contact]', 'test@example.com')
+    await page.selectOption('#order [name=type]', { index: 1 })
+    await page.fill('#order [name=task]', 'Проверка соединения')
+    await page.check('#order [name=consent]')
+    await submit.tap()
+    await page.waitForSelector('#feedback:text("не отправлена")')
+    assert.equal(posts, 0)
+    assert.equal(await page.inputValue('#order [name=task]'), 'Проверка соединения')
+    connected = true
+    await page.evaluate(() => window.dispatchEvent(new Event('online')))
+    await page.waitForSelector('#availability:text("Билалу")')
+    await submit.tap()
+    await page.waitForSelector('#feedback:text("не подтверждена")')
+    assert.equal(posts, 1)
+    assert.equal(await page.inputValue('#order [name=task]'), 'Проверка соединения')
+    assert.ok(await page.isVisible('#copy'))
+    await submit.tap()
+    await page.waitForSelector('#feedback:text("test-receipt")')
+    assert.equal(posts, 2)
+    assert.equal(await page.inputValue('#order [name=task]'), '')
+  } finally {
+    await context.close()
+  }
+}

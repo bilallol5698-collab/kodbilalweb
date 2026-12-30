@@ -545,30 +545,64 @@ const orderOrigin =
     ? ''
     : $('meta[name=kbw-order-origin]')?.content || ''
 async function request(path, data) {
-  const r = await fetch(orderOrigin + '/api/' + path, {
-    redirect: 'error',
-    credentials: 'omit',
-    ...(data
-      ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }
-      : {}),
-    signal: AbortSignal.timeout(orderOrigin && path === 'status' ? 85000 : 26000),
-  })
-  if (!r.ok || !r.headers.get('content-type')?.includes('application/json'))
-    throw Error(
-      r.status === 429
-        ? 'Лимит запросов исчерпан. Попробуйте позже.'
-        : r.status === 400
-          ? 'Проверьте заполнение полей.'
-          : 'Сервис недоступен. Попробуйте позже.',
-    )
-  return r.json()
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), orderOrigin && path === 'status' ? 85000 : 26000)
+  try {
+    const r = await fetch(orderOrigin + '/api/' + path, {
+      redirect: 'error',
+      credentials: 'omit',
+      cache: 'no-store',
+      headers: data ? { 'Content-Type': 'application/json' } : { Accept: 'application/json' },
+      ...(data ? { method: 'POST', body: JSON.stringify(data) } : {}),
+      signal: controller.signal,
+    })
+    if (!r.ok || !r.headers.get('content-type')?.includes('application/json'))
+      throw Error(
+        r.status === 429
+          ? 'Лимит запросов исчерпан. Попробуйте позже.'
+          : r.status === 400
+            ? 'Проверьте заполнение полей.'
+            : 'Сервис недоступен. Попробуйте позже.',
+      )
+    return await r.json()
+  } finally {
+    clearTimeout(timer)
+  }
 }
-const status =
-  order && (localApi || orderOrigin)
-    ? request('status', null)
-        .then((result) => (orderOrigin ? { ...result, ai: false } : result))
-        .catch(() => ({}))
-    : Promise.resolve({})
+const status = order && localApi ? request('status', null).catch(() => ({})) : Promise.resolve({})
+
+// Share a cold start between page load, form focus and submit. Never cache a failed
+// check or replay a POST: Telegram may have delivered it even if the response was lost.
+async function telegramReady() {
+  const started = Date.now()
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const result = await request('status', null)
+      return result.orders === true && result.telegram === true
+    } catch {
+      if (attempt || Date.now() - started > 5000 || !navigator.onLine) return false
+      await new Promise((resolve) => setTimeout(resolve, 1500))
+    }
+  }
+}
+
+let checking
+let readyUntil = 0
+function checkTelegram() {
+  if (Date.now() < readyUntil) return Promise.resolve(true)
+  if (checking) return checking
+  const availability = $('#availability')
+  availability.textContent = 'Подключаемся к серверу. Это может занять около минуты.'
+  checking = telegramReady().then((ready) => {
+    checking = null
+    if (ready) readyUntil = Date.now() + 300000
+    availability.textContent = ready
+      ? 'Заявка поступит Билалу в Telegram. Вы останетесь на сайте.'
+      : 'Нет связи с сервером. При отправке проверим ещё раз. Можно скопировать заявку и отправить её в Telegram или WhatsApp.'
+    return ready
+  })
+  return checking
+}
 async function orders() {
   const submit = $('#order [type=submit]'),
     feedback = $('#feedback'),
@@ -591,7 +625,12 @@ async function orders() {
           : '',
       )
     const site = fields.site.value.trim()
-    const parsed = site && URL.canParse(site) ? new URL(site) : null
+    let parsed
+    try {
+      if (site) parsed = new URL(site)
+    } catch {
+      parsed = null
+    }
     fields.site.setCustomValidity(
       !site ||
         (parsed && ['https:', 'http:'].includes(parsed.protocol) && !parsed.username && !parsed.password)
@@ -638,30 +677,49 @@ async function orders() {
     if (submit.disabled || !validate()) return
     const payload = data()
     for (const f of fields) f.disabled = true
-    feedback.textContent = 'Отправляем…'
     try {
+      if (orderOrigin) {
+        feedback.textContent = 'Проверяем подключение…'
+        if (!(await checkTelegram())) {
+          feedback.textContent = 'Заявка не отправлена. Данные сохранены в форме. Попробуйте ещё раз.'
+          return
+        }
+      }
+      feedback.textContent = 'Отправляем…'
       const result = await request('order', payload)
       if (result.accepted !== true || !result.id) throw Error('Нет подтверждения от сервера.')
       order.reset()
       detach()
       manual.hidden = true
-      feedback.textContent = state.telegram
-        ? 'Заявка отправлена Билалу. Он свяжется с вами по указанному контакту. Номер — ' + result.id
-        : (preview
-            ? 'Тестовая заявка принята локально. В студию не отправлена. Номер — '
-            : 'Заявка принята. Номер — ') + result.id
+      feedback.textContent =
+        orderOrigin || state.telegram
+          ? 'Заявка отправлена Билалу. Он свяжется с вами по указанному контакту. Номер — ' + result.id
+          : (preview
+              ? 'Тестовая заявка принята локально. В студию не отправлена. Номер — '
+              : 'Заявка принята. Номер — ') + result.id
     } catch (err) {
+      readyUntil = 0
       feedback.textContent =
         'Отправка не подтверждена. Данные остались в форме. ' +
-        (err.name === 'TimeoutError' ? 'Время ожидания истекло.' : err.message)
+        (err.name === 'AbortError'
+          ? 'Время ожидания истекло.'
+          : err instanceof TypeError
+            ? 'Проверьте соединение с интернетом.'
+            : err.message)
     } finally {
       for (const f of fields) f.disabled = false
     }
   }
-  $('#availability').textContent = 'Проверяем подключение… Пока можно скопировать заявку.'
   const state = await status
-  const ready = state.orders === true && (!orderOrigin || state.telegram === true)
   const preview = state.preview === true
+  if (orderOrigin) {
+    submit.disabled = false
+    checkTelegram()
+    order.addEventListener('focusin', checkTelegram, { once: true })
+    window.addEventListener('online', checkTelegram)
+    return
+  }
+  const ready = state.orders === true
   if (preview) submit.textContent = 'Проверить отправку ↗'
   submit.disabled = !ready
   submit.hidden = !ready
