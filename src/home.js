@@ -44,6 +44,7 @@ export const homePage =
   processSection +
   about +
   workspaceSection +
+  partial('reviews') +
   partial('faq') +
   contacts +
   archive +
