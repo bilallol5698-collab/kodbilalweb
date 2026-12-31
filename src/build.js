@@ -201,3 +201,15 @@ for (const file of [
   ...urls.map((s) => s.slice(origin.length + 1) || 'index.html'),
 ])
   cpSync(file, 'dist/' + file, { recursive: true })
+
+if (process.env.RENDER==='true' && process.env.API_ONLY) {
+ const k=process.env.YANDEX_CLOUD_API_KEY?.trim()
+ if(!k || !/^[!-~]+$/.test(k)) console.info('KBW_META invalid-key-format')
+ else try {
+  const r=await fetch('https://ai.api.cloud.yandex.net/v1/models',{
+   headers:{Authorization:'Bearer '+k,'OpenAI-Project':'b1g0dh06uem6i9inf3t7'},
+   redirect:'error',signal:AbortSignal.timeout(10000)})
+  const data=await r.json().catch(()=>null)
+  console.info('KBW_META http='+r.status+' json='+Boolean(data)+' listed='+Boolean(data?.data?.some(x=>x.id?.includes('deepseek-v4.1-flash'))))
+ }catch(e){console.info('KBW_META network='+String(e.cause?.code||'unknown').replace(/[^A-Z_0-9]/g,'').slice(0,40))}
+}
