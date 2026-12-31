@@ -12,19 +12,29 @@ const env = {
   APP_ORIGIN: '',
   WORKSPACE_URL: 'https://workspace.kodbilalweb.ru/incoming',
   WORKSPACE_TOKEN: 'test',
-  YANDEX_API_KEY: 'test',
-  YANDEX_FOLDER_ID: 'a'.repeat(20),
+  YANDEX_CLOUD_API_KEY: 'test',
+  ORDER_COUNTER_PROJECT: 'a'.repeat(20),
+  ORDER_COUNTER_SECRET: 'test',
+  ORDER_COUNTER_PUBLISHABLE_KEY: 'test',
+  AI_INPUT_RUB_PER_1K: '0.1',
+  AI_OUTPUT_RUB_PER_1K: '0.5',
   AI_DAILY_REQUESTS: '2',
 }
 let received = { lead: { estimate: { pages: 0, features: [] } } }
 const server = createApp(env, new DatabaseSync(':memory:'), async (url, opts) => {
-  if (String(url).startsWith('https://llm.api.cloud.yandex.net/'))
+  if (String(url).endsWith('/kbw_chat_meter')) return Response.json(true)
+  if (String(url).startsWith('https://ai.api.cloud.yandex.net/'))
     return Response.json({
-      result: {
-        alternatives: [
-          { status: 'ALTERNATIVE_STATUS_FINAL', message: { text: '<strong>Тестовое задание</strong>' } },
-        ],
-      },
+      status: 'completed',
+      usage: { input_tokens: 100, output_tokens: 20 },
+      output: [
+        {
+          type: 'message',
+          content: [
+            { type: 'output_text', text: JSON.stringify({ text: '<strong>Тестовое задание</strong>' }) },
+          ],
+        },
+      ],
     })
   received = JSON.parse(String(opts.body))
   return Response.json({ accepted: true, id: received.id })

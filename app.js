@@ -557,7 +557,10 @@ const orderOrigin =
     : $('meta[name=kbw-order-origin]')?.content || ''
 async function request(path, data) {
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), orderOrigin && path === 'status' ? 85000 : 26000)
+  const timer = setTimeout(
+    () => controller.abort(),
+    orderOrigin && path === 'status' ? 85000 : path === 'chat' ? 42000 : 26000,
+  )
   try {
     const r = await fetch(orderOrigin + '/api/' + path, {
       redirect: 'error',
@@ -754,7 +757,7 @@ function assistantChat() {
     info = $('#chatStatus')
   const history = []
   $('.close').onclick = () => dialog.close()
-  $('#assistant a').onclick = () => dialog.close()
+  for (const link of all('#assistant a')) link.onclick = () => dialog.close()
   for (const btn of all('[data-chat]'))
     btn.onclick = async () => {
       closeHelp()
@@ -764,9 +767,12 @@ function assistantChat() {
       const state = orderOrigin ? await request('status', null).catch(() => ({})) : await status
       if (!dialog.open) return
       const ready = state.ai === true
-      info.textContent = ready
-        ? 'Расскажите о бизнесе и задаче. Помогу выбрать сайт и составить описание проекта.'
-        : 'ИИ сейчас недоступен. Можно заполнить заявку самостоятельно.'
+      info.textContent =
+        history.length % 2
+          ? 'Готовлю ответ…'
+          : ready
+            ? 'Расскажите о бизнесе и задаче. Помогу выбрать сайт и составить описание проекта.'
+            : 'ИИ сейчас недоступен. Можно заполнить заявку самостоятельно.'
       chat.hidden = !ready
       send.disabled = !ready || history.length % 2 === 1
     }
@@ -785,7 +791,8 @@ function assistantChat() {
     input.disabled = true
     transfer.hidden = true
     add('user', prompt)
-    info.textContent = 'Ждём ответ…'
+    info.textContent = 'Готовлю ответ…'
+    info.setAttribute('aria-busy', 'true')
     try {
       const result = await request('chat', { messages: history.slice(-9) })
       if (!result.answer) throw Error('Не удалось получить ответ.')
@@ -798,6 +805,7 @@ function assistantChat() {
       history.pop()
       log.lastChild.remove()
     } finally {
+      info.removeAttribute('aria-busy')
       input.disabled = false
       send.disabled = false
       if (dialog.open) input.focus()

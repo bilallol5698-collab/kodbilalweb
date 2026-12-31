@@ -3575,3 +3575,25 @@ a:focus-visible {
   .nav {gap:14px}
   .header__cta {font-size:13px;padding-inline:14px}
 }
+
+#assistant {max-height: 90dvh; overflow-wrap: anywhere; overscroll-behavior: contain}
+#assistant .actions {flex-wrap: wrap}
+#messages p {margin: 8px 0; line-height: 1.45}
+#messages p:nth-child(odd) {margin-left: 9%}
+#messages p:nth-child(even) {margin-right: 5%}
+#chatStatus[aria-busy]::before {
+  content: ''; display:inline-block; width: .8em; height:.8em; margin-right:.6em;
+  border:2px solid currentColor; border-right-color:transparent; border-radius:50%;
+}
+@media (prefers-reduced-motion:no-preference) {
+  #chatStatus[aria-busy]::before {animation: chat-wait .8s linear infinite}
+  #messages p {animation: chat-enter .2s ease-out}
+}
+@keyframes chat-wait {to {transform:rotate(360deg)}}
+@keyframes chat-enter {from {opacity:0; transform:translateY(4px)}}
+@media(max-width:540px) {
+  #assistant {width:calc(100% - 24px); padding:18px; max-height:94dvh}
+  #assistant h2 {font-size:24px}
+  #assistant textarea {min-height:74px; font-size:16px}
+  #messages {max-height:27dvh}
+}
