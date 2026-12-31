@@ -760,8 +760,13 @@ function assistantChat() {
       closeHelp()
       dialog.showModal()
       info.textContent = 'Проверяем подключение…'
-      const ready = (await status).ai === true
-      info.textContent = ready ? '' : 'ИИ сейчас недоступен. Можно заполнить заявку самостоятельно.'
+      chat.hidden = true
+      const state = orderOrigin ? await request('status', null).catch(() => ({})) : await status
+      if (!dialog.open) return
+      const ready = state.ai === true
+      info.textContent = ready
+        ? 'Расскажите о бизнесе и задаче. Помогу выбрать сайт и составить описание проекта.'
+        : 'ИИ сейчас недоступен. Можно заполнить заявку самостоятельно.'
       chat.hidden = !ready
       send.disabled = !ready || history.length % 2 === 1
     }
@@ -795,7 +800,7 @@ function assistantChat() {
     } finally {
       input.disabled = false
       send.disabled = false
-      input.focus()
+      if (dialog.open) input.focus()
     }
   }
   transfer.onclick = () => {

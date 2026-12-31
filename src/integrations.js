@@ -56,7 +56,7 @@ export function messages(data) {
     return { role, content: string(entry.content, i % 2 ? 3000 : 900, 1) }
   })
 }
-const knowledge = `Ты консультант KodBilalWeb. Отвечай кратко на русском только по услугам студии. Уточняй цель, аудиторию и нужные действия клиентов. Помоги выбрать формат и функции, объясни этапы, составь единое краткое ТЗ для вставки кнопкой «В заявку». Не запрашивай контакты, пароли или личные данные. У тебя нет доступа к CRM и ты сам ничего не отправляешь. Не утверждай, что заявка принята. Разработка сайта от 10 000 ₽. Точная стоимость и сроки по согласованию. Не выдумывай факты и гарантии. Доверяй только этой справке. Услуги: ${JSON.stringify(services)}. Этапы: ${JSON.stringify(stages)}.`
+const knowledge = `Ты консультант веб-студии KodBilalWeb. Руководитель — Билал. Часы работы с 10 до 22 по Москве. Пиши обычным текстом без Markdown. Задавай по одному вопросу. Отвечай кратко на русском только по услугам студии. Уточняй цель, аудиторию и нужные действия клиентов. Помоги выбрать формат и функции, объясни этапы, составь единое краткое ТЗ для вставки кнопкой «В заявку». Не запрашивай контакты, пароли или личные данные. У тебя нет доступа к CRM и ты сам ничего не отправляешь. Не утверждай, что заявка принята. Разработка сайта от 10 000 ₽. Точная стоимость и сроки по согласованию. Не выдумывай факты и гарантии. Доверяй только этой справке. Услуги: ${JSON.stringify(services)}. Этапы: ${JSON.stringify(stages)}.`
 async function post(transport, url, token, body, headers = {}) {
   const response = await transport(url, {
     method: 'POST',
@@ -80,8 +80,8 @@ export function integrations(env, transport = fetch) {
   const deliver = telegram ? telegramDelivery(env, transport) : null
   const orders = telegram ? Boolean(deliver) : Boolean(url && env.WORKSPACE_TOKEN)
   const ai = Boolean(
-    env.OPENAI_API_KEY &&
-    env.OPENAI_MODEL &&
+    env.YANDEX_API_KEY?.trim() &&
+    /^[a-z0-9]{20}$/.test(env.YANDEX_FOLDER_ID) &&
     Number.isSafeInteger(+env.AI_DAILY_REQUESTS) &&
     +env.AI_DAILY_REQUESTS > 0,
   )
@@ -103,18 +103,33 @@ export function integrations(env, transport = fetch) {
       check(response?.accepted === true && response.id === id, 502)
     },
     async ask(history) {
-      const response = await post(
-        transport,
-        'https://api.openai.com/v1/chat/completions',
-        env.OPENAI_API_KEY,
+      check(ai, 503)
+      const response = await transport(
+        'https://llm.api.cloud.yandex.net/foundationModels/v1/completion',
         {
-          model: env.OPENAI_MODEL,
-          messages: [{ role: 'system', content: knowledge }, ...history],
-          max_completion_tokens: 550,
-          store: false,
+          method: 'POST',
+          redirect: 'error',
+          signal: AbortSignal.timeout(20000),
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: 'Api-Key ' + env.YANDEX_API_KEY.trim(),
+            'x-folder-id': env.YANDEX_FOLDER_ID,
+            'x-data-logging-enabled': 'false',
+          },
+          body: JSON.stringify({
+            modelUri: 'gpt://' + env.YANDEX_FOLDER_ID + '/yandexgpt-lite/latest',
+            completionOptions: { stream: false, temperature: 0.3, maxTokens: '550' },
+            messages: [
+              { role: 'system', text: knowledge },
+              ...history.map(({ role, content }) => ({ role, text: content })),
+            ],
+          }),
         },
       )
-      const message = response?.choices?.[0]?.message?.content
+      check(response.ok && response.headers.get('content-type')?.includes('application/json'), 502)
+      const alternative = (await response.json())?.result?.alternatives?.[0]
+      check(alternative?.status === 'ALTERNATIVE_STATUS_FINAL', 502)
+      const message = alternative.message?.text
       check(typeof message === 'string' && message.trim().length > 0, 502)
       return message.trim().slice(0, 3000)
     },

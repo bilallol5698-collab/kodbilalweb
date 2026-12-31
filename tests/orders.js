@@ -24,7 +24,11 @@ export async function testOrderRecovery(browser) {
         checks++
         if (checks === 1) return route.abort()
         if (checks === 2) return route.fulfill({ headers, contentType: 'text/html', body: 'Starting' })
-        return route.fulfill({ headers, json: { orders: true, telegram: connected } })
+        return route.fulfill({ headers, json: { orders: true, telegram: connected, ai: connected } })
+      }
+      if (url.pathname === '/api/chat' && req.method() === 'POST') {
+        assert.deepEqual(req.postDataJSON(), { messages: [{ role: 'user', content: 'Нужен каталог' }] })
+        return route.fulfill({ headers, json: { answer: 'Тестовое описание каталога' } })
       }
       if (url.pathname === '/api/order' && req.method() === 'POST') {
         posts++
@@ -62,6 +66,12 @@ export async function testOrderRecovery(browser) {
     await page.waitForSelector('#feedback:text("Заявка №1 отправлена Билалу")')
     assert.equal(posts, 2)
     assert.equal(await page.inputValue('#order [name=task]'), '')
+    await page.tap('#order-section [data-chat]')
+    await page.fill('#chat textarea', 'Нужен каталог')
+    await page.tap('#chat button')
+    await page.tap('#transfer')
+    assert.equal(await page.inputValue('#order [name=task]'), 'Тестовое описание каталога')
+    assert.equal(posts, 2)
   } finally {
     await context.close()
   }

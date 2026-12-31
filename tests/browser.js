@@ -12,14 +12,20 @@ const env = {
   APP_ORIGIN: '',
   WORKSPACE_URL: 'https://workspace.kodbilalweb.ru/incoming',
   WORKSPACE_TOKEN: 'test',
-  OPENAI_API_KEY: 'test',
-  OPENAI_MODEL: 'test',
+  YANDEX_API_KEY: 'test',
+  YANDEX_FOLDER_ID: 'a'.repeat(20),
   AI_DAILY_REQUESTS: '2',
 }
 let received = { lead: { estimate: { pages: 0, features: [] } } }
 const server = createApp(env, new DatabaseSync(':memory:'), async (url, opts) => {
-  if (String(url).includes('api.openai.com'))
-    return Response.json({ choices: [{ message: { content: '<strong>Тестовое задание</strong>' } }] })
+  if (String(url).startsWith('https://llm.api.cloud.yandex.net/'))
+    return Response.json({
+      result: {
+        alternatives: [
+          { status: 'ALTERNATIVE_STATUS_FINAL', message: { text: '<strong>Тестовое задание</strong>' } },
+        ],
+      },
+    })
   received = JSON.parse(String(opts.body))
   return Response.json({ accepted: true, id: received.id })
 })
@@ -281,9 +287,9 @@ try {
   await testDemos(p, env.APP_ORIGIN)
   await testMobileMenu(b, env.APP_ORIGIN)
   await testOrderRecovery(b)
-  console.log("OK: mobile Telegram form, reconnect, failure and retry")
+  console.log('OK: mobile Telegram form, reconnect, failure and retry')
   await testMetrika(b)
-  console.log("OK: Metrika consent, masking, reload and withdrawal")
+  console.log('OK: Metrika consent, masking, reload and withdrawal')
   assert.deepEqual(errors, [])
   console.log(
     'OK: menu, FAQ, folder, sectors, filters, calculator, chat transfer, validation and receipt, no console errors',
