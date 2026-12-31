@@ -201,5 +201,3 @@ for (const file of [
   ...urls.map((s) => s.slice(origin.length + 1) || 'index.html'),
 ])
   cpSync(file, 'dist/' + file, { recursive: true })
-
-if(process.env.RENDER==='true' && process.env.API_ONLY) await import('../scripts/check-chat.mjs')
