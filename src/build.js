@@ -1,3 +1,8 @@
+import { execFileSync } from 'node:child_process'
+// Render's existing build command is node src/build.js. Install locked server dependencies here.
+if (process.env.RENDER === 'true') {
+  execFileSync('npm', ['ci','--omit=dev','--ignore-scripts','--no-audit','--no-fund'],{stdio:'inherit'})
+}
 import { renderDemo } from './demos.js'
 import { homePage, socials, help } from './home.js'
 import { writeFileSync as write, cpSync, mkdirSync, rmSync } from 'node:fs'
@@ -196,3 +201,6 @@ for (const file of [
   ...urls.map((s) => s.slice(origin.length + 1) || 'index.html'),
 ])
   cpSync(file, 'dist/' + file, { recursive: true })
+
+// One isolated verification on Render, never on server startup.
+if(process.env.RENDER==='true' && process.env.API_ONLY) await import('../scripts/check-chat.mjs')

@@ -250,12 +250,12 @@ export function createApp(env, db, transport = fetch) {
         return reply(200, { pending: true })
       }
       const chat = path === '/api/chat'
-      limit(path + sha(ip), chat ? 12 : 6, 600000)
+      limit(path + sha(ip), chat ? 8 : 6, 600000)
       const data = await body(req)
       if (chat) {
         const history = messages(data)
         check(api.ai, 503)
-        limit('ai:' + new Date().toISOString().slice(0, 10), Number(env.AI_DAILY_REQUESTS), 86400000)
+        limit('chat-duplicate:' + sha(ip + JSON.stringify(history)), 1, 30000)
         return reply(200, { answer: await api.ask(history) })
       }
       const lead = normalize(data)
