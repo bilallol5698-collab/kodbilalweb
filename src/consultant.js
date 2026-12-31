@@ -72,7 +72,8 @@ export function consultant(env, transport, privateMeter = null) {
     while (input.length > 1 && Buffer.byteLength(JSON.stringify(input)) > 8000) input.splice(0, 2)
     // UTF-8 bytes plus framing allowance, no images or tools.
     const bound = Buffer.byteLength(instructions) + Buffer.byteLength(JSON.stringify(input)) + 1024
-    requireChat(await meter(bound * rates[0] + maxOutput * rates[1]), 429)
+    if (!(await meter(bound * rates[0] + maxOutput * rates[1])))
+      throw Object.assign(Error('Chat budget'), { status: 429, code: 'daily' })
     const result = await client.responses
       .create({ model, instructions, input, max_output_tokens: maxOutput, store: false })
       .catch((e) => {

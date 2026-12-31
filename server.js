@@ -250,18 +250,37 @@ export function createApp(env, db, transport = fetch) {
         return reply(200, { pending: true })
       }
       const chat = path === '/api/chat'
-      limit(path + sha(ip), chat ? 8 : 6, 600000)
+      if (!chat) limit(path + sha(ip), 6, 600000)
       const data = await body(req)
       if (chat) {
         const history = messages(data)
         check(api.ai, 503)
-        limit('chat-duplicate:' + sha(ip + JSON.stringify(history)), 1, 30000)
+        // Synchronous admission: rejected repeats never consume another slot.
+        const key = path + sha(ip)
+        const duplicate = 'chat-duplicate:' + sha(ip + JSON.stringify(history))
+        const now = Date.now()
+        const lookup = db.prepare('select count, expires from limits where key=? and expires>?')
+        const window = lookup.get(key, now)
+        const repeated = lookup.get(duplicate, now)
+        const full = Number(window?.count) >= 8
+        if (full || repeated) {
+          const retryAfter = Math.ceil((Number(full ? window.expires : repeated.expires) - now) / 1000)
+          res.setHeader('Retry-After', retryAfter)
+          return reply(429, { code: full ? 'frequency' : 'duplicate', retryAfter, requestId })
+        }
+        limit(key, 8, 600000)
+        limit(duplicate, 1, 30000)
         return reply(200, { answer: await api.ask(history) })
       }
       const lead = normalize(data)
       check(inbox || api.orders, 503)
       return reply(200, { accepted: true, id: await accept(lead) })
     } catch (err) {
+      if (path === '/api/chat' && err.status === 429) {
+        const code = err.code === 'daily' ? 'daily' : 'provider'
+        console.info('chat: ' + code)
+        return reply(429, { code, requestId })
+      }
       reply(err.status || 502, { error: 'Запрос не выполнен', requestId })
     }
   })
