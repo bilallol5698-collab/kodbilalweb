@@ -60,7 +60,7 @@ export function createApp(env, db, transport = fetch) {
   const cache = files(),
     api = integrations(env, transport)
   const reviews = env.ORDER_MODE === 'telegram' && api.orders ? reviewService(env, transport) : null
-  const routes = ['/api/status', '/api/order']
+  const routes = ['/api/status', '/api/order', '/api/chat']
   if (reviews) routes.push('/api/reviews', '/api/review-stream')
   const inbox = env.ORDER_MODE === 'inbox'
   check(!env.ORDER_MODE || inbox || env.ORDER_MODE === 'workspace' || env.ORDER_MODE === 'telegram')
