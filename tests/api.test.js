@@ -149,7 +149,7 @@ test('chat has fixed model, output cap and daily budget', async (t) => {
   assert.equal((await post('/api/chat', req)).status, 429)
   assert.equal(meter.length, 2)
   req.messages[0].content = 'Ещё'
-  assert.equal((await post('/api/chat', req)).status, 429)
+  assert.equal((await (await post('/api/chat', req)).json()).code, 'daily')
   assert.equal(meter.length, 3)
 })
 test('opt-in local inbox saves once and has no HTTP read route', async (t) => {
@@ -522,4 +522,36 @@ test('Chat follow-ups keep context and accept plain text without accepting model
   assert.match(price, /10.000/)
   assert.equal(await ask('Что ещё?'), 'Нужна запись?')
   assert.equal(calls, 3)
+})
+
+test('Rejected duplicates leave all remaining chat slots available', async (t) => {
+  let requests = 0
+  const post = await run(
+    t,
+    async (url) => {
+      if (url.endsWith('/kbw_chat_meter')) return Response.json(true)
+      requests++
+      return Response.json({
+        status: 'completed',
+        usage: { input_tokens: 100, output_tokens: 20 },
+        output: [{ type: 'message', content: [{ type: 'output_text', text: 'Ответ студии' }] }],
+      })
+    },
+    { ...config, AI_DAILY_REQUESTS: '300' },
+  )
+  const ask = (n) => post('/api/chat', { messages: [{ role: 'user', content: 'Вопрос ' + n }] })
+  assert.equal((await ask(1)).status, 200)
+  for (let i = 0; i < 10; i++) {
+    const r = await ask(1)
+    assert.equal(r.status, 429)
+    assert.equal((await r.json()).code, 'duplicate')
+    assert.ok(+r.headers.get('retry-after') <= 30)
+  }
+  for (let i = 2; i <= 8; i++) assert.equal((await ask(i)).status, 200)
+  const r = await ask(9)
+  assert.equal(r.status, 429)
+  const data = await r.json()
+  assert.equal(data.code, 'frequency')
+  assert.ok(data.retryAfter > 0 && data.retryAfter <= 600)
+  assert.equal(requests, 8)
 })

@@ -28,6 +28,10 @@ export async function testOrderRecovery(browser) {
       }
       if (url.pathname === '/api/chat' && req.method() === 'POST') {
         const turns = req.postDataJSON().messages
+        if (turns.at(-1).content === 'Повтор')
+          return route.fulfill({ headers, status: 429, json: { code: 'duplicate', retryAfter: 20 } })
+        if (turns.at(-1).content === 'Пауза')
+          return route.fulfill({ headers, status: 429, json: { code: 'frequency', retryAfter: 1 } })
         if (turns.length === 3) {
           assert.equal(turns[1].content, 'Тестовое описание каталога')
           assert.equal(turns[2].content, 'Что')
@@ -80,6 +84,15 @@ export async function testOrderRecovery(browser) {
     await page.tap('#chat button')
     await page.waitForSelector('#chatStatus:text("Вопрос сохранён")')
     assert.equal(await page.inputValue('#chat textarea'), 'Что')
+    await page.fill('#chat textarea', 'Повтор')
+    await page.tap('#chat button')
+    await page.waitForSelector('#chatStatus:text("Повтор через")')
+    assert.ok(await page.isDisabled('#chat button'))
+    await page.fill('#chat textarea', 'Пауза')
+    await page.tap('#chat button')
+    await page.waitForSelector('#chatStatus:text("Можно написать через")')
+    await page.waitForSelector('#chat button:enabled')
+    assert.equal(await page.inputValue('#chat textarea'), 'Пауза')
     await page.tap('#transfer')
     assert.equal(await page.inputValue('#order [name=task]'), 'Тестовое описание каталога')
     assert.equal(posts, 2)

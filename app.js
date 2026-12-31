@@ -485,6 +485,14 @@ async function request(path, data) {
       ...(data ? { method: 'POST', body: JSON.stringify(data) } : {}),
       signal: controller.signal,
     })
+    if (path === 'chat' && r.status === 429) {
+      const detail = await r.json().catch(() => null)
+      throw Object.assign(Error('Chat throttled'), {
+        throttled: true,
+        code: detail?.code,
+        retryAfter: detail?.retryAfter,
+      })
+    }
     if (!r.ok || !r.headers.get('content-type')?.includes('application/json'))
       throw Error(
         r.status === 429
@@ -768,8 +776,28 @@ function assistantChat() {
   }
   window.visualViewport?.addEventListener('resize', fit)
   window.visualViewport?.addEventListener('scroll', fit)
+  let until = 0,
+    repeated = '',
+    timer
+  function cooldown() {
+    clearTimeout(timer)
+    const seconds = Math.ceil((until - Date.now()) / 1000)
+    if (seconds <= 0) {
+      until = 0
+      repeated = ''
+      info.textContent = ''
+    } else {
+      const clock = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
+      info.textContent = repeated
+        ? 'Повтор через ' + clock + '. Другой вопрос можно задать сейчас.'
+        : 'Пауза между запросами. Можно написать через ' + clock + '.'
+      timer = setTimeout(cooldown, 1000)
+    }
+    sync()
+  }
   function sync() {
-    send.disabled = busy || !ready || !input.value.trim()
+    const blocked = until > Date.now() && (!repeated || input.value.trim() === repeated)
+    send.disabled = busy || !ready || blocked || !input.value.trim()
     input.style.height = 'auto'
     input.style.height = Math.min(92, input.scrollHeight + 2) + 'px'
   }
@@ -782,7 +810,7 @@ function assistantChat() {
       fab.setAttribute('aria-expanded', 'true')
       fit()
       $('.kb-h button').focus({ preventScroll: true })
-      if (busy) return
+      if (busy || until > Date.now()) return
       const seq = ++opened
       ready = false
       sync()
@@ -812,6 +840,9 @@ function assistantChat() {
     const prompt = input.value.trim()
     if (!prompt || send.disabled) return
     setTopics(false)
+    clearTimeout(timer)
+    until = 0
+    repeated = ''
     busy = true
     topics.disabled = true
     input.readOnly = true
@@ -840,9 +871,22 @@ function assistantChat() {
       reply.remove()
       input.value = prompt
       transfer.hidden = history.length === 0
-      info.textContent = err.message?.includes('Лимит')
-        ? 'Лимит исчерпан. Попробуйте позже.'
-        : 'Не удалось ответить. Вопрос сохранён.'
+      if (
+        err.throttled &&
+        ['frequency', 'duplicate'].includes(err.code) &&
+        Number.isInteger(err.retryAfter) &&
+        err.retryAfter > 0 &&
+        err.retryAfter <= 600
+      ) {
+        until = Date.now() + 1000 * err.retryAfter
+        repeated = err.code === 'duplicate' ? prompt : ''
+        cooldown()
+      } else if (err.throttled) {
+        info.textContent =
+          err.code === 'daily'
+            ? 'На сегодня лимит ИИ исчерпан. Обновится в 00:00 мск.'
+            : 'ИИ временно перегружен. Попробуйте позже.'
+      } else info.textContent = 'Не удалось ответить. Вопрос сохранён.'
     } finally {
       busy = false
       topics.disabled = false
