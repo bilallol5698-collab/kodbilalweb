@@ -83,11 +83,6 @@ ${consent ? `<aside hidden id="analytics-choice" aria-label="Настройки 
 <footer class="footer" id="contacts"><div class="container">${home ? socials : ''}
 ${consent ? '<button hidden id="analytics-settings" aria-controls="analytics-choice" type="button">Настроить cookie</button>' : ''}<div class="footer__bottom">${logo}<a href="#top">Наверх ↑</a><p class="kb-legal"><a href="privacy.html">Политика конфиденциальности</a><a href="privacy.html#cookies">Cookie</a><a href="${workspace}">Workspace ↗</a></p></div></div></footer>
 ${home ? help : ''}
-<dialog ${home ? 'class="ym-hide-content ym-disable-keys" ' : ''}id="assistant" aria-labelledby="consultant"><button class="close" aria-label="Закрыть">×</button><h2 id="consultant">ИИ-консультант</h2>
-<p class="fine">При отправке вопроса сообщения получит Yandex AI Studio (DeepSeek). Не вводите личные данные и закрытую информацию. Проверяйте ответы с командой.</p>
-<div id="messages" role="log"></div><p role="status" id="chatStatus"></p>
-<form id="chat" hidden><label>Вопрос о проекте<textarea maxlength="900" required rows="3" placeholder="Например, как принимать заказы из каталога?"></textarea></label>
-<div class="actions"><button disabled>Спросить</button><button type="button" class="secondary" id="transfer" hidden>В заявку</button></div></form><div class="actions"><a class="link" href="/#order-section">К заявке ↓</a><a class="link" target="_blank" rel="noopener" href="https://t.me/obscurantizm1">Билал в Telegram ↗</a></div></dialog>
 </body></html>\n`
   // 404 may be served for any nested URL. Root file references without a base element.
   write(file, missing ? markup.replace(/(src|href)="(?![a-z]+:|#|\/)/g, '$1="/') : markup)

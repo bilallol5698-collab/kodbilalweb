@@ -204,7 +204,7 @@ try {
   await p.click('#q1')
   assert.match(await p.innerText('#a1'), /10 000/)
   await p.click('.kb-fab')
-  await p.click('.kb-q button:text("Сколько стоит сайт?")')
+  await p.click('.kb-q button:text("Цена")')
   await p.waitForSelector('.kb-m a[href="#price"]')
   await p.keyboard.press('Escape')
   assert.equal(await p.getAttribute('.kb-fab', 'aria-expanded'), 'false')
@@ -282,15 +282,12 @@ try {
   )
   await p.keyboard.press('Escape')
   await p.click('.kb-fab')
-  await p.click('.kb-q button:text("Сколько стоит сайт?")')
-  assert.equal(await p.locator('.kb-dots i').count(), 3)
-  assert.equal(
-    await p
-      .locator('.kb-dots i')
-      .first()
-      .evaluate((el) => getComputedStyle(el).animationName),
-    'kbb',
-  )
+  await p.click('.kb-q button:text("Цена")')
+  assert.ok(await p.isHidden('.kb-q'))
+  await p.click('#topics')
+  assert.equal(await p.locator('.kb-q button').count(), 9)
+  await p.click('.kb-q button:text("Домен")')
+  assert.ok(await p.isVisible('#chat textarea'))
   await p.waitForSelector('.kb-m a[href="#price"]')
   await shot('helper')
   await p.emulateMedia({ reducedMotion: 'reduce' })

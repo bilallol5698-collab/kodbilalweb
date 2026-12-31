@@ -52,6 +52,10 @@ export const homePage =
 export const socials = partial('socials')
 export const help = `<button class="kb-fab" type="button" aria-expanded="false" aria-controls="helper" aria-label="Задать вопрос"><i aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a9 9 0 0 1-12.8 8.2L3 21l1.5-5A9 9 0 1 1 21 11.5Z"/><path d="M7.5 11.5h1.7m2 0h1.7m2 0h1.7"/></svg></i><span>Задать вопрос</span></button>
 <aside id="helper" class="kb-chat ym-hide-content ym-disable-keys" role="dialog" aria-label="Консультант" inert>
-<div class="kb-h"><span class="av">K</span><span><b>Консультант</b><small>Справка по частым вопросам</small></span><button aria-label="Закрыть справку">×</button></div>
-<div class="kb-ms" role="log"><div class="kb-m bot">Здравствуйте! Выберите вопрос о работе студии или откройте ИИ-консультанта.</div></div>
-<div class="kb-q"><button data-chat>ИИ-консультант ↗</button></div></aside>`
+<div class="kb-h"><span class="av" aria-hidden="true">K</span><span><b>ИИ-консультант</b><small>DeepSeek · Яндекс</small></span><button aria-label="Закрыть чат">×</button></div>
+<div class="kb-ms" role="log" aria-label="Переписка"><div class="kb-m bot">Чем могу помочь?</div></div>
+<div class="kb-bar"><button id="topics" aria-expanded="true" aria-controls="kb-topics">Быстрые ответы</button><a href="https://t.me/obscurantizm1" target="_blank" rel="noopener">Билал ↗</a><button id="transfer" hidden>В заявку ↗</button></div>
+<div class="kb-q" id="kb-topics"></div>
+<div id="chatStatus" role="status"></div>
+<form id="chat"><textarea required rows="1" maxlength="900" aria-label="Вопрос консультанту" placeholder="Напишите вопрос…" aria-describedby="chatNote"></textarea><button disabled aria-label="Отправить"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></form>
+<small id="chatNote">Не указывайте личные данные</small></aside>`

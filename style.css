@@ -718,23 +718,6 @@ dialog h2 {
   right: 12px;
   top: 15px;
 }
-#messages {
-  max-height: 30vh;
-  overflow: auto;
-  white-space: pre-wrap;
-}
-#messages p {
-  background: #e6ede7;
-  padding: 12px;
-  border-radius: 8px;
-  font-size: 16px;
-}
-#messages p:nth-child(even) {
-  background: white;
-}
-#chat .actions {
-  margin: 15px 0;
-}
 .mobile-menu {
   overflow: auto;
   overscroll-behavior: contain;
@@ -3576,24 +3559,42 @@ a:focus-visible {
   .header__cta {font-size:13px;padding-inline:14px}
 }
 
-#assistant {max-height: 90dvh; overflow-wrap: anywhere; overscroll-behavior: contain}
-#assistant .actions {flex-wrap: wrap}
-#messages p {margin: 8px 0; line-height: 1.45}
-#messages p:nth-child(odd) {margin-left: 9%}
-#messages p:nth-child(even) {margin-right: 5%}
-#chatStatus[aria-busy]::before {
-  content: ''; display:inline-block; width: .8em; height:.8em; margin-right:.6em;
-  border:2px solid currentColor; border-right-color:transparent; border-radius:50%;
+.kb-chat {
+  --dock: min(86px, 11dvh);
+  bottom: calc(var(--chat-lift, 0px) + var(--dock) + env(safe-area-inset-bottom));
+  height: min(496px, calc(var(--chat-height, 100dvh) - var(--dock) - 16px - env(safe-area-inset-bottom)));
 }
-@media (prefers-reduced-motion:no-preference) {
-  #chatStatus[aria-busy]::before {animation: chat-wait .8s linear infinite}
-  #messages p {animation: chat-enter .2s ease-out}
+.kb-h {padding: 10px 14px}
+.kb-ms {min-height: 0; padding: 12px 14px; overflow-wrap: anywhere}
+.kb-m {white-space: pre-wrap}
+.kb-bar {display: flex; align-items: center; justify-content: space-between; padding: 0 15px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 650; color: var(--accent)}
+.kb-bar > * {display:flex; align-items:center; min-height:44px}
+#topics::after {content:''; width:7px; height:7px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); margin:-4px 0 0 10px}
+#topics[aria-expanded=true]::after {transform:rotate(225deg);margin-top:4px}
+.kb-q {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:0 12px 8px; border:0; max-height:none; flex:none}
+.kb-q button {border-radius:11px; padding:4px 0; font-size:13px; border-width:1px}
+#chat {display:flex; align-items:flex-end; margin:4px 12px 0; padding:4px; background:var(--bg-soft); border:1px solid var(--line); border-radius:24px; flex:none}
+#chat:focus-within {border-color:var(--accent)}
+#chat textarea {flex:1; min-width:0; min-height:44px; margin:0; padding:11px; line-height:22px; border:none; background:transparent; resize:none; outline:none}
+#chat button {display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--accent); color:white; flex:none}
+#chat button:disabled {opacity:.55}
+#chatNote {text-align:center; font-size:12px; color:var(--ink-2); padding:6px 0 10px}
+#chatStatus:not(:empty) {padding:0 15px 6px; font-size:13px}
+#transfer {align-self:flex-end; padding:8px 14px; min-height:44px; color:var(--accent); font-weight:700; font-size:14px}
+.kb-chat:has(#transfer:not([hidden])) .kb-bar {gap:4px}
+#transfer:not([hidden]) {padding-inline:0}
+@media(max-width:767px) {
+  .kb-chat.keyboard {--dock:6px}
 }
-@keyframes chat-wait {to {transform:rotate(360deg)}}
-@keyframes chat-enter {from {opacity:0; transform:translateY(4px)}}
-@media(max-width:540px) {
-  #assistant {width:calc(100% - 24px); padding:18px; max-height:94dvh}
-  #assistant h2 {font-size:24px}
-  #assistant textarea {min-height:74px; font-size:16px}
-  #messages {max-height:27dvh}
+@media(max-width:365px) {
+  .kb-bar {font-size:12px; padding:0 10px}
+  .kb-q button {font-size:12px}
+  .kb-chat:has(#transfer:not([hidden])) .kb-bar {gap:3px}
+  #transfer {font-size:12px; padding:6px 9px}
+}
+@media(max-height:540px) {
+  .kb-chat {--dock:6px}
+  .kb-chat:has(.kb-q:not([hidden])) .kb-ms {display:none}
+  .kb-chat .kb-h {padding:3px 12px}
+  .kb-q {max-height:calc(100dvh - 220px)}
 }

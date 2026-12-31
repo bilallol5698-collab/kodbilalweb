@@ -135,12 +135,13 @@ for (const btn of all('.faq__q')) {
 }
 const fab = $('.kb-fab'),
   helper = $('#helper')
+let chatOpener = fab
 function closeHelp(focus = false) {
   if (!helper) return
   helper.classList.remove('on')
   helper.inert = true
   fab.setAttribute('aria-expanded', 'false')
-  if (focus) fab.focus({ preventScroll: true })
+  if (focus) chatOpener.focus({ preventScroll: true })
 }
 if (helper) {
   // Keep the floating help control clear of the active form and its buttons.
@@ -154,92 +155,6 @@ if (helper) {
       fab.classList.toggle('over-form', visibleForms.size > 0)
     })
     for (const form of all('#calc,#order')) observer.observe(form)
-  }
-  const log = $('.kb-ms')
-  const quick = [
-    [
-      'Сколько стоит сайт?',
-      'Разработка сайта — от 10 000 ₽. Выберите страницы, дизайн и функции, чтобы оценить бюджет.',
-      'Рассчитать стоимость',
-      '#price',
-    ],
-    [
-      'Сколько занимает разработка?',
-      'Срок зависит от объёма, материалов и интеграций. Укажите желаемую дату, и мы обсудим этапы.',
-      'Оставить заявку',
-      '#order-section',
-    ],
-    [
-      'Как вы работаете?',
-      'Начинаем с задачи и аудитории, согласуем концепцию, разрабатываем и тестируем сайт. После вашего одобрения запускаем и передаём доступы.',
-      'Этапы работы',
-      '#process',
-    ],
-    ['Когда нужно платить?', 'Макет показываем до оплаты. Порядок оплаты согласуем в договоре.'],
-    ['Кому принадлежит домен?', 'Вам. Оформляем домен и хостинг на ваше имя и передаём доступы.'],
-    ['Вы работаете по договору?', 'Да, фиксируем стоимость, сроки и состав работ.'],
-    [
-      'Для какого бизнеса?',
-      'Среди примеров есть ресторан, салон красоты, архитектурное бюро, магазин, клиника и агентство недвижимости.',
-      'Примеры по сферам',
-      '#spheres',
-    ],
-    [
-      'Покажите примеры работ',
-      'Сравните компьютерную и мобильную версии в портфолио.',
-      'Смотреть работы',
-      'portfolio.html',
-    ],
-    [
-      'Как с вами связаться?',
-      'Напишите в Telegram или WhatsApp либо оставьте заявку.',
-      'Контакты',
-      '#contacts',
-    ],
-  ]
-  function bubble(kind, text) {
-    const el = document.createElement('div')
-    el.className = 'kb-m ' + kind
-    el.textContent = text
-    log.append(el)
-    log.scrollTop = log.scrollHeight
-    return el
-  }
-  for (const [question, answer, label, href] of quick) {
-    const btn = document.createElement('button')
-    btn.textContent = question
-    $('.kb-q').append(btn)
-    btn.onclick = () => {
-      bubble('me', question)
-      const reply = bubble('bot', '')
-      const dots = document.createElement('span')
-      dots.className = 'kb-dots'
-      dots.setAttribute('aria-label', 'Загрузка ответа')
-      for (let i = 0; i < 3; i++) dots.append(document.createElement('i'))
-      reply.append(dots)
-      log.scrollTop = log.scrollHeight
-      setTimeout(
-        () => {
-          reply.textContent = answer
-          if (href) {
-            const link = document.createElement('a')
-            link.href = href
-            link.textContent = label
-            link.onclick = () => closeHelp()
-            reply.append(document.createElement('br'), link)
-          }
-          log.scrollTop = log.scrollHeight
-        },
-        matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650,
-      )
-    }
-  }
-  fab.onclick = () => {
-    if (!helper.inert) return closeHelp(true)
-    helper.inert = false
-    helper.classList.add('on')
-    fab.setAttribute('aria-expanded', 'true')
-    $('.kb-h button').focus({ preventScroll: true })
   }
   $('.kb-h button').onclick = () => closeHelp(true)
   document.addEventListener('pointerdown', (e) => {
@@ -748,67 +663,192 @@ async function orders() {
     : 'Онлайн-приём не подключён или временно недоступен. Скопируйте заявку и отправьте её в Telegram или WhatsApp.'
 }
 function assistantChat() {
-  const dialog = $('#assistant'),
-    chat = $('#chat'),
+  const chat = $('#chat'),
     input = $('#chat textarea'),
     send = $('#chat button'),
     transfer = $('#transfer'),
-    log = $('#messages'),
-    info = $('#chatStatus')
+    info = $('#chatStatus'),
+    topics = $('#topics'),
+    panel = $('.kb-q')
   const history = []
-  $('.close').onclick = () => dialog.close()
-  for (const link of all('#assistant a')) link.onclick = () => dialog.close()
-  for (const btn of all('[data-chat]'))
-    btn.onclick = async () => {
-      closeHelp()
-      dialog.showModal()
-      info.textContent = 'Проверяем подключение…'
-      chat.hidden = true
-      const state = orderOrigin ? await request('status', null).catch(() => ({})) : await status
-      if (!dialog.open) return
-      const ready = state.ai === true
-      info.textContent =
-        history.length % 2
-          ? 'Готовлю ответ…'
-          : ready
-            ? 'Расскажите о бизнесе и задаче. Помогу выбрать сайт и составить описание проекта.'
-            : 'ИИ сейчас недоступен. Можно заполнить заявку самостоятельно.'
-      chat.hidden = !ready
-      send.disabled = !ready || history.length % 2 === 1
-    }
-  function add(role, content) {
-    history.push({ role, content })
-    const p = document.createElement('p')
-    p.textContent = (role === 'user' ? 'Вы · ' : 'ИИ · ') + content
-    log.append(p)
+  let busy = false,
+    ready = false,
+    opened = 0
+  function setTopics(show) {
+    topics.setAttribute('aria-expanded', String(show))
+    panel.hidden = !show
+  }
+  topics.onclick = () => setTopics(panel.hidden)
+  const log = $('.kb-ms')
+  const quick = [
+    ['Сколько стоит сайт?', 'Сайт — от 10 000 ₽.', 'Рассчитать стоимость', '#price'],
+    [
+      'Сколько занимает разработка?',
+      'Срок зависит от объёма и интеграций. Укажите желаемую дату в заявке.',
+      'Оставить заявку',
+      '#order-section',
+    ],
+    [
+      'Как вы работаете?',
+      'Обсуждаем задачу, согласуем дизайн, собираем и тестируем сайт. После одобрения запускаем.',
+      'Этапы работы',
+      '#process',
+    ],
+    ['Когда нужно платить?', 'Макет показываем до оплаты. Порядок оплаты согласуем в договоре.'],
+    ['Кому принадлежит домен?', 'Вам. Оформляем домен и хостинг на ваше имя и передаём доступы.'],
+    ['Вы работаете по договору?', 'Да, фиксируем стоимость, сроки и состав работ.'],
+    [
+      'Для какого бизнеса?',
+      'Среди примеров есть ресторан, салон красоты, архитектурное бюро, магазин, клиника и агентство недвижимости.',
+      'Примеры по сферам',
+      '#spheres',
+    ],
+    [
+      'Покажите примеры работ',
+      'Сравните компьютерную и мобильную версии в портфолио.',
+      'Смотреть работы',
+      'portfolio.html',
+    ],
+    [
+      'Как с вами связаться?',
+      'Напишите в Telegram или WhatsApp либо оставьте заявку.',
+      'Контакты',
+      '#contacts',
+    ],
+  ]
+  function bubble(kind, text) {
+    const el = document.createElement('div')
+    el.className = 'kb-m ' + kind
+    el.textContent = text
+    log.append(el)
     log.scrollTop = log.scrollHeight
+    return el
+  }
+
+  const titles = [
+    'Цена',
+    'Сроки',
+    'Этапы',
+    'Оплата',
+    'Домен',
+    'Договор',
+    'Отрасли',
+    'Работы',
+    'Контакты',
+  ]
+  quick.forEach(([question, answer, label, href], i) => {
+    const btn = document.createElement('button')
+    btn.textContent = titles[i]
+    btn.title = question
+    panel.append(btn)
+    btn.onclick = () => {
+      setTopics(false)
+      topics.focus({ preventScroll: true })
+      bubble('me', question)
+      const reply = bubble('bot', answer)
+      if (href) {
+        const link = document.createElement('a')
+        link.href = href
+        link.textContent = label
+        link.onclick = () => closeHelp()
+        reply.append(document.createElement('br'), link)
+      }
+      log.scrollTop = log.scrollHeight
+    }
+  })
+  function fit() {
+    const viewport = window.visualViewport
+    if (!viewport || helper.inert) return
+    helper.classList.toggle('keyboard', window.innerHeight - viewport.height > 100)
+    helper.style.setProperty('--chat-height', viewport.height + 'px')
+    helper.style.setProperty(
+      '--chat-lift',
+      Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) + 'px',
+    )
+  }
+  window.visualViewport?.addEventListener('resize', fit)
+  window.visualViewport?.addEventListener('scroll', fit)
+  function sync() {
+    send.disabled = busy || !ready || !input.value.trim()
+    input.style.height = 'auto'
+    input.style.height = Math.min(92, input.scrollHeight + 2) + 'px'
+  }
+  for (const btn of [fab, ...all('[data-chat]')])
+    btn.onclick = async () => {
+      if (!helper.inert) return closeHelp(true)
+      chatOpener = btn
+      helper.inert = false
+      helper.classList.add('on')
+      fab.setAttribute('aria-expanded', 'true')
+      fit()
+      $('.kb-h button').focus({ preventScroll: true })
+      if (busy) return
+      const seq = ++opened
+      ready = false
+      sync()
+      info.textContent = 'Подключение…'
+      const state = orderOrigin ? await request('status', null).catch(() => ({})) : await status
+      if (seq !== opened) return
+      ready = state.ai === true
+      info.textContent = ready ? '' : 'ИИ недоступен. Быстрые ответы работают.'
+      sync()
+    }
+  input.onfocus = () => {
+    setTopics(false)
+    log.scrollTop = log.scrollHeight
+  }
+  input.oninput = () => {
+    sync()
+    log.scrollTop = log.scrollHeight
+  }
+  input.onkeydown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) {
+      e.preventDefault()
+      if (!send.disabled) chat.requestSubmit()
+    }
   }
   chat.onsubmit = async (e) => {
     e.preventDefault()
     const prompt = input.value.trim()
     if (!prompt || send.disabled) return
-    send.disabled = true
-    input.disabled = true
+    setTopics(false)
+    busy = true
+    topics.disabled = true
+    input.readOnly = true
+    input.blur()
+    info.textContent = ''
     transfer.hidden = true
-    add('user', prompt)
-    info.textContent = 'Готовлю ответ…'
-    info.setAttribute('aria-busy', 'true')
+    const sent = bubble('me', prompt)
+    input.value = ''
+    sync()
+    const reply = bubble('bot', '')
+    const dots = document.createElement('span')
+    dots.className = 'kb-dots'
+    dots.setAttribute('aria-label', 'Готовлю ответ')
+    for (let i = 0; i < 3; i++) dots.append(document.createElement('i'))
+    reply.append(dots)
+    log.scrollTop = log.scrollHeight
+    const message = { role: 'user', content: prompt }
     try {
-      const result = await request('chat', { messages: history.slice(-9) })
-      if (!result.answer) throw Error('Не удалось получить ответ.')
-      add('assistant', result.answer)
-      input.value = ''
-      info.textContent = 'Проверьте ответ. Последний текст можно добавить в описание задачи.'
+      const result = await request('chat', { messages: [...history.slice(-8), message] })
+      if (!result.answer) throw Error()
+      history.push(message, { role: 'assistant', content: result.answer })
+      reply.textContent = result.answer
       transfer.hidden = false
     } catch (err) {
-      info.textContent = 'Ответ не получен. ' + err.message
-      history.pop()
-      log.lastChild.remove()
+      sent.remove()
+      reply.remove()
+      input.value = prompt
+      info.textContent = err.message?.includes('Лимит')
+        ? 'Лимит исчерпан. Попробуйте позже.'
+        : 'Нет ответа. Попробуйте позже.'
     } finally {
-      info.removeAttribute('aria-busy')
-      input.disabled = false
-      send.disabled = false
-      if (dialog.open) input.focus()
+      busy = false
+      topics.disabled = false
+      input.readOnly = false
+      sync()
+      if (reply.isConnected)
+        log.scrollTop += reply.getBoundingClientRect().top - log.getBoundingClientRect().top - 10
     }
   }
   transfer.onclick = () => {
@@ -820,7 +860,8 @@ function assistantChat() {
     }
     task.value = value
     task.setCustomValidity('')
-    dialog.close()
+    transfer.hidden = true
+    closeHelp()
     task.focus()
   }
 }
