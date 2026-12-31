@@ -25,8 +25,8 @@ const config = {
   APP_ORIGIN: origin,
   WORKSPACE_URL: 'https://workspace.kodbilalweb.ru/incoming',
   WORKSPACE_TOKEN: 'test-only',
-  OPENAI_API_KEY: 'test-only',
-  OPENAI_MODEL: 'test',
+  YANDEX_API_KEY: 'test-only',
+  YANDEX_FOLDER_ID: 'a'.repeat(20),
   AI_DAILY_REQUESTS: '1',
 }
 /** @param {Partial<typeof config> & { PREVIEW?: boolean, ORDER_MODE?: string }} [env] */
@@ -98,7 +98,11 @@ test('inbox only acknowledges verified receipts; deduplicates and retries with t
   assert.equal(ids[0], ids[1])
 })
 test('default offline, origin, private paths, body cap, IP rate limit', async (t) => {
-  const post = await run(t, () => assert.fail(), { ...config, WORKSPACE_TOKEN: '', OPENAI_MODEL: '' })
+  const post = await run(t, () => assert.fail(), {
+    ...config,
+    WORKSPACE_TOKEN: '',
+    YANDEX_FOLDER_ID: '',
+  })
   assert.deepEqual(await (await post('/api/status')).json(), { ai: false, orders: false })
   assert.equal((await post('/server.js')).status, 404)
   assert.equal((await post('/api/order', sample, 'https://other.example')).status, 403)
@@ -110,9 +114,16 @@ test('default offline, origin, private paths, body cap, IP rate limit', async (t
 test('chat has fixed model, output cap and daily budget', async (t) => {
   const post = await run(t, async (url, opts) => {
     const data = JSON.parse(opts.body)
-    assert.equal(data.model, 'test')
-    assert.equal(data.max_completion_tokens, 550)
-    return Response.json({ choices: [{ message: { content: 'ok' } }] })
+    assert.equal(url, 'https://llm.api.cloud.yandex.net/foundationModels/v1/completion')
+    assert.equal(opts.headers.Authorization, 'Api-Key test-only')
+    assert.equal(opts.headers['x-data-logging-enabled'], 'false')
+    assert.equal(data.modelUri, 'gpt://' + 'a'.repeat(20) + '/yandexgpt-lite/latest')
+    assert.equal(data.completionOptions.maxTokens, '550')
+    assert.equal(data.messages[0].role, 'system')
+    assert.deepEqual(data.messages[1], { role: 'user', text: 'Пример' })
+    return Response.json({
+      result: { alternatives: [{ status: 'ALTERNATIVE_STATUS_FINAL', message: { text: 'ok' } }] },
+    })
   })
   const req = { messages: [{ role: 'user', content: 'Пример' }] }
   assert.deepEqual(await (await post('/api/chat', req)).json(), { answer: 'ok' })
@@ -372,4 +383,28 @@ test('Counter outage does not block Telegram delivery or expose UUID in the mess
   )
   assert.equal((await (await req('/api/order', sample)).json()).accepted, true)
   assert.equal(title, 'Заявка KodBilalWeb')
+})
+
+test('YandexGPT in standalone API refuses requests when disabled and rejects incomplete answers', async (t) => {
+  const req = { messages: [{ role: 'user', content: 'Какие услуги?' }] }
+  let called = 0
+  const mock = async () => {
+    called++
+    return Response.json({
+      result: {
+        alternatives: [{ status: 'ALTERNATIVE_STATUS_TRUNCATED_FINAL', message: { text: 'partial' } }],
+      },
+    })
+  }
+  const enabled = { ...config, ...bot, API_ONLY: '1', WORKSPACE_URL: '', WORKSPACE_TOKEN: '' }
+  const disabled = await run(t, mock, { ...enabled, AI_DAILY_REQUESTS: '0' })
+  assert.equal((await disabled('/api/chat', req)).status, 503)
+  const post = await run(t, mock, enabled)
+  assert.equal((await post('/api/chat', req, 'https://other.example')).status, 403)
+  assert.equal(called, 0)
+  const res = await post('/api/chat', req)
+  assert.equal(res.headers.get('access-control-allow-origin'), origin)
+  assert.equal(res.status, 502)
+  assert.equal((await res.json()).answer, undefined)
+  assert.equal(called, 1)
 })
