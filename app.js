@@ -839,9 +839,10 @@ function assistantChat() {
       sent.remove()
       reply.remove()
       input.value = prompt
+      transfer.hidden = history.length === 0
       info.textContent = err.message?.includes('Лимит')
         ? 'Лимит исчерпан. Попробуйте позже.'
-        : 'Нет ответа. Попробуйте позже.'
+        : 'Не удалось ответить. Вопрос сохранён.'
     } finally {
       busy = false
       topics.disabled = false

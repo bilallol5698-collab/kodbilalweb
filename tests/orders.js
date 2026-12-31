@@ -27,6 +27,12 @@ export async function testOrderRecovery(browser) {
         return route.fulfill({ headers, json: { orders: true, telegram: connected, ai: connected } })
       }
       if (url.pathname === '/api/chat' && req.method() === 'POST') {
+        const turns = req.postDataJSON().messages
+        if (turns.length === 3) {
+          assert.equal(turns[1].content, 'Тестовое описание каталога')
+          assert.equal(turns[2].content, 'Что')
+          return route.fulfill({ headers, status: 502, json: { error: 'test' } })
+        }
         assert.deepEqual(req.postDataJSON(), { messages: [{ role: 'user', content: 'Нужен каталог' }] })
         return route.fulfill({ headers, json: { answer: 'Тестовое описание каталога' } })
       }
@@ -69,6 +75,11 @@ export async function testOrderRecovery(browser) {
     await page.tap('#order-section [data-chat]')
     await page.fill('#chat textarea', 'Нужен каталог')
     await page.tap('#chat button')
+    await page.waitForSelector('#transfer:visible')
+    await page.fill('#chat textarea', 'Что')
+    await page.tap('#chat button')
+    await page.waitForSelector('#chatStatus:text("Вопрос сохранён")')
+    assert.equal(await page.inputValue('#chat textarea'), 'Что')
     await page.tap('#transfer')
     assert.equal(await page.inputValue('#order [name=task]'), 'Тестовое описание каталога')
     assert.equal(posts, 2)

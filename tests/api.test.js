@@ -482,3 +482,44 @@ test('Chat fails closed on invalid prices, budget store outage and throttling', 
     assert.equal(attempts, status === 503 ? 0 : 1)
   }
 })
+
+test('Chat follow-ups keep context and accept plain text without accepting model prices', async (t) => {
+  const answers = [
+    'Сначала уточним число страниц.',
+    '{"text":"Сайт стоит 90 000 ₽. Какая задача?"}',
+    '{"text":"Нужна запись?"}',
+  ]
+  let calls = 0
+  const post = await run(
+    t,
+    async (url, opts) => {
+      if (url.endsWith('/kbw_chat_meter')) return Response.json(true)
+      const { input } = JSON.parse(opts.body)
+      assert.deepEqual(JSON.parse(input[1].content), { text: 'Срок зависит от объёма.', quote: null })
+      return Response.json({
+        status: 'completed',
+        usage: { input_tokens: 10, output_tokens: 9 },
+        output: [{ type: 'message', content: [{ type: 'output_text', text: answers[calls++] }] }],
+      })
+    },
+    { ...config, AI_DAILY_REQUESTS: '5' },
+  )
+  const ask = async (content) =>
+    (
+      await (
+        await post('/api/chat', {
+          messages: [
+            { role: 'user', content: 'Сколько по времени делаете сайт?' },
+            { role: 'assistant', content: 'Срок зависит от объёма.' },
+            { role: 'user', content },
+          ],
+        })
+      ).json()
+    ).answer
+  assert.equal(await ask('Что'), answers[0])
+  const price = await ask('А цена?')
+  assert.doesNotMatch(price, /90 000/)
+  assert.match(price, /10.000/)
+  assert.equal(await ask('Что ещё?'), 'Нужна запись?')
+  assert.equal(calls, 3)
+})
