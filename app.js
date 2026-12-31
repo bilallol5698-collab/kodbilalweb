@@ -19,13 +19,24 @@ function setMenu(open) {
 burger.onclick = () => setMenu(nav.inert)
 nav.onclick = (e) => {
   const a = e.target.closest('a')
-  if (!a) return
+  if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return
+  const target =
+    document.body.classList.contains('studio-home') && a.hash && a.origin === location.origin
+      ? document.getElementById(a.hash.slice(1))
+      : null
   setMenu(false)
-  if (a.hash && document.getElementById(a.hash.slice(1))) {
-    const target = document.getElementById(a.hash.slice(1))
+  // Links from case pages and external links keep their native navigation.
+  if (!target) return
+  e.preventDefault()
+  const hash = a.hash
+  if (location.hash !== hash) history.pushState(null, '', hash)
+  // Let the menu release the scroll lock first. Repeat taps on the same hash also move.
+  requestAnimationFrame(() => {
+    if (!nav.inert || location.hash !== hash) return
     target.setAttribute('tabindex', '-1')
     target.focus({ preventScroll: true })
-  }
+    target.scrollIntoView({ block: 'start', behavior: 'instant' })
+  })
 }
 matchMedia('(min-width:900px)').onchange = () => setMenu(false)
 document.addEventListener('keydown', (e) => {
