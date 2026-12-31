@@ -93,6 +93,7 @@ function cover(p, eager = false) {
     : preview(p, eager)
 }
 const tags = {
+  pressure: ['Модель P-01 в 3D', 'Разборка по слоям', 'Выбор цветов и имени', 'Экспорт в PNG'],
   lash: ['Каталог и прайс', 'Выбор мастера', 'Запись в YCLIENTS', 'Букет в 3D'],
   atlas: ['Три модели домов', 'Разбор по этажам', 'Расчёт по площади', 'Выбор встречи'],
   sera: ['Меню с фильтрами', 'Трёхмерная рассадка', 'Подбор столика', 'Сохранение выбора'],
@@ -102,6 +103,7 @@ const tags = {
   workspace: ['Проекты и задачи', 'Работа с клиентами', 'Отчёты сотрудников', 'Роли сотрудников'],
 }
 const art = {
+  pressure: 'При прокрутке камера приближается к шнуровке, сетке и подошве. В конфигураторе модель можно вращать пальцем и сразу видеть, как меняется обувь.',
   lash: 'Светлый интерьер и живые фотографии работ дополняет объёмный букет. На телефоне запись доступна с первого экрана.',
   atlas:
     'Проект дома можно рассмотреть по этажам. Спокойный фон оставляет в центре внимания архитектуру и пропорции здания.',
@@ -123,7 +125,7 @@ function caseArt(p) {
 const group = (p) => (p.id === 'lash' ? 'Клиентские' : p.id === 'workspace' ? 'Продукты' : 'Демо')
 function gallery() {
   return `<section class="container inner-page" id="works">
-<div class="kicker">KodBilalWeb / Проекты</div><h1>Портфолио<sup>07</sup></h1>
+<div class="kicker">KodBilalWeb / Проекты</div><h1>Портфолио<sup>${String(projects.length).padStart(2, '0')}</sup></h1>
 <div class="filters" role="group" aria-label="Тип работы">${['Все', 'Клиентские', 'Демо', 'Продукты'].map((c, i) => `<button aria-pressed="${!i}">${c}</button>`).join('')}<label>Сфера<select id="industry"><option value="">Все направления</option>${projects.map((p) => `<option value="${p.id}">${p.industry}</option>`).join('')}</select></label></div>
 <div class="gallery">${projects.map((p) => `<a class="work" href="${p.id}.html" data-category="${group(p)}" data-case="${p.id}">${cover(p)}<h2>${p.title} ${arrow}</h2><small>${p.industry} · ${p.kind}</small></a>`).join('')}</div>
 </section>`
@@ -137,7 +139,7 @@ page(
 page(
   'portfolio.html',
   'Портфолио KodBilalWeb — сайты, магазины и веб-приложения',
-  'Lash Мастерская, пять демосайтов и собственная платформа студии. Задачи, решения и реальные экраны.',
+  'Lash Мастерская, шесть демосайтов и собственная платформа студии. Задачи, решения и реальные экраны.',
   gallery(),
 )
 for (const p of projects)
@@ -149,7 +151,7 @@ for (const p of projects)
 <article class="container case inner-page"><div class="case-top"><a href="portfolio.html" class="link">← Все проекты</a>
 ${p.id === 'workspace' ? '' : `<a target="_blank" rel="noopener" class="btn btn--primary btn--sm" href="${p.url}">${p.id === 'lash' ? 'Открыть сайт' : 'Открыть демо'} ${arrow}</a>`}</div>
 <p class="kicker">${p.kind}</p><h1>${p.title}</h1>
-<p class="industry">${p.industry} · ${p.id === 'workspace' ? 'Node.js, Express, PostgreSQL' : p.id === 'lash' ? 'React, TypeScript, Three.js' : 'HTML, CSS, JavaScript, Canvas'}</p>
+<p class="industry">${p.industry} · ${p.id === 'workspace' ? 'Node.js, Express, PostgreSQL' : ['lash', 'pressure'].includes(p.id) ? 'React, TypeScript, Three.js' : 'HTML, CSS, JavaScript, Canvas'}</p>
 ${caseArt(p)}
 <div class="case-info"><div><h2>Задача</h2><p>${p.goal}</p></div><div><h2>Решение</h2><p>${p.result}</p></div><div><h2>Интерфейс</h2><p>${art[p.id]}</p></div></div>
 <ul class="tags">${tags[p.id].map((t) => `<li>${t}</li>`).join('')}</ul>
@@ -190,6 +192,7 @@ mkdirSync('dist', { recursive: true })
 for (const file of [
   'assets',
   'salon',
+  'pressure',
   ...demos.map((p) => p.url),
   'CNAME',
   'favicon.ico',

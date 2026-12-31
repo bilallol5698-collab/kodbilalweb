@@ -301,7 +301,7 @@ function portfolios() {
       copy.removeAttribute('id')
       copy.querySelector('h3').id = 'archive-title'
       slide.replaceChildren(copy)
-      $('#position').textContent = '0' + (current + 1) + ' / 06'
+      $('#position').textContent = '0' + (current + 1) + ' / ' + String(panels.length).padStart(2, '0')
       viewer.scrollTop = 0
     } else if (focus && matchMedia('(max-width:760px)').matches)
       active.scrollIntoView({ block: 'start' })

@@ -183,7 +183,7 @@ test('indexed pages have matching canonical, social image, schema and sitemap', 
   assert.deepEqual(robots.match(/Disallow:.+/g), ['Disallow: /api/'])
   const xml = await (await get('/sitemap.xml')).text()
   const urls = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1])
-  assert.equal(new Set(urls).size, 10)
+  assert.equal(new Set(urls).size, 11)
   const titles = new Set()
   for (const url of urls) {
     assert.ok(url.startsWith(site + '/'))
@@ -226,7 +226,7 @@ test('indexed pages have matching canonical, social image, schema and sitemap', 
     assert.ok(graph.some((x) => x['@id'] === url + '#page'))
     if (url !== site + '/') assert.ok(graph.some((x) => x['@type'] === 'BreadcrumbList'))
   }
-  assert.equal(titles.size, 10)
+  assert.equal(titles.size, 11)
   for (const name of ['atlas', 'smena', 'sera', 'bereg', 'legche']) {
     const demo = '/demo-' + name + '.html'
     assert.ok(!xml.includes(demo))

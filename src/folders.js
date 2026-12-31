@@ -1,5 +1,5 @@
 import { projects, services } from './content.js'
-export const six = projects.filter((p) => p.id !== 'workspace')
+export const showcase = projects.filter((p) => p.id !== 'workspace')
 export const arrow =
   '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg>'
 const tab =
@@ -10,6 +10,7 @@ export function preview(p, eager = false) {
   return `<span class="mount tone-${p.id}"><span class="screen"><img ${loading} src="assets/${p.id}-preview.webp" srcset="assets/${p.id}-preview.webp 720w, assets/${p.id}.webp 1440w" sizes="(max-width:760px) 80vw, 55vw" width="1440" height="960" alt="${p.title} на компьютере"></span><span class="phone"><img ${loading} src="assets/${p.id}-mobile.webp" ${p.id === 'lash' ? 'srcset="assets/lash-phone.webp 160w, assets/lash-mobile.webp 390w" sizes="(max-width:760px) 18vw, 15vw"' : ''} alt="${p.title} на телефоне" width="390" height="844"></span></span>`
 }
 const types = [
+  'Спортивная обувь',
   'Салон красоты',
   'Архитектура',
   'Ресторан',
@@ -18,10 +19,10 @@ const types = [
   'Стоматология',
 ]
 export const works = `<section class="container section" id="works">
-<div class="section-top"><div>${caption('Портфолио')}<h2>Шесть <em>проектов</em></h2></div>
+<div class="section-top"><div>${caption('Портфолио')}<h2>Семь <em>проектов</em></h2></div>
 <a class="line-link" href="portfolio.html">Все кейсы ${arrow}</a></div>
 <div class="showroom">
-<div class="exhibits">${six
+<div class="exhibits">${showcase
   .map(
     (p, i) => `<article id="project-${i}" class="exhibit" ${i ? 'hidden' : ''}>
 <a class="display-link" href="${p.id}.html" aria-label="Кейс ${p.title}">${preview(p)}</a>
@@ -32,13 +33,13 @@ export const works = `<section class="container section" id="works">
   )
   .join('')}</div>
 <div class="archive-list" role="group" aria-label="Выбрать проект">
-${six.map((p, i) => `<button data-project="${i}" aria-controls="project-${i}" aria-pressed="${!i}"><span>0${i + 1}</span><span>${p.title}<small>${types[i]} · ${i ? 'Демо' : 'Клиентский проект'}</small></span>${arrow}</button>`).join('')}
+${showcase.map((p, i) => `<button data-project="${i}" aria-controls="project-${i}" aria-pressed="${!i}"><span>0${i + 1}</span><span>${p.title}<small>${types[i]} · ${p.id === 'lash' ? 'Клиентский проект' : 'Демо'}</small></span>${arrow}</button>`).join('')}
 <a class="line-link" data-archive aria-haspopup="dialog" href="portfolio.html">${tab} Открыть папку проектов</a>
 </div></div></section>`
 export const archive = `<dialog id="archive" aria-labelledby="archive-title">
 <div class="viewer-head"><div class="kicker">${tab} Портфолио <span id="position"></span></div><button aria-label="Закрыть папку" class="dismiss">×</button></div>
 <div id="slide" aria-live="polite"></div>
-<div class="viewer-controls"><button data-shift="-1" aria-label="Предыдущий проект">←</button><div class="thumbs">${six.map((p, i) => `<button data-thumb="${i}" aria-label="${p.title}"><img width="720" height="480" loading="lazy" src="assets/${p.id}-preview.webp" alt=""></button>`).join('')}</div><button data-shift="1" aria-label="Следующий проект">→</button></div>
+<div class="viewer-controls"><button data-shift="-1" aria-label="Предыдущий проект">←</button><div class="thumbs">${showcase.map((p, i) => `<button data-thumb="${i}" aria-label="${p.title}"><img width="720" height="480" loading="lazy" src="assets/${p.id}-preview.webp" alt=""></button>`).join('')}</div><button data-shift="1" aria-label="Следующий проект">→</button></div>
 </dialog>`
 
 const groups = [
@@ -65,7 +66,7 @@ ${caption('Услуги')}<h2>Что мы <em>разрабатываем</em></h
 const sectors = [
   [
     'Красота',
-    0,
+    'lash',
     'Запись к мастеру',
     'Покажите работы и стоимость процедур. Клиент сам подберёт мастера и перейдёт к свободным окнам в вашем сервисе записи.',
     'Лендинг',
@@ -74,7 +75,7 @@ const sectors = [
   ],
   [
     'Рестораны',
-    2,
+    'sera',
     'Выбор столика',
     'Соберите меню с ценами, фотографии зала и выбор времени на одной странице. Гость заранее укажет число человек.',
     'Лендинг',
@@ -83,7 +84,7 @@ const sectors = [
   ],
   [
     'Торговля',
-    3,
+    'smena',
     'Заказ из каталога',
     'Фильтры, карточки с вариантами товара, корзина и доставка. Свяжем остатки с вашей системой учёта.',
     'Интернет-магазин',
@@ -92,7 +93,7 @@ const sectors = [
   ],
   [
     'Недвижимость',
-    4,
+    'bereg',
     'Подбор квартиры',
     'Дайте покупателю сравнить планировки, посчитать платёж и выбрать время показа.',
     'Веб-приложение',
@@ -101,7 +102,7 @@ const sectors = [
   ],
   [
     'Медицина',
-    5,
+    'legche',
     'Выбор специалиста',
     'Свяжите перечень услуг и прайс с профилями врачей и расписанием приёмов.',
     'Корпоративный сайт',
@@ -110,7 +111,7 @@ const sectors = [
   ],
   [
     'Архитектура',
-    1,
+    'atlas',
     'Знакомство с проектом',
     'Покажите дома в объёме. Дайте сравнить решения, узнать состав проекта и договориться о встрече.',
     'Корпоративный сайт',
@@ -119,7 +120,7 @@ const sectors = [
   ],
   [
     'Услуги для бизнеса',
-    6,
+    'workspace',
     'Работа с заявками',
     'Свяжите входящие обращения с задачами команды. Менеджер видит историю переговоров, руководитель — загрузку сотрудников.',
     'CRM-система',
@@ -130,12 +131,13 @@ const sectors = [
 export const niches = `<section class="container section" id="spheres">${caption('Решения по отраслям')}<h2>Ваша <em>сфера</em></h2>
 <div class="sectors" role="group" aria-label="Направление бизнеса">${sectors.map(([name], i) => `<button data-sector="${i}" aria-pressed="${!i}" aria-controls="sector-${i}">${name}</button>`).join('')}</div>
 ${sectors
-  .map(([name, index, title, description, type, pages, features], i) => {
-    const project = projects[Number(index)]
+  .map(([name, projectId, title, description, type, pages, features], i) => {
+    const project = projects.find((item) => item.id === projectId)
+    if (!project) throw Error('Unknown sector project ' + projectId)
     return `<article class="solution" id="sector-${i}" ${i ? 'hidden' : ''}>
 <div><h3>${title}</h3><p>${description}</p><small>В расчёте · ${type}</small>
 <a class="btn btn--primary" href="#price" data-preset="${type}" data-pages="${pages}" data-features="${Array.isArray(features) ? features.join('|') : ''}" data-name="${name}">Рассчитать проект ${arrow}</a></div>
-<a class="sample tone-${project.id}" href="${project.id}.html">${index === 6 ? '<img loading="lazy" src="assets/workspace.webp" alt="Экран входа в Workspace" width="1280" height="840">' : `<img loading="lazy" width="720" height="480" src="assets/${project.id}-preview.webp" alt="">`}<span>Кейс · ${project.title} ${arrow}</span></a></article>`
+<a class="sample tone-${project.id}" href="${project.id}.html">${project.id === 'workspace' ? '<img loading="lazy" src="assets/workspace.webp" alt="Экран входа в Workspace" width="1280" height="840">' : `<img loading="lazy" width="720" height="480" src="assets/${project.id}-preview.webp" alt="">`}<span>Кейс · ${project.title} ${arrow}</span></a></article>`
   })
   .join('')}</section>`
 

@@ -60,6 +60,7 @@ try {
     '404',
     'portfolio',
     'privacy',
+    'pressure',
     'lash',
     'workspace',
     ...demos,
@@ -157,16 +158,19 @@ try {
   assert.equal(new URL(p.url()).hash, '#workspace')
   await p.click('[data-file="work"]')
   await p.click('.folder')
+  assert.equal(await p.locator('#archive-title').innerText(), 'PRESSURE')
+  assert.equal(await p.getAttribute('#slide a[target="_blank"]', 'href'), 'https://kodbilalweb.ru/pressure/')
+  await p.keyboard.press('ArrowRight')
   assert.equal(await p.locator('#archive-title').innerText(), 'Lash Мастерская')
   await shot('folder')
   await p.keyboard.press('ArrowRight')
   assert.equal(await p.locator('#archive-title').innerText(), 'АТЛАС')
-  await p.click('[data-thumb="4"]')
+  await p.click('[data-thumb="5"]')
   await p.click('[data-shift="1"]')
   assert.equal(await p.locator('#slide a.display-link').getAttribute('href'), 'legche.html')
   await p.keyboard.press('Escape')
   assert.ok(await p.locator('.folder').evaluate((el) => document.activeElement === el))
-  await p.click('[data-project="3"]')
+  await p.click('[data-project="4"]')
   assert.equal(
     await p.locator('.exhibits article:visible .display-link').getAttribute('href'),
     'smena.html',
@@ -236,7 +240,7 @@ try {
   await p.goto(env.APP_ORIGIN + '/portfolio.html')
   assert.equal(await p.getAttribute('body', 'data-chapter'), null)
   await p.setViewportSize({ width: 1440, height: 940 })
-  assert.equal(await p.locator('.gallery a').count(), 7)
+  assert.equal(await p.locator('.gallery a').count(), 8)
   await p.click('.gallery a[href="atlas.html"]')
   assert.equal(await p.getAttribute('.case-top a.btn', 'href'), 'demo-atlas.html')
   for (const mode of [1, 2, 0]) {
@@ -251,7 +255,7 @@ try {
   assert.ok(secondLeft > firstLeft, 'Portfolio should display multiple columns on desktop')
   await p.setViewportSize({ width: 360, height: 800 })
   await p.click('button:text("Демо")')
-  assert.equal(await p.locator('.gallery a:visible').count(), 5)
+  assert.equal(await p.locator('.gallery a:visible').count(), 6)
   await p.click('button:text("Клиентские")')
   assert.equal(await p.locator('.gallery a:visible').getAttribute('href'), 'lash.html')
   await p.selectOption('#industry', 'atlas')
