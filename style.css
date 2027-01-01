@@ -3598,3 +3598,5 @@ a:focus-visible {
   .kb-chat .kb-h {padding:3px 12px}
   .kb-q {max-height:calc(100dvh - 220px)}
 }
+
+#chatStatus .kb-cancel {min-height:44px;padding:0 6px;color:var(--accent);font-weight:700;text-decoration:underline}

@@ -135,9 +135,11 @@ for (const btn of all('.faq__q')) {
 }
 const fab = $('.kb-fab'),
   helper = $('#helper')
+let cancelPendingChat
 let chatOpener = fab
 function closeHelp(focus = false) {
   if (!helper) return
+  cancelPendingChat?.()
   helper.classList.remove('on')
   helper.inert = true
   fab.setAttribute('aria-expanded', 'false')
@@ -508,13 +510,28 @@ async function request(path, data) {
 }
 const status = order && localApi ? request('status', null).catch(() => ({})) : Promise.resolve({})
 
+// Share the in-flight GET. Only cache a positive AI signal, never a message.
+let statusCheck
+let aiReadyUntil = 0
+function serverStatus() {
+  if (!statusCheck)
+    statusCheck = request('status', null)
+      .then((state) => {
+        aiReadyUntil = state.ai === true ? Date.now() + 60000 : 0
+        return state
+      })
+      .finally(() => {
+        statusCheck = undefined
+      })
+  return statusCheck
+}
 // Share a cold start between page load, form focus and submit. Never cache a failed
 // check or replay a POST: Telegram may have delivered it even if the response was lost.
 async function telegramReady() {
   const started = Date.now()
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const result = await request('status', null)
+      const result = await serverStatus()
       return result.orders === true && result.telegram === true
     } catch {
       if (attempt || Date.now() - started > 5000 || !navigator.onLine) return false
@@ -679,9 +696,7 @@ function assistantChat() {
     topics = $('#topics'),
     panel = $('.kb-q')
   const history = []
-  let busy = false,
-    ready = false,
-    opened = 0
+  let busy = false
   function setTopics(show) {
     topics.setAttribute('aria-expanded', String(show))
     panel.hidden = !show
@@ -797,12 +812,12 @@ function assistantChat() {
   }
   function sync() {
     const blocked = until > Date.now() && (!repeated || input.value.trim() === repeated)
-    send.disabled = busy || !ready || blocked || !input.value.trim()
+    send.disabled = busy || blocked || !input.value.trim()
     input.style.height = 'auto'
     input.style.height = Math.min(92, input.scrollHeight + 2) + 'px'
   }
   for (const btn of [fab, ...all('[data-chat]')])
-    btn.onclick = async () => {
+    btn.onclick = () => {
       if (!helper.inert) return closeHelp(true)
       chatOpener = btn
       helper.inert = false
@@ -811,16 +826,31 @@ function assistantChat() {
       fit()
       $('.kb-h button').focus({ preventScroll: true })
       if (busy || until > Date.now()) return
-      const seq = ++opened
-      ready = false
       sync()
-      info.textContent = 'Подключение…'
-      const state = orderOrigin ? await request('status', null).catch(() => ({})) : await status
-      if (seq !== opened) return
-      ready = state.ai === true
-      info.textContent = ready ? '' : 'ИИ недоступен. Быстрые ответы работают.'
-      sync()
+      if (orderOrigin && Date.now() >= aiReadyUntil) serverStatus().catch(() => {})
     }
+  async function waitForServer() {
+    if (!orderOrigin) return (await status).ai === true
+    if (Date.now() < aiReadyUntil) return true
+    const cancel = document.createElement('button')
+    cancel.type = 'button'
+    cancel.textContent = 'Отменить'
+    cancel.className = 'kb-cancel'
+    const cancelled = new Promise((resolve) => {
+      cancelPendingChat = () => resolve(null)
+      cancel.onclick = cancelPendingChat
+    })
+    const hint = setTimeout(() => {
+      info.replaceChildren('Сервер запускается… ', cancel)
+    }, 600)
+    try {
+      return await Promise.race([serverStatus().then((state) => state.ai === true), cancelled])
+    } finally {
+      clearTimeout(hint)
+      cancelPendingChat = undefined
+      info.replaceChildren()
+    }
+  }
   input.onfocus = () => {
     setTopics(false)
     log.scrollTop = log.scrollHeight
@@ -860,7 +890,10 @@ function assistantChat() {
     reply.append(dots)
     log.scrollTop = log.scrollHeight
     const message = { role: 'user', content: prompt }
+    let connected
     try {
+      connected = await waitForServer()
+      if (!connected) throw Error('Chat unavailable')
       const result = await request('chat', { messages: [...history.slice(-8), message] })
       if (!result.answer) throw Error()
       history.push(message, { role: 'assistant', content: result.answer })
@@ -871,7 +904,9 @@ function assistantChat() {
       reply.remove()
       input.value = prompt
       transfer.hidden = history.length === 0
-      if (
+      if (connected === null) info.textContent = ''
+      else if (!connected) info.textContent = 'Нет связи с ИИ. Вопрос сохранён.'
+      else if (
         err.throttled &&
         ['frequency', 'duplicate'].includes(err.code) &&
         Number.isInteger(err.retryAfter) &&
@@ -886,7 +921,10 @@ function assistantChat() {
           err.code === 'daily'
             ? 'На сегодня лимит ИИ исчерпан. Обновится в 00:00 мск.'
             : 'ИИ временно перегружен. Попробуйте позже.'
-      } else info.textContent = 'Не удалось ответить. Вопрос сохранён.'
+      } else {
+        aiReadyUntil = 0
+        info.textContent = 'Не удалось ответить. Вопрос сохранён.'
+      }
     } finally {
       busy = false
       topics.disabled = false

@@ -96,6 +96,36 @@ export async function testOrderRecovery(browser) {
     await page.tap('#transfer')
     assert.equal(await page.inputValue('#order [name=task]'), 'Тестовое описание каталога')
     assert.equal(posts, 2)
+    // Hold the initial status response as on a sleeping free server.
+    /** @type {() => void} */
+    let release = () => {
+      throw Error('Status gate missing')
+    }
+    const hold = new Promise((resolve) => {
+      release = () => resolve(true)
+    })
+    let requests = 0
+    await page.route('**/api/status', async (route) => {
+      requests++
+      await hold
+      await route.fulfill({
+        headers: { 'Access-Control-Allow-Origin': site },
+        json: { orders: true, telegram: true, ai: true },
+      })
+    })
+    await page.goto(site + '?cold=1', { waitUntil: 'domcontentloaded' })
+    await page.tap('.kb-fab')
+    await page.fill('#chat textarea', 'Нужен каталог')
+    await page.tap('#chat button')
+    await page.tap('.kb-cancel')
+    await page.waitForSelector('#chat button:enabled')
+    assert.equal(await page.inputValue('#chat textarea'), 'Нужен каталог')
+    await page.tap('#chat button')
+    await page.waitForSelector('.kb-cancel')
+    release()
+    await page.waitForSelector('#transfer:visible')
+    assert.equal(requests, 1)
+    assert.equal(posts, 2)
   } finally {
     await context.close()
   }
