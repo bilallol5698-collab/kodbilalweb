@@ -1,3 +1,4 @@
+import {servicePages} from './service-pages.js'
 import { renderDemo } from './demos.js'
 import { homePage, socials, help } from './home.js'
 import { writeFileSync as write, cpSync, mkdirSync, rmSync } from 'node:fs'
@@ -132,10 +133,11 @@ function gallery() {
 }
 page(
   'index.html',
-  'KodBilalWeb — разработка сайтов от 10 000 ₽ и веб-приложений',
-  'Разрабатываем сайты от 10 000 ₽, интернет-магазины, CRM и веб-приложения. Посмотрите работы студии и оцените бюджет своего проекта.',
+  'Разработка сайтов для бизнеса от 10 000 ₽ | KodBilalWeb',
+  'Веб-студия KodBilalWeb создаёт сайты под ключ, интернет-магазины и Telegram-ботов. Посмотрите проекты, рассчитайте стоимость сайта и обсудите задачу с Билалом.',
   homePage,
 )
+for (const service of servicePages) page(service.file, service.title, service.description, service.html)
 page(
   'portfolio.html',
   'Портфолио KodBilalWeb — сайты, магазины и веб-приложения',

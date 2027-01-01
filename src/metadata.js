@@ -1,3 +1,4 @@
+import { serviceNames } from './service-pages.js'
 import { services } from './content.js'
 export const origin = 'https://kodbilalweb.ru'
 export const icons = `<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
@@ -62,6 +63,31 @@ export function structured(file, title, description, projects) {
         })),
       },
     })
+  const serviceName = serviceNames.get(file)
+  if (serviceName) {
+    graph.push({
+      '@type': 'Service',
+      '@id': url + '#service',
+      name: serviceName,
+      serviceType: serviceName,
+      url,
+      description,
+      provider: studio,
+      mainEntityOfPage: url + '#page',
+      ...(file === 'sites.html'
+        ? {
+            offers: {
+              '@type': 'Offer',
+              priceSpecification: {
+                '@type': 'PriceSpecification',
+                minPrice: 10000,
+                priceCurrency: 'RUB',
+              },
+            },
+          }
+        : {}),
+    })
+  }
   if (gallery)
     graph.push({
       '@type': 'ItemList',
@@ -87,7 +113,7 @@ export function structured(file, title, description, projects) {
     const crumbs = [
       ['Главная', origin + '/'],
       ...(work ? [['Портфолио', origin + '/portfolio.html']] : []),
-      [work?.title || (gallery ? 'Портфолио' : 'Политика конфиденциальности'), url],
+      [serviceName || work?.title || (gallery ? 'Портфолио' : 'Политика конфиденциальности'), url],
     ]
     graph.push({
       '@type': 'BreadcrumbList',

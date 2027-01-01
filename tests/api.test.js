@@ -183,7 +183,7 @@ test('indexed pages have matching canonical, social image, schema and sitemap', 
   assert.deepEqual(robots.match(/Disallow:.+/g), ['Disallow: /api/'])
   const xml = await (await get('/sitemap.xml')).text()
   const urls = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1])
-  assert.equal(new Set(urls).size, 11)
+  assert.equal(new Set(urls).size, 13)
   const titles = new Set()
   for (const url of urls) {
     assert.ok(url.startsWith(site + '/'))
@@ -224,9 +224,17 @@ test('indexed pages have matching canonical, social image, schema and sitemap', 
       '@graph'
     ]
     assert.ok(graph.some((x) => x['@id'] === url + '#page'))
+    assert.equal((html.match(/<h1[ >]/g) || []).length, 1)
+    if (['/sites.html', '/telegram-bots.html'].includes(new URL(url).pathname)) {
+      const offer = graph.find((x) => x['@type'] === 'Service')
+      assert.equal(offer.url, url)
+      assert.equal(offer.provider['@id'], site + '/#studio')
+      if (url.endsWith('/sites.html')) assert.equal(offer.offers.priceSpecification.minPrice, 10000)
+      else assert.equal(offer.offers, undefined)
+    }
     if (url !== site + '/') assert.ok(graph.some((x) => x['@type'] === 'BreadcrumbList'))
   }
-  assert.equal(titles.size, 11)
+  assert.equal(titles.size, 13)
   for (const name of ['atlas', 'smena', 'sera', 'bereg', 'legche']) {
     const demo = '/demo-' + name + '.html'
     assert.ok(!xml.includes(demo))

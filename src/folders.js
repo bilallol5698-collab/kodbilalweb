@@ -53,6 +53,7 @@ const groups = [
 ]
 export const catalog = `<section class="service-room section" id="services"><div class="container">
 ${caption('Услуги')}<h2>Что мы <em>разрабатываем</em></h2>
+<div class="actions service-paths"><a class="line-link" href="sites.html">Сайты под ключ от 10 000 ₽ ${arrow}</a><a class="line-link" href="telegram-bots.html">Разработка Telegram-ботов ${arrow}</a></div>
 <div class="files">${groups
   .map(
     (

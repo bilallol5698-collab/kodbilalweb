@@ -1,4 +1,4 @@
-import { priceLines, estimate, range, breakdown, validContact } from './pricing.js'
+import { priceLines, estimate, range, breakdown, validContact, serviceExamples } from './pricing.js'
 /** @returns {any} */
 const $ = (selector) => document.querySelector(selector)
 const all = (selector) => Array.from(document.querySelectorAll(selector))
@@ -460,6 +460,14 @@ function calculator() {
   $('#attachment button').onclick = detach
   order.elements.type.onchange = detach
   order.elements.deadline.oninput = detach
+  const format = new URLSearchParams(location.search).get('format')
+  const example = serviceExamples.get(format)
+  if (example && location.hash === '#price') {
+    reset()
+    calc.elements.type.value = example.type
+    calc.elements.pages.value = example.pages
+  }
+  if (format === 'bot' && !order.elements.type.value) order.elements.type.value = 'Telegram-бот'
   render()
 }
 function detach() {

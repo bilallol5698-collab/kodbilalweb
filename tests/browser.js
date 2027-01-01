@@ -61,6 +61,8 @@ try {
     'portfolio',
     'privacy',
     'pressure',
+    'sites',
+    'telegram-bots',
     'lash',
     'workspace',
     ...demos,
@@ -86,7 +88,12 @@ try {
     for (const id of links.ids) ids.add(base + '#' + id)
     for (const href of links.links)
       if (href.startsWith(locationOrigin()))
-        targets.add(href.slice(locationOrigin().length).replace(/^\/(?=#|$)/, '/index.html'))
+        targets.add(
+          href
+            .slice(locationOrigin().length)
+            .replace(/\?format=[a-z]+/, '')
+            .replace(/^\/(?=#|$)/, '/index.html'),
+        )
     for (const width of [320, 360, 375, 390, 430, 768, 1024, 1440, 1920]) {
       await p.setViewportSize({ width, height: width <= 430 ? 844 : 960 })
       await p.evaluate(
@@ -94,7 +101,10 @@ try {
       )
       const overflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
       assert.equal(overflow, 0, file + ' at ' + width)
-      if ([390, 1440].includes(width) && ['index.html', 'portfolio.html', 'atlas.html'].includes(file))
+      if (
+        [390, 1440].includes(width) &&
+        ['index.html', 'portfolio.html', 'atlas.html', 'sites.html', 'telegram-bots.html'].includes(file)
+      )
         await shot(file + '-' + width)
     }
   }
@@ -103,6 +113,14 @@ try {
   }
   for (const target of targets) assert.ok(ids.has(target), 'missing ' + target)
   console.log(files.length + ' pages × 9 widths; ' + targets.size + ' link targets')
+  await p.goto(env.APP_ORIGIN + '/sites.html')
+  await p.click('a[href*="format=company"]')
+  await p.waitForSelector('#calc')
+  assert.equal(await p.inputValue('#calc [name=type]'), 'Корпоративный сайт')
+  assert.equal(await p.inputValue('#calc [name=pages]'), '5')
+  await p.goto(env.APP_ORIGIN + '/telegram-bots.html')
+  await p.locator('a[href*="format=bot"]').first().click()
+  assert.equal(await p.inputValue('#order [name=type]'), 'Telegram-бот')
   await p.setViewportSize({ width: 360, height: 800 })
   await p.goto(env.APP_ORIGIN + '/')
   assert.equal(
@@ -159,7 +177,10 @@ try {
   await p.click('[data-file="work"]')
   await p.click('.folder')
   assert.equal(await p.locator('#archive-title').innerText(), 'PRESSURE')
-  assert.equal(await p.getAttribute('#slide a[target="_blank"]', 'href'), 'https://kodbilalweb.ru/pressure/')
+  assert.equal(
+    await p.getAttribute('#slide a[target="_blank"]', 'href'),
+    'https://kodbilalweb.ru/pressure/',
+  )
   await p.keyboard.press('ArrowRight')
   assert.equal(await p.locator('#archive-title').innerText(), 'Lash Мастерская')
   await shot('folder')

@@ -84,3 +84,9 @@ export function validContact(value) {
     (/^\+?[\d ()-]+$/.test(value) && /^\d{10,15}$/.test(value.replace(/\D/g, '')))
   )
 }
+
+export const serviceExamples = new Map([
+  ['landing', { type: 'Лендинг', pages: 1 }],
+  ['company', { type: 'Корпоративный сайт', pages: 5 }],
+  ['shop', { type: 'Интернет-магазин', pages: 8 }],
+])
