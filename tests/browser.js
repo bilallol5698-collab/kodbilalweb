@@ -6,7 +6,7 @@ import { chromium } from 'playwright'
 import { DatabaseSync } from 'node:sqlite'
 import { once } from 'node:events'
 import { createApp } from '../server.js'
-import { mkdirSync, readdirSync, readFileSync } from 'node:fs'
+import { mkdirSync, readdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const env = {
   APP_ORIGIN: '',
@@ -111,7 +111,7 @@ try {
   function locationOrigin() {
     return env.APP_ORIGIN
   }
-  assert.match(readFileSync('dist/obsidian/index.html', 'utf8'), /OBSIDIAN DETAILING/)
+  assert.match(await (await p.request.get(env.APP_ORIGIN + '/obsidian/')).text(), /OBSIDIAN DETAILING/)
   ids.add('/obsidian/')
   for (const target of targets) assert.ok(ids.has(target), 'missing ' + target)
   console.log(files.length + ' pages × 9 widths; ' + targets.size + ' link targets')

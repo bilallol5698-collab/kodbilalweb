@@ -19,10 +19,15 @@ const mime = {
   png: 'image/png',
   ico: 'image/x-icon',
   woff2: 'font/woff2',
+  glb: 'model/gltf-binary',
+  hdr: 'image/vnd.radiance',
 }
 function files() {
   const cache = new Map()
   const paths = [...readdirSync('dist'), ...readdirSync('dist/assets').map((s) => 'assets/' + s)]
+  for (const file of readdirSync('dist/obsidian', { recursive: true, withFileTypes: true })) {
+    if (file.isFile()) paths.push((file.parentPath + '/' + file.name).replaceAll('\\', '/').slice(5))
+  }
   for (const name of paths) {
     const ext = name.split('.').pop()
     if (!Object.hasOwn(mime, ext)) continue
@@ -39,6 +44,7 @@ function files() {
       etag: 'W/"' + sha(bytes) + '"',
     })
   }
+  cache.set('/obsidian/', cache.get('/obsidian/index.html'))
   return cache
 }
 async function body(req) {
