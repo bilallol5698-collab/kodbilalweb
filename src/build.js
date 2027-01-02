@@ -126,9 +126,9 @@ function caseArt(p) {
 const group = (p) => (p.id === 'lash' ? 'Клиентские' : p.id === 'workspace' ? 'Продукты' : 'Демо')
 function gallery() {
   return `<section class="container inner-page" id="works">
-<div class="kicker">KodBilalWeb / Проекты</div><h1>Портфолио<sup>${String(projects.length).padStart(2, '0')}</sup></h1>
-<div class="filters" role="group" aria-label="Тип работы">${['Все', 'Клиентские', 'Демо', 'Продукты'].map((c, i) => `<button aria-pressed="${!i}">${c}</button>`).join('')}<label>Сфера<select id="industry"><option value="">Все направления</option>${projects.map((p) => `<option value="${p.id}">${p.industry}</option>`).join('')}</select></label></div>
-<div class="gallery">${projects.map((p) => `<a class="work" href="${p.id}.html" data-category="${group(p)}" data-case="${p.id}">${cover(p)}<h2>${p.title} ${arrow}</h2><small>${p.industry} · ${p.kind}</small></a>`).join('')}</div>
+<div class="kicker">KodBilalWeb / Проекты</div><h1>Портфолио<sup>${String(projects.length + 1).padStart(2, '0')}</sup></h1>
+<div class="filters" role="group" aria-label="Тип работы">${['Все', 'Клиентские', 'Демо', 'Продукты'].map((c, i) => `<button aria-pressed="${!i}">${c}</button>`).join('')}<label>Сфера<select id="industry"><option value="">Все направления</option>${projects.map((p) => `<option value="${p.id}">${p.industry}</option>`).join('')}<option value="obsidian">Автомобильный детейлинг</option></select></label></div>
+<div class="gallery"><a class="work" href="/obsidian/" data-category="Демо" data-case="obsidian"><span class="mount tone-pressure"><span class="screen"><img loading="lazy" src="/obsidian/desktop.webp" width="1440" height="900" alt="OBSIDIAN DETAILING на компьютере"></span><span class="phone"><img loading="lazy" src="/obsidian/mobile.webp"  alt="OBSIDIAN DETAILING на телефоне" width="390" height="844"></span></span><h2>OBSIDIAN DETAILING ${arrow}</h2><small>Детейлинг · 3D-конфигуратор · Демонстрационная работа</small></a>${projects.map((p) => `<a class="work" href="${p.id}.html" data-category="${group(p)}" data-case="${p.id}">${cover(p)}<h2>${p.title} ${arrow}</h2><small>${p.industry} · ${p.kind}</small></a>`).join('')}</div>
 </section>`
 }
 page(
@@ -193,6 +193,7 @@ rmSync(new URL('../dist/', import.meta.url), { recursive: true, force: true })
 mkdirSync('dist', { recursive: true })
 for (const file of [
   'assets',
+  'obsidian',
   'salon',
   'pressure',
   ...demos.map((p) => p.url),

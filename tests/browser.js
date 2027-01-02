@@ -6,7 +6,7 @@ import { chromium } from 'playwright'
 import { DatabaseSync } from 'node:sqlite'
 import { once } from 'node:events'
 import { createApp } from '../server.js'
-import { mkdirSync, readdirSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const env = {
   APP_ORIGIN: '',
@@ -111,6 +111,8 @@ try {
   function locationOrigin() {
     return env.APP_ORIGIN
   }
+  assert.match(readFileSync('dist/obsidian/index.html', 'utf8'), /OBSIDIAN DETAILING/)
+  ids.add('/obsidian/')
   for (const target of targets) assert.ok(ids.has(target), 'missing ' + target)
   console.log(files.length + ' pages × 9 widths; ' + targets.size + ' link targets')
   await p.goto(env.APP_ORIGIN + '/sites.html')
@@ -261,7 +263,7 @@ try {
   await p.goto(env.APP_ORIGIN + '/portfolio.html')
   assert.equal(await p.getAttribute('body', 'data-chapter'), null)
   await p.setViewportSize({ width: 1440, height: 940 })
-  assert.equal(await p.locator('.gallery a').count(), 8)
+  assert.equal(await p.locator('.gallery a').count(), 9)
   await p.click('.gallery a[href="atlas.html"]')
   assert.equal(await p.getAttribute('.case-top a.btn', 'href'), 'demo-atlas.html')
   for (const mode of [1, 2, 0]) {
@@ -276,7 +278,8 @@ try {
   assert.ok(secondLeft > firstLeft, 'Portfolio should display multiple columns on desktop')
   await p.setViewportSize({ width: 360, height: 800 })
   await p.click('button:text("Демо")')
-  assert.equal(await p.locator('.gallery a:visible').count(), 6)
+  assert.equal(await p.locator('.gallery a:visible').count(), 7)
+  assert.equal(await p.locator('[data-case=obsidian]').getAttribute('href'), '/obsidian/')
   await p.click('button:text("Клиентские")')
   assert.equal(await p.locator('.gallery a:visible').getAttribute('href'), 'lash.html')
   await p.selectOption('#industry', 'atlas')

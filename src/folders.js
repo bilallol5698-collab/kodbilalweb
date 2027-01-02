@@ -34,6 +34,7 @@ export const works = `<section class="container section" id="works">
   .join('')}</div>
 <div class="archive-list" role="group" aria-label="Выбрать проект">
 ${showcase.map((p, i) => `<button data-project="${i}" aria-controls="project-${i}" aria-pressed="${!i}"><span>0${i + 1}</span><span>${p.title}<small>${types[i]} · ${p.id === 'lash' ? 'Клиентский проект' : 'Демо'}</small></span>${arrow}</button>`).join('')}
+<a class="line-link" href="/obsidian/">OBSIDIAN DETAILING · 3D-демо ↗</a>
 <a class="line-link" data-archive aria-haspopup="dialog" href="portfolio.html">${tab} Открыть папку проектов</a>
 </div></div></section>`
 export const archive = `<dialog id="archive" aria-labelledby="archive-title">
